@@ -1,0 +1,24 @@
+{
+  "name": "三島海岸 サーフ海況",
+  "short_name": "三島サーフ",
+  "description": "千葉県南房総市・三島海岸（丸山川河口）のサーフフィッシング特化 7日間海況予報",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ede7d9",
+  "theme_color": "#156064",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
