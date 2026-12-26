@@ -1,0 +1,3957 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#156064">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="三島サーフ">
+  <meta name="description" content="千葉県南房総市・三島海岸（丸山川河口）のサーフフィッシング特化 7日間海況予報Webアプリ">
+  <title>三島海岸 サーフ海況（7日間予報）</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAt1SURBVHhe7dr5W1TXHcfx+xf0lyCaPo9pfyh9+jz6S7WL0SjuWxBl34eZYRgGcDdxrdUYEzdco7jvGI02JS51X2pMXequrdaoMSgyArKLipp8+5wrg8M9gwwwzDD3+/nh9QshM+ece973nsuj8k5oJAFwpWh/AMCJ8s7wKALgCgEAawgAWEMAwJoSMCKaALhCAMAaAgDWEACwpgSExRAAVwgAWEMAwBoCANaUgPBYAuAKAQBrCABYQwDAmhIQEUcAXCEAYA0BAGsIAFhTAiLjCYArBACsIQBgDQEAa0pAVAIBcIUAgDUEAKwhAGBNaRedSABcIQBgDQEAawgAWFPaxSQRAFcIAFhDAMAaAgDWlHaxBgLgCgEAawgAWEMAwJoSGJdMAFwhAGANAXhBkNFIwyebyTAjheZlp6qO7E6nU/vqc/y31E9T1N/vnGqUPgs8CwG0ErF5J8xPocPf2OjltcxmO3cwnaYuslD3kSbpO6DllMB4I4FndLaaaNayVLpyxEYvr2Z43M3jNlq5wUrdR5ml74bmQQAeEGQy0eLVqVR1MZ1eXPGOnBwrdbKapLFA0yCAFuiYZKRPllqo+KyNXlz2vqoLNlq8yqIGqB0buAcBNJNllpkenrLSi0tpPld8Jo2mZKVIY4TGKYEJRgL3dTQYaf1GC9VctLY5e3ZaKMgsjxkapgQmmAjcE2Q20dm9Fqq5kNpmXTpgoS4ZZmns4BoCcFOfsWa6e8xCNedT27yi71IpdBIicAcCcEPSdDNVnLHQ83/7l8zPEEFjlMBEE0HD+owzU8XpFHp+zj9FTzNLc4I3EMBbiL+z3z5ipmdn/Vfht2bqPkqeG7yGABrQMdlEp3NN9OyM/7u+30S/MctzBDUA8YgErXXrTPTstFE3Du4QF1yeJ3dKYJKZoL5xc0z09F/JurNwhVGaK3cIQKOj0Ux5Rwz09Dv9KTtpoE5Wec6cIQCNGVlGenoqSbfWrkmW5swZAnAi7o6lJxKp+lt96z3GJM2dKyXQkELw2vJsA1WfTNC93C0Gae5cIYBandLMVHIsnp78k4feY03SGnCEAGplLTXQkxNxbOxYnyitAUcIoNaV3HiqOh7LxsODcdTRJK8DN0r7ZAtx1yXTTFXHYtgJnWiS1oIbBJBsoenzDVR5NIad1SuTpLXgBgEkW+hoTjxVHolm5+Y3sdJacMM+gM5pKVR5OIqtQRN4H4OU9sZU4ixqipEqDkWyNXa2QVoTTtgHIDZAxcEIthYsTpTWhBP2AczOSqCKA+FsbcqOk9aEE/YBbMyOo/L9YWwd3hwtrQknSnuTlTjbuz6Gyv8xgq3LOyKlNeGEfQCncyKobN9wtvJyR0hrwgn7AG7vCqOyvaGsadeEE/YBXNoWRmV7hrFVmMs9AHMacXZoQwSV7g5h6/r2EdKacMI+gA3Loqk090O2Dq0Ll9aEE/YBzJsfQyV/H8pWzvIoaU04YR/Ax5/GU8nXQ9hanBUtrQknSvsUG3EWP9VAJX8bwpa4AWjXhBP2AXQbnUKPdw1mK2JSsrQmnLAPQDi/MYQe7xzEzg/bhlLH1DRpPThBACk2mjsvmh5/NZCdrUvDpbXgRmlvSSfuQj42UvGOAexYpydIa8ENAqh1d+sgKt7en5Ugm1VaB24QQK21i8Kp6Mt+bOzPDpHWgCMEUCtiooGKtvVlY9Rf46Q14EjpkJpB8NpXS0OpKKeP7p1aNUSaO1cIwEnwODMVbu2te3GTk6S5c4UANDYvDKXCLcG6dWTFYGnOnCEAjc4ZVnqwMZgKN/fSpeCxZmnOnCkdrJkE9S2aE0aPNvXUnR2LQqS5cocAXHjPlkGHlw2kRxs/0I1Lq/pSUIZNmit3CKABnTPT6PrqYLJv6OH3bq/pRd3GpEhzBATwVgPHmyhvbQ+yr+/u12InJUhzg9eUDmkjCRqWPCWBCtZ191tTZkZKc4I3EIAbPpsVRgVr3/c7q+cOk+YC9SEAN2X+JYburXqfHq7p5hdmzAyX5gAyBNAEA8YZ6daKHvRw9Z/bLDE+9czvYvwgU961jSJwX9fRVjqxpA89XPWnNuf8sp7qP+fQjhkahgCa4VcZI2np7A8pf+Uf24xt8wZSUEa6NFZ4OwTQAuKfFeya15/ys//gMwey+lDIR8nS2MA9CMADQiYk04EFvSl/RVevOb+4B8VOTJDGAk2jvJs+msAzxIbcObcfPVjepdUcy+pFmVOjpO+G5kEArSAoM4MMk+Now+yBdHdpF3rwxe9bJOfzAeqm7zwqXfouaBnlF736EwBXCABYQwDAGgLQ6Bo1jEzjY3SpZ2KoNF9PCOg3hIJtI+tJz1pCY5ZluxQ2aVrd73VNMkuf500IwElfwwja92W6rokQtPN2h9ioYsOa5yxQN/HqA4do49HjdLmgwGOO3bipfuZHq9ZS0qzP1e/TjsPTEICTzMlx0obRmyVLjNK8XRF39aHjJ9HMLdvowNVr0mb1JvH9X+zZp8bn6ScGAnAijj/aDaM34bZIad4Ov42IVTeZuLtrN2Fbci4vTx2jOGZ1S0mT5tEUPglADFp7ZmzMr0MjpM9pDe8NHkTdYofp0u9Ch9abq+NIM2f7Ttp94aK00fzFqTt3aOHXuRQ9/ZMm75MWB+DYoI6XnmnrN6nnOGfaAbcGcQG13+sgxuT8EtZ/1Li6cbf0DuIvxFzFuVocaXadOSutn56I+Yn3CHeubaMBiA8Rb+1i44jFExtKzwso7ibO8Yi7o3M8InTt0+mXg1vnrytNIY4vjk0uxinOzGL84rignSMn4nqKayj2sKvrVBeAWDzxCBGLJxbO1y8+/kwbkSDuSNo/BzaFeMQ7fx6uT/NsO3mq3tNBwUICV+LpqGh/CMAJAgDWEACwhgCANQQArCEA8KmbRUV0o6hI+rm3IABodVftdvr+8WP6sayMCiorqfzZM6p+8YJe/fxznWcvX6q/p/1/WxurAP5bWKheiLe5V1qqXqTmEv+/9jO1xF1POzZ/5TwvxxoUV1dTxfPnKudN3hgRiPbzW5vfBnD90aO6hc8rL69bfHF3EQv/pKZGWmB/Iu6Qjk3kSkl1tRSfpzjW0Jm4Q2vH6GniWmqvc2tr0wGIs6FYlPyKCvXC6GFjg+zlTz+p15f1EUhs9Afl5erjE5tcn2pevVJvYkVPnqgbXlxzcSzV7gVv8lkA4tgiHuPalyFvEqFpH/We4st5+YK4izvm7tjg4sntOKb64u7uDp8EIBZJu4AtUVm78KVPn9adY8ULlfMLmi//1PY2zmN0RTwVtWd0Z2KzaeNrLnH2136+4OrF/lZxsTQXf+T1AMQjT7uBG+O4U9urquruKm11Q4N/8XoA1+z2Bv+i4DgjirvO3ZISn58PQf+8HoAgHp+PqqrqHrl3SkrUP2tqfw+gtfkkAIC2AgEAawgA6EbB/Xr+V3CffrD/WE++/S4VeNF9+z1pDGJc2rFecTGfpkAAfs55M9xyY+M+st+mEvstXSq236qbZ55TQI71uV6QL60fAmhDrhXku7wL37Pfq7eJtRcems6xlgigFf3HaUPfKXhzV37gtJkLdXxH9geKuAjiotwteP2oEBdNeyHhtYY2tPMxQzyGtYsMbZei/YFDkf22ekHF3Upc5O9rAxGuutgc/kK8NDmfm12dnZ039GMXawP60WAA7hIvVY7N4u6buyeIILXfpX3hwwaGxrQ4AAB/hgCANQQArCEAYA0BAGsIAFhDAMAaAgDWEACwhgCANQQArCEAYA0BAGsIAFhDAMAaAgDWEACwhgCANQQArCEAYA0BAGsIAFhDAMAaAgDWEACwhgCANQQArCEAYA0BAGsIAFhDAMAaAgDWEACwhgCANQQArCEAYA0BAGsIAFhDAMAaAgDWEACwhgCANQQArCEAYA0BAGsIAFhDAMDa/wEZXxJ4jklNbQAAAABJRU5ErkJggg==">
+  <style>
+:root {
+  --bg-page: #ede7d9;
+  --bg-page-top: #e2dac6;
+  --bg-card: #fcfbf7;
+  --bg-subtle: #f3efe4;
+  --bg-elevated: #ffffff;
+  --text-main: #1f2926;
+  --text-sub: #52615c;
+  --text-muted: #6e7d78;
+  --border-subtle: #e4ddcd;
+  --border-strong: #c9bfaa;
+
+  --teal-strong: #156064;
+  --teal-soft: #e2f1f1;
+  --teal-fill: rgba(21, 96, 100, 0.14);
+  --core-band: rgba(21, 96, 100, 0.085);
+
+  --best-bg: #dcf4eb;
+  --best-fg: #0b5f48;
+  --best-bd: #8bd4ba;
+
+  --good-bg: #e3f2f3;
+  --good-fg: #145c63;
+  --good-bd: #98ccd0;
+
+  --warn-bg: #fdf1d5;
+  --warn-fg: #8c5300;
+  --warn-bd: #ebd08c;
+
+  --bad-bg: #fce6e3;
+  --bad-fg: #9c2b21;
+  --bad-bd: #e5aaa2;
+
+  --info-bg: #e7f1fa;
+  --info-fg: #1d4e7a;
+  --info-bd: #a9cbe8;
+
+  --shadow-card: 0 3px 14px rgba(42, 36, 24, 0.07);
+  --radius-card: 18px;
+  --radius-box: 13px;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0e1619;
+  --bg-page-top: #132024;
+  --bg-card: #162226;
+  --bg-subtle: #1d2c31;
+  --bg-elevated: #213238;
+  --text-main: #edf3f2;
+  --text-sub: #b4c7c4;
+  --text-muted: #8ea5a2;
+  --border-subtle: #25383e;
+  --border-strong: #375159;
+
+  --teal-strong: #48b8bc;
+  --teal-soft: rgba(72, 184, 188, 0.18);
+  --teal-fill: rgba(72, 184, 188, 0.2);
+  --core-band: rgba(72, 184, 188, 0.12);
+
+  --best-bg: rgba(16, 185, 129, 0.2);
+  --best-fg: #6ee7b7;
+  --best-bd: rgba(16, 185, 129, 0.45);
+
+  --good-bg: rgba(56, 189, 248, 0.16);
+  --good-fg: #7dd3fc;
+  --good-bd: rgba(56, 189, 248, 0.4);
+
+  --warn-bg: rgba(245, 158, 11, 0.18);
+  --warn-fg: #fcd34d;
+  --warn-bd: rgba(245, 158, 11, 0.45);
+
+  --bad-bg: rgba(239, 68, 68, 0.18);
+  --bad-fg: #fca5a5;
+  --bad-bd: rgba(239, 68, 68, 0.45);
+
+  --info-bg: rgba(96, 165, 250, 0.18);
+  --info-fg: #93c5fd;
+  --info-bd: rgba(96, 165, 250, 0.42);
+
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 220px);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+body {
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.app-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+/* ---- ヘッダー ---- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) 2px 8px;
+}
+
+.brand-wrap {
+  min-width: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal-strong);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  min-height: 32px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+}
+
+.icon-btn.is-spinning .refresh-glyph {
+  display: inline-block;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- データステータスバー ---- */
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.status-live {
+  background: var(--teal-soft);
+  color: var(--teal-strong);
+}
+
+.status-cache {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+
+.status-demo {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+
+.status-loading {
+  background: var(--bg-subtle);
+  color: var(--text-sub);
+}
+
+/* ---- 7日間サマリーバー（上部固定） ---- */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: linear-gradient(180deg, var(--bg-page-top) 0%, var(--bg-page) 100%);
+  padding: 4px 0 8px;
+  margin: 0 -2px;
+}
+
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.day-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 1px 5px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card);
+  text-align: center;
+  line-height: 1.15;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+  overflow: hidden;
+}
+
+.day-chip:active {
+  transform: scale(0.96);
+}
+
+.day-chip.is-selected {
+  border-color: var(--teal-strong);
+  box-shadow: 0 2px 10px rgba(21, 96, 100, 0.22);
+  transform: translateY(-1px);
+  background: var(--bg-elevated);
+}
+
+.day-chip.is-best-day {
+  border-color: var(--best-bd);
+}
+
+.day-chip.is-best-day.is-selected {
+  border-color: var(--best-fg);
+}
+
+.chip-best, .chip-today, .chip-spacer {
+  font-size: 8px;
+  font-weight: 800;
+  height: 12px;
+  line-height: 12px;
+  white-space: nowrap;
+  padding: 0 3px;
+  border-radius: 4px;
+  margin-bottom: 1px;
+}
+
+.chip-best {
+  background: var(--best-bg);
+  color: var(--best-fg);
+}
+
+.chip-today {
+  background: var(--teal-soft);
+  color: var(--teal-strong);
+}
+
+.chip-date {
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.chip-wd {
+  font-size: 9px;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.wd-sun { color: #c0392b !important; }
+.wd-sat { color: #1d6fa5 !important; }
+
+.chip-mark {
+  font-size: 14px;
+  font-weight: 900;
+  margin: 1px 0;
+}
+
+.rank-best .chip-mark { color: var(--best-fg); }
+.rank-good .chip-mark { color: var(--good-fg); }
+.rank-warn .chip-mark { color: var(--warn-fg); }
+.rank-bad .chip-mark { color: var(--bad-fg); }
+
+.chip-score {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.chip-meta {
+  font-size: 9px;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.chip-wind {
+  font-size: 8.5px;
+  font-weight: 700;
+  margin-top: 1px;
+  white-space: nowrap;
+}
+
+/* ---- メインタブ ---- */
+.main-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 7px;
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 6px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.tab-btn.is-active {
+  background: var(--bg-card);
+  color: var(--teal-strong);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* ---- 共通カード ---- */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.empty-card {
+  text-align: center;
+  color: var(--text-sub);
+  padding: 32px 16px;
+}
+
+/* ---- 日別詳細ヘッダー ---- */
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.detail-head-left {
+  min-width: 0;
+}
+
+.detail-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tide-name-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--teal-strong);
+  background: var(--teal-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.detail-sub {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--text-sub);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.detail-head-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.rank-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.pill-best { background: var(--best-bg); color: var(--best-fg); border-color: var(--best-bd); }
+.pill-good { background: var(--good-bg); color: var(--good-fg); border-color: var(--good-bd); }
+.pill-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+.pill-bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-bd); }
+
+.score-pill {
+  font-size: 12px;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.score-pill strong {
+  font-size: 18px;
+  color: var(--text-main);
+  font-weight: 900;
+}
+
+/* ---- 警告/アドバイスバナー ---- */
+.alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  margin-bottom: 12px;
+}
+
+.alert-bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-bd); }
+.alert-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn-bd); }
+.alert-info { background: var(--info-bg); color: var(--info-fg); border-color: var(--info-bd); }
+.alert-best { background: var(--best-bg); color: var(--best-fg); border-color: var(--best-bd); }
+
+.alert-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.alert-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.38;
+}
+
+.alert-sub {
+  font-size: 11px;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* ---- 4大KPIグリッド ---- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.kpi-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-box);
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.kpi-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn-bd);
+}
+
+.kpi-bad {
+  background: var(--bad-bg);
+  border-color: var(--bad-bd);
+}
+
+.kpi-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.kpi-trend {
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kpi-val {
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.kpi-val small {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-left: 1px;
+}
+
+.kpi-sst {
+  color: var(--teal-strong);
+}
+
+.kpi-wind-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.coast-compass {
+  flex-shrink: 0;
+}
+
+.kpi-wind-nums {
+  min-width: 0;
+}
+
+.kpi-subline {
+  font-size: 10.5px;
+  color: var(--text-sub);
+  line-height: 1.3;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gust-line {
+  font-weight: 700;
+}
+
+.kpi-wx-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 4px;
+}
+
+.wx-sun { color: #d97706; }
+
+.meter-track {
+  height: 5px;
+  background: rgba(120, 120, 120, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.meter-wave { background: linear-gradient(90deg, #16808a, #d97706, #c0392b); }
+.meter-sst { background: linear-gradient(90deg, #2563eb, #14b8a6, #f59e0b); }
+.meter-bd { background: var(--teal-strong); }
+
+.kpi-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  font-size: 10.5px;
+  color: var(--text-sub);
+  line-height: 1.35;
+}
+
+.kpi-foot span {
+  white-space: nowrap;
+}
+
+.rel-wind-badge, .turb-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.wind-tone-good { color: var(--best-fg); }
+.wind-tone-warn { color: var(--warn-fg); }
+.wind-tone-bad { color: var(--bad-fg); }
+
+.rel-wind-badge.wind-tone-good { background: var(--best-bg); }
+.rel-wind-badge.wind-tone-warn { background: var(--warn-bg); }
+.rel-wind-badge.wind-tone-bad { background: var(--bad-bg); }
+
+.turb-good { background: var(--best-bg); color: var(--best-fg); }
+.turb-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.turb-bad { background: var(--bad-bg); color: var(--bad-fg); }
+
+.txt-warn { color: var(--warn-fg) !important; }
+.txt-bad { color: var(--bad-fg) !important; }
+
+/* ---- サーフメモ ---- */
+.advice-box {
+  background: var(--teal-soft);
+  border-radius: 11px;
+  padding: 8px 11px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.advice-label {
+  background: var(--teal-strong);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.advice-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--text-main);
+}
+
+/* ---- 潮位 & 天文グリッド ---- */
+.marine-grid {
+  display: grid;
+  grid-template-columns: 1.32fr 0.92fr;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  margin-bottom: 12px;
+}
+
+@media (max-width: 380px) {
+  .marine-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-mini-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 3px;
+}
+
+.tide-now-val {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.tide-now-val small {
+  font-size: 10px;
+  color: var(--teal-strong);
+  font-weight: 700;
+}
+
+.tide-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.legend-row {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 10px;
+  color: var(--text-sub);
+  margin-top: 2px;
+}
+
+.legend-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.lg-line {
+  width: 11px;
+  height: 2.5px;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.lg-tide { background: var(--teal-strong); }
+.lg-act { border-top: 2.2px dashed #d97706; background: transparent; height: 0; }
+.lg-box { width: 10px; height: 9px; background: var(--core-band); border: 1px solid var(--teal-strong); border-radius: 2px; display: inline-block; }
+
+.act-summary {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.tide-times {
+  margin-top: 5px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-sub);
+}
+
+.astro-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.astro-block {
+  background: var(--bg-subtle);
+  border-radius: 11px;
+  padding: 7px 8px;
+}
+
+.astro-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 3px;
+}
+
+.sun-arc {
+  width: 100%;
+  max-width: 116px;
+  height: auto;
+  display: block;
+}
+
+.astro-main {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.astro-sub {
+  font-size: 10px;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.moon-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.peak-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  padding: 1px 0;
+  gap: 4px;
+}
+
+.peak-line span { color: var(--text-sub); font-weight: 700; }
+.peak-line small { color: var(--text-muted); font-size: 9.5px; white-space: nowrap; }
+
+/* ---- 時間帯別テーブル ---- */
+.hourly-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+  margin-bottom: 12px;
+}
+
+.hourly-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hourly-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.seg-toggle {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.seg-btn.is-active {
+  background: var(--teal-strong);
+  color: #ffffff;
+}
+
+.hourly-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.hr-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.hr-mode-all {
+  grid-template-columns: repeat(8, minmax(40px, 1fr));
+}
+
+.hr-mode-morning {
+  grid-template-columns: repeat(10, minmax(44px, 1fr));
+}
+
+.hr-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: center;
+  gap: 2px;
+}
+
+.hr-col.is-core {
+  background: var(--teal-soft);
+  border-color: rgba(21, 96, 100, 0.28);
+}
+
+.hr-col.is-now {
+  border-color: #c2410c;
+  box-shadow: inset 0 0 0 1px #c2410c;
+}
+
+.hr-time { font-weight: 800; color: var(--text-main); white-space: nowrap; }
+.hr-temp { font-weight: 700; }
+.hr-prob { font-size: 9px; color: var(--text-muted); }
+.hr-sep { width: 70%; height: 1px; background: var(--border-subtle); margin: 2px 0; }
+.hr-wave { font-weight: 900; font-size: 10.5px; white-space: nowrap; }
+.hr-wave small { font-size: 8.5px; font-weight: 700; }
+.hr-per { font-size: 9px; color: var(--text-sub); }
+.hr-rel { font-size: 8.5px; font-weight: 800; white-space: nowrap; }
+.hr-ws { font-weight: 800; font-size: 10.5px; }
+.hr-gust { font-size: 8.5px; color: var(--text-muted); white-space: nowrap; }
+.hr-tide { font-size: 9px; font-weight: 700; white-space: nowrap; }
+.hr-tide small { font-size: 7.5px; }
+.hr-tdir { font-size: 10px; font-weight: 800; color: var(--teal-strong); }
+
+.hourly-note {
+  margin-top: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ---- スコア内訳 ---- */
+.breakdown-section {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}
+
+.breakdown-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin-bottom: 6px;
+}
+
+.bd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+.bd-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-sub);
+}
+
+/* ---- 7日比較タブ ---- */
+.cmp-header {
+  padding: 4px 4px 10px;
+}
+
+.cmp-header h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.cmp-header p {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  color: var(--text-sub);
+}
+
+.cmp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cmp-row {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-left: 5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 8px;
+}
+
+.rank-border-best { border-left-color: var(--best-fg); }
+.rank-border-good { border-left-color: var(--good-fg); }
+.rank-border-warn { border-left-color: var(--warn-fg); }
+.rank-border-bad { border-left-color: var(--bad-fg); }
+
+.cmp-date {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.cmp-date span {
+  font-size: 12px;
+  margin-left: 2px;
+}
+
+.cmp-tide-name {
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-top: 1px;
+}
+
+.cmp-best-badge {
+  background: var(--best-bg);
+  color: var(--best-fg);
+  font-weight: 800;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 4px;
+}
+
+.cmp-rank-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.cmp-trend {
+  font-size: 10px;
+  color: var(--text-sub);
+  font-weight: 700;
+}
+
+.cmp-metrics {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--bg-subtle);
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+.cmp-metrics small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.cmp-metrics strong {
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cmp-sub {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.cmp-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-sub);
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* ---- ガイドタブ ---- */
+.guide-card h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--teal-strong);
+}
+
+.guide-dl dt {
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+.guide-dl dd {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-sub);
+}
+
+.guide-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-sub);
+}
+
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ext-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid var(--border-subtle);
+}
+
+.disclaimer-card p {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-sub);
+  margin: 0 0 6px;
+}
+
+/* ---- 設定モーダル ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 26, 0.55);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-card);
+  border-radius: 20px 20px 0 0;
+  padding: 16px 16px max(22px, env(safe-area-inset-bottom));
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.25);
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-row select {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.primary-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--teal-strong);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  padding: 8px 0 12px;
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-wrap">
+        <h1 class="brand-title"><span class="brand-dot" aria-hidden="true"></span>三島海岸 サーフ海況</h1>
+        <div class="brand-sub">南房総・丸山川河口 / 夜明け前〜午前特化</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="夜明け前ダークモードに切替">夜明</button>
+        <button type="button" id="btn-settings" class="icon-btn" aria-label="設定を開く">設定</button>
+        <button type="button" id="btn-refresh" class="icon-btn" aria-label="最新データを取得"><span class="refresh-glyph">↻</span> 更新</button>
+      </div>
+    </header>
+
+    <div id="data-status-bar" class="status-bar status-loading" role="status" aria-live="polite">
+      <span>海況データを読み込み中...</span>
+    </div>
+
+    <div class="sticky-nav">
+      <div id="week-strip" class="week-strip" role="group" aria-label="7日間の出撃候補日"></div>
+      <nav class="main-tabs" role="tablist" aria-label="表示切替">
+        <button type="button" id="tab-btn-detail" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-detail">日別詳細</button>
+        <button type="button" id="tab-btn-compare" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-compare">7日比較</button>
+        <button type="button" id="tab-btn-guide" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-guide">三島ガイド</button>
+      </nav>
+    </div>
+
+    <main>
+      <section id="panel-detail" role="tabpanel" aria-labelledby="tab-btn-detail">
+        <div id="detail-card-host"></div>
+      </section>
+
+      <section id="panel-compare" role="tabpanel" aria-labelledby="tab-btn-compare" hidden>
+        <div id="compare-host"></div>
+      </section>
+
+      <section id="panel-guide" role="tabpanel" aria-labelledby="tab-btn-guide" hidden>
+        <div id="guide-host"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      釣行参考用（最終判断は公式情報・現地目視で確認）｜出典: Open-Meteo / 気象庁 布良潮位定数
+    </footer>
+  </div>
+
+  <!-- 設定モーダル -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="settings-title">評価条件のカスタマイズ</h2>
+        <button type="button" id="btn-close-settings" class="icon-btn" aria-label="閉じる">閉じる</button>
+      </div>
+      <div class="form-row">
+        <label for="set-start-hour">釣行開始時刻（既定 4時）</label>
+        <select id="set-start-hour">
+          <option value="3">3:00</option>
+          <option value="4" selected>4:00</option>
+          <option value="5">5:00</option>
+          <option value="6">6:00</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="set-end-hour">釣行終了時刻（既定 11時）</label>
+        <select id="set-end-hour">
+          <option value="9">9:00</option>
+          <option value="10">10:00</option>
+          <option value="11" selected>11:00</option>
+          <option value="12">12:00</option>
+          <option value="13">13:00</option>
+          <option value="14">14:00</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="set-wave-warn">波高「注意」ライン</label>
+        <select id="set-wave-warn">
+          <option value="1.2">1.2m（安全重視）</option>
+          <option value="1.5" selected>1.5m（標準）</option>
+          <option value="1.8">1.8m（やや攻め）</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="set-onshore-warn">向かい風「注意」ライン</label>
+        <select id="set-onshore-warn">
+          <option value="4.0">4.0m/s（快適重視）</option>
+          <option value="5.0" selected>5.0m/s（標準）</option>
+          <option value="6.5">6.5m/s（ヘビー対応）</option>
+        </select>
+      </div>
+      <button type="button" id="btn-save-settings" class="primary-btn">保存して再評価する</button>
+    </div>
+  </div>
+
+  <script>window.MSF_STANDALONE = true;</script>
+<script>/* === astro.js === */
+(function () {
+  "use strict";
+
+  var DEG2RAD = Math.PI / 180;
+  var RAD2DEG = 180 / Math.PI;
+  var ZENITH_SUN = 90.833;
+  var ZENITH_CIVIL = 96.0;
+  var SYNODIC_MONTH = 29.530588853;
+
+  // 三島海岸（丸山川河口）代表座標 & 布良（MR）潮汐参照子午線
+  var DEFAULT_LAT = 35.0040;
+  var DEFAULT_LON = 139.9761;
+  var MERA_L_REF = 139.83;
+  var MERA_Z0 = 93.0; // 潮位表基準面に対する平均水面 (cm)
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function formatClockMin(min) {
+    if (typeof min !== "number" || !Number.isFinite(min)) {
+      return "--:--";
+    }
+    var total = ((Math.round(min) % 1440) + 1440) % 1440;
+    var hh = Math.floor(total / 60);
+    var mm = total % 60;
+    return pad2(hh) + ":" + pad2(mm);
+  }
+
+  function normDeg360(deg) {
+    var r = deg % 360;
+    return r < 0 ? r + 360 : r;
+  }
+
+  function julianDayUTC(year, month, day) {
+    var y = year;
+    var m = month;
+    if (m <= 2) {
+      y -= 1;
+      m += 12;
+    }
+    var A = Math.floor(y / 100);
+    var B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + B - 1524.5;
+  }
+
+  function julianCentury(jd) {
+    return (jd - 2451545.0) / 36525.0;
+  }
+
+  // JST年月日を "YYYY-MM-DD" から安全にパース
+  function parseDateKey(dateKey) {
+    if (typeof dateKey === "string") {
+      var m = dateKey.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) {
+        return {
+          year: parseInt(m[1], 10),
+          month: parseInt(m[2], 10),
+          day: parseInt(m[3], 10)
+        };
+      }
+    }
+    var d = (dateKey instanceof Date) ? dateKey : new Date(dateKey);
+    if (!Number.isFinite(d.getTime())) {
+      d = new Date();
+    }
+    var jst = new Date(d.getTime() + 9 * 3600000);
+    return {
+      year: jst.getUTCFullYear(),
+      month: jst.getUTCMonth() + 1,
+      day: jst.getUTCDate()
+    };
+  }
+
+  function makeDateKey(year, month, day) {
+    return year + "-" + pad2(month) + "-" + pad2(day);
+  }
+
+  function addDaysToKey(dateKey, deltaDays) {
+    var p = parseDateKey(dateKey);
+    var utcMs = Date.UTC(p.year, p.month - 1, p.day) + deltaDays * 86400000;
+    var d = new Date(utcMs);
+    return makeDateKey(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+  }
+
+  function getWeekdayJa(dateKey) {
+    var p = parseDateKey(dateKey);
+    var d = new Date(Date.UTC(p.year, p.month - 1, p.day));
+    var names = ["日", "月", "火", "水", "木", "金", "土"];
+    return {
+      index: d.getUTCDay(),
+      label: names[d.getUTCDay()]
+    };
+  }
+
+  function getJSTNow() {
+    var now = new Date();
+    var jst = new Date(now.getTime() + 9 * 3600000);
+    return {
+      year: jst.getUTCFullYear(),
+      month: jst.getUTCMonth() + 1,
+      day: jst.getUTCDate(),
+      hour: jst.getUTCHours(),
+      minute: jst.getUTCMinutes(),
+      minutesOfDay: jst.getUTCHours() * 60 + jst.getUTCMinutes(),
+      dateKey: makeDateKey(jst.getUTCFullYear(), jst.getUTCMonth() + 1, jst.getUTCDate()),
+      clockStr: pad2(jst.getUTCHours()) + ":" + pad2(jst.getUTCMinutes())
+    };
+  }
+
+  // ---- NOAA 太陽位置アルゴリズム ----
+  function solarParamsAtJD(jd) {
+    var T = julianCentury(jd);
+    var L0 = normDeg360(280.46646 + T * (36000.76983 + 0.0003032 * T));
+    var M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+    var Mrad = M * DEG2RAD;
+    var e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+    var C = Math.sin(Mrad) * (1.914602 - T * (0.004817 + 0.000014 * T)) +
+      Math.sin(2 * Mrad) * (0.019993 - 0.000101 * T) +
+      Math.sin(3 * Mrad) * 0.000289;
+    var sunTrueLon = L0 + C;
+    var omega = 125.04 - 1934.136 * T;
+    var sunAppLon = sunTrueLon - 0.00569 - 0.00478 * Math.sin(omega * DEG2RAD);
+    var sec = 21.448 - T * (46.8150 + T * (0.00059 - T * 0.001813));
+    var meanObliq = 23.0 + (26.0 + sec / 60.0) / 60.0;
+    var obliqCorr = meanObliq + 0.00256 * Math.cos(omega * DEG2RAD);
+    var obliqRad = obliqCorr * DEG2RAD;
+    var sinDecl = Math.sin(obliqRad) * Math.sin(sunAppLon * DEG2RAD);
+    var declRad = Math.asin(Math.max(-1, Math.min(1, sinDecl)));
+    var y = Math.tan(obliqRad / 2);
+    y = y * y;
+    var L0rad = L0 * DEG2RAD;
+    var eqTime = 4.0 * RAD2DEG * (
+      y * Math.sin(2.0 * L0rad) -
+      2.0 * e * Math.sin(Mrad) +
+      4.0 * e * y * Math.sin(Mrad) * Math.cos(2.0 * L0rad) -
+      0.5 * y * y * Math.sin(4.0 * L0rad) -
+      1.25 * e * e * Math.sin(2.0 * Mrad)
+    );
+    return {
+      declRad: declRad,
+      eqTime: eqTime
+    };
+  }
+
+  function hourAngleDeg(latRad, declRad, zenithDeg) {
+    var denom = Math.cos(latRad) * Math.cos(declRad);
+    if (Math.abs(denom) < 1e-12) {
+      return null;
+    }
+    var cosH = Math.cos(zenithDeg * DEG2RAD) / denom - Math.tan(latRad) * Math.tan(declRad);
+    if (cosH > 1 || cosH < -1) {
+      return null;
+    }
+    return Math.acos(cosH) * RAD2DEG;
+  }
+
+  function calcEventMin(jd0, lon, tzOffsetHours, latRad, zenithDeg, isMorning) {
+    var approxUTCMin = 720 - 4 * lon;
+    var params0 = solarParamsAtJD(jd0 + approxUTCMin / 1440);
+    var ha0 = hourAngleDeg(latRad, params0.declRad, zenithDeg);
+    if (ha0 === null) {
+      return null;
+    }
+    var firstUTCMin = 720 - 4 * (lon + (isMorning ? ha0 : -ha0)) - params0.eqTime;
+    var params1 = solarParamsAtJD(jd0 + firstUTCMin / 1440);
+    var ha1 = hourAngleDeg(latRad, params1.declRad, zenithDeg);
+    if (ha1 === null) {
+      return null;
+    }
+    var refinedUTCMin = 720 - 4 * (lon + (isMorning ? ha1 : -ha1)) - params1.eqTime;
+    return refinedUTCMin + tzOffsetHours * 60;
+  }
+
+  function calcSunTimes(dateKey, lat, lon) {
+    var p = parseDateKey(dateKey);
+    var useLat = (typeof lat === "number" && Number.isFinite(lat)) ? lat : DEFAULT_LAT;
+    var useLon = (typeof lon === "number" && Number.isFinite(lon)) ? lon : DEFAULT_LON;
+    var jd0 = julianDayUTC(p.year, p.month, p.day);
+    var latRad = useLat * DEG2RAD;
+    var tzOffset = 9;
+
+    var noonParams0 = solarParamsAtJD(jd0 + (720 - 4 * useLon) / 1440);
+    var noonUTC0 = 720 - 4 * useLon - noonParams0.eqTime;
+    var noonParams1 = solarParamsAtJD(jd0 + noonUTC0 / 1440);
+    var solarNoonMin = 720 - 4 * useLon - noonParams1.eqTime + tzOffset * 60;
+
+    var dawnMin = calcEventMin(jd0, useLon, tzOffset, latRad, ZENITH_CIVIL, true);
+    var sunriseMin = calcEventMin(jd0, useLon, tzOffset, latRad, ZENITH_SUN, true);
+    var sunsetMin = calcEventMin(jd0, useLon, tzOffset, latRad, ZENITH_SUN, false);
+    var duskMin = calcEventMin(jd0, useLon, tzOffset, latRad, ZENITH_CIVIL, false);
+
+    return {
+      dawnMin: dawnMin,
+      sunriseMin: sunriseMin,
+      solarNoonMin: solarNoonMin,
+      sunsetMin: sunsetMin,
+      duskMin: duskMin,
+      dawnStr: formatClockMin(dawnMin),
+      sunriseStr: formatClockMin(sunriseMin),
+      solarNoonStr: formatClockMin(solarNoonMin),
+      sunsetStr: formatClockMin(sunsetMin),
+      duskStr: formatClockMin(duskMin)
+    };
+  }
+
+  // ---- 月齢・輝面率・気象庁方式 潮回り判定 ----
+  function getAstroElementsUTC(utcMs) {
+    var j2000Ms = Date.UTC(2000, 0, 1, 12, 0, 0);
+    var daysSinceJ2000 = (utcMs - j2000Ms) / 86400000.0;
+    var T = daysSinceJ2000 / 36525.0;
+    var s = normDeg360(218.3164477 + 481267.88123421 * T); // 月の平均黄経
+    var h = normDeg360(280.4664567 + 36000.76982779 * T);  // 太陽の平均黄経
+    var p = normDeg360(83.3532465 + 4069.0137287 * T);     // 月の近地点黄経
+    var N = normDeg360(125.0445479 - 1934.1362891 * T);    // 月の昇交点黄経
+    var Msun = normDeg360(357.5291092 + 35999.0502909 * T);
+    var Mmoon = normDeg360(134.9633964 + 477198.8675055 * T);
+    return {
+      T: T,
+      s: s,
+      h: h,
+      p: p,
+      N: N,
+      Msun: Msun,
+      Mmoon: Mmoon
+    };
+  }
+
+  function calcMoonPhase(dateKey, hourJST) {
+    var p = parseDateKey(dateKey);
+    var hr = (typeof hourJST === "number" && Number.isFinite(hourJST)) ? hourJST : 6;
+    // JST -> UTC
+    var utcMs = Date.UTC(p.year, p.month - 1, p.day, 0, 0, 0) + (hr - 9) * 3600000;
+    var el = getAstroElementsUTC(utcMs);
+
+    // 太陽・月の視黄経（簡易中心差＋出差・二均差補正で月齢精度向上）
+    var Ms = el.Msun * DEG2RAD;
+    var Mm = el.Mmoon * DEG2RAD;
+    var Dmean = normDeg360(el.s - el.h);
+    var Drad = Dmean * DEG2RAD;
+
+    var sunLon = el.h + 1.9148 * Math.sin(Ms) + 0.0200 * Math.sin(2 * Ms);
+    var moonLon = el.s +
+      6.2886 * Math.sin(Mm) +
+      1.2740 * Math.sin(2 * Drad - Mm) +
+      0.6583 * Math.sin(2 * Drad) +
+      0.2136 * Math.sin(2 * Mm) -
+      0.1856 * Math.sin(Ms);
+
+    var elong = normDeg360(moonLon - sunLon); // 0=新月, 180=満月
+    var age = (elong / 360.0) * SYNODIC_MONTH;
+    var illumination = Math.round(((1 - Math.cos(elong * DEG2RAD)) / 2) * 100);
+
+    // 気象庁方式: 朔(0°)/望(180°)との離角で潮回り判定
+    // 正午の月齢ではなく当日の基準時刻(JST 12:00)に近い判定を使う
+    var elongNoon = elong;
+    if (hr !== 12) {
+      var utcNoon = Date.UTC(p.year, p.month - 1, p.day, 3, 0, 0); // 12:00 JST = 03:00 UTC
+      var elN = getAstroElementsUTC(utcNoon);
+      var MsN = elN.Msun * DEG2RAD;
+      var MmN = elN.Mmoon * DEG2RAD;
+      var DN = normDeg360(elN.s - elN.h) * DEG2RAD;
+      var sLN = elN.h + 1.9148 * Math.sin(MsN) + 0.0200 * Math.sin(2 * MsN);
+      var mLN = elN.s + 6.2886 * Math.sin(MmN) + 1.2740 * Math.sin(2 * DN - MmN) +
+        0.6583 * Math.sin(2 * DN) + 0.2136 * Math.sin(2 * MmN) - 0.1856 * Math.sin(MsN);
+      elongNoon = normDeg360(mLN - sLN);
+    }
+
+    var tideName = getTideNameFromElong(elongNoon);
+    var phaseLabel = getMoonPhaseLabel(age);
+
+    return {
+      age: Math.round(age * 10) / 10,
+      elongDeg: elong,
+      illumination: illumination,
+      tideName: tideName,
+      phaseLabel: phaseLabel
+    };
+  }
+
+  // 気象庁方式の潮回り近似（朔・望基準の離角帯）
+  function getTideNameFromElong(elongDeg) {
+    var d = normDeg360(elongDeg);
+    // 0°=新月, 180°=満月
+    if (d < 36 || d >= 348 || (d >= 168 && d < 216)) {
+      return "大潮";
+    }
+    if ((d >= 36 && d < 72) || (d >= 132 && d < 168) || (d >= 216 && d < 252) || (d >= 312 && d < 348)) {
+      return "中潮";
+    }
+    if ((d >= 72 && d < 108) || (d >= 252 && d < 288)) {
+      return "小潮";
+    }
+    if ((d >= 108 && d < 120) || (d >= 288 && d < 300)) {
+      return "長潮";
+    }
+    return "若潮";
+  }
+
+  function getMoonPhaseLabel(age) {
+    if (age < 1.8 || age >= 27.8) return "新月";
+    if (age < 6.4) return "三日月";
+    if (age < 8.4) return "上弦";
+    if (age < 13.8) return "十三夜";
+    if (age < 16.0) return "満月";
+    if (age < 21.0) return "十六夜・更待";
+    if (age < 23.0) return "下弦";
+    return "有明月";
+  }
+
+  // ---- 気象庁「布良(MR)」調和定数による9分潮 天文潮位計算 ----
+  function calcTideCmAtUTC(utcMs, z0Offset) {
+    var el = getAstroElementsUTC(utcMs);
+    var d = new Date(utcMs);
+    var ut = d.getUTCHours() + d.getUTCMinutes() / 60.0 + d.getUTCSeconds() / 3600.0;
+    var Nr = el.N * DEG2RAD;
+
+    // 節点因子 f, u (Schureman 近似)
+    var fM2 = 1.0 - 0.037 * Math.cos(Nr);
+    var uM2 = -2.1 * Math.sin(Nr);
+    var fK1 = 1.006 + 0.115 * Math.cos(Nr) - 0.009 * Math.cos(2 * Nr);
+    var uK1 = -8.9 * Math.sin(Nr) + 0.7 * Math.sin(2 * Nr);
+    var fO1 = 1.009 + 0.187 * Math.cos(Nr) - 0.015 * Math.cos(2 * Nr);
+    var uO1 = 10.8 * Math.sin(Nr) - 1.3 * Math.sin(2 * Nr);
+    var fK2 = 1.024 + 0.286 * Math.cos(Nr) + 0.008 * Math.cos(2 * Nr);
+    var uK2 = -17.7 * Math.sin(Nr) + 0.7 * Math.sin(2 * Nr);
+
+    var Tl = 15.0 * ut + MERA_L_REF;
+    var h = el.h;
+    var s = el.s;
+    var p = el.p;
+
+    var z = (typeof z0Offset === "number" && Number.isFinite(z0Offset)) ? z0Offset : MERA_Z0;
+    // 主要4分潮（気象庁公式 布良）
+    z += fM2 * 35.61 * Math.cos((2 * (Tl + h - s) + uM2 - 140.10) * DEG2RAD);
+    z += 1.0 * 16.96 * Math.cos((2 * Tl - 169.29) * DEG2RAD);
+    z += fK1 * 23.20 * Math.cos(((Tl + h + 90.0) + uK1 - 176.45) * DEG2RAD);
+    z += fO1 * 18.12 * Math.cos(((Tl + h - 2 * s - 90.0) + uO1 - 157.43) * DEG2RAD);
+    // 副分潮・年周潮（平衡潮比率補正）
+    z += fM2 * 6.45 * Math.cos((2 * (Tl + h - s) - (s - p) + uM2 - 133.0) * DEG2RAD);
+    z += fK2 * 4.62 * Math.cos((2 * (Tl + h) + uK2 - 166.0) * DEG2RAD);
+    z += 1.0 * 7.60 * Math.cos(((Tl - h - 90.0) - 174.0) * DEG2RAD);
+    z += fO1 * 3.55 * Math.cos(((Tl + h - 3 * s + p - 90.0) + uO1 - 150.0) * DEG2RAD);
+    z += 1.0 * 8.12 * Math.cos((h - 155.0) * DEG2RAD);
+    return z;
+  }
+
+  function calcTideCmAtJST(dateKey, minutesFromMidnight) {
+    var p = parseDateKey(dateKey);
+    var utcMs = Date.UTC(p.year, p.month - 1, p.day, 0, 0, 0) + (minutesFromMidnight - 540) * 60000;
+    return calcTideCmAtUTC(utcMs);
+  }
+
+  // 1日分の潮位データ（10分刻み・満干潮・変化速度付き）
+  function calcDayTide(dateKey) {
+    var p = parseDateKey(dateKey);
+    var baseUtcMs = Date.UTC(p.year, p.month - 1, p.day, 0, 0, 0) - 540 * 60000; // JST 00:00
+
+    // 満干潮の端検出のため前後1時間余裕を持って5分刻み評価
+    var raw = [];
+    var stepExt = 5;
+    for (var m = -60; m <= 1500; m += stepExt) {
+      raw.push({
+        min: m,
+        cm: calcTideCmAtUTC(baseUtcMs + m * 60000)
+      });
+    }
+
+    var highs = [];
+    var lows = [];
+    for (var i = 1; i < raw.length - 1; i++) {
+      var prev = raw[i - 1].cm;
+      var curr = raw[i].cm;
+      var next = raw[i + 1].cm;
+      var curMin = raw[i].min;
+      if (curMin < 0 || curMin >= 1440) {
+        continue;
+      }
+      if (curr > prev && curr >= next) {
+        highs.push({
+          min: curMin,
+          timeStr: formatClockMin(curMin),
+          cm: Math.round(curr)
+        });
+      } else if (curr < prev && curr <= next) {
+        lows.push({
+          min: curMin,
+          timeStr: formatClockMin(curMin),
+          cm: Math.round(curr)
+        });
+      }
+    }
+
+    // 10分刻みシリーズ（0〜1440分: 145点）
+    var series = [];
+    var minCm = Infinity;
+    var maxCm = -Infinity;
+    for (var t = 0; t <= 1440; t += 10) {
+      var cm = calcTideCmAtUTC(baseUtcMs + t * 60000);
+      var cmPrev = calcTideCmAtUTC(baseUtcMs + (t - 15) * 60000);
+      var cmNext = calcTideCmAtUTC(baseUtcMs + (t + 15) * 60000);
+      var rateCmPerHour = (cmNext - cmPrev) * 2.0; // 30分差 -> 1時間あたり
+      if (cm < minCm) minCm = cm;
+      if (cm > maxCm) maxCm = cm;
+      series.push({
+        min: t,
+        hour: t / 60,
+        cm: Math.round(cm * 10) / 10,
+        rate: Math.round(rateCmPerHour * 10) / 10
+      });
+    }
+
+    // 1時間ごとの簡易ルックアップ
+    var hourly = [];
+    for (var h = 0; h < 24; h++) {
+      var minH = h * 60;
+      var cmH = calcTideCmAtUTC(baseUtcMs + minH * 60000);
+      var cmHPrev = calcTideCmAtUTC(baseUtcMs + (minH - 20) * 60000);
+      var cmHNext = calcTideCmAtUTC(baseUtcMs + (minH + 20) * 60000);
+      var rateH = (cmHNext - cmHPrev) * 1.5;
+      var state = getTideStateFromRate(rateH);
+      hourly.push({
+        hour: h,
+        cm: Math.round(cmH),
+        rate: Math.round(rateH * 10) / 10,
+        state: state
+      });
+    }
+
+    // 全極値を時刻順でまとめたイベント配列
+    var events = [];
+    highs.forEach(function (ev) {
+      events.push({ type: "high", min: ev.min, timeStr: ev.timeStr, cm: ev.cm });
+    });
+    lows.forEach(function (ev) {
+      events.push({ type: "low", min: ev.min, timeStr: ev.timeStr, cm: ev.cm });
+    });
+    events.sort(function (a, b) { return a.min - b.min; });
+
+    // 日較差（最大 - 最小）
+    var rangeCm = Math.round(maxCm - minCm);
+
+    return {
+      dateKey: dateKey,
+      station: "布良(MR)基準",
+      z0: MERA_Z0,
+      series: series,
+      hourly: hourly,
+      highs: highs,
+      lows: lows,
+      events: events,
+      minCm: Math.round(minCm),
+      maxCm: Math.round(maxCm),
+      rangeCm: rangeCm
+    };
+  }
+
+  function getTideStateFromRate(rateCmPerHour) {
+    if (rateCmPerHour >= 4) return "上げ潮";
+    if (rateCmPerHour <= -4) return "下げ潮";
+    return "潮止まり";
+  }
+
+  function getTideInfoAt(dayTide, minutesOfDay) {
+    var clamped = Math.max(0, Math.min(1440, minutesOfDay));
+    var idx = Math.min(dayTide.series.length - 1, Math.round(clamped / 10));
+    var pt = dayTide.series[idx];
+    var nextEvent = null;
+    for (var i = 0; i < dayTide.events.length; i++) {
+      if (dayTide.events[i].min > clamped) {
+        nextEvent = dayTide.events[i];
+        break;
+      }
+    }
+    return {
+      cm: Math.round(pt.cm),
+      rate: pt.rate,
+      state: getTideStateFromRate(pt.rate),
+      nextEvent: nextEvent
+    };
+  }
+
+  window.MSF_Astro = {
+    DEFAULT_LAT: DEFAULT_LAT,
+    DEFAULT_LON: DEFAULT_LON,
+    MERA_Z0: MERA_Z0,
+    pad2: pad2,
+    formatClockMin: formatClockMin,
+    parseDateKey: parseDateKey,
+    makeDateKey: makeDateKey,
+    addDaysToKey: addDaysToKey,
+    getWeekdayJa: getWeekdayJa,
+    getJSTNow: getJSTNow,
+    calcSunTimes: calcSunTimes,
+    calcMoonPhase: calcMoonPhase,
+    calcTideCmAtJST: calcTideCmAtJST,
+    calcDayTide: calcDayTide,
+    getTideStateFromRate: getTideStateFromRate,
+    getTideInfoAt: getTideInfoAt
+  };
+})();
+
+</script>
+<script>/* === scoring.js === */
+(function () {
+  "use strict";
+
+  // 三島海岸（南東向きオープンサーフ）物理定数
+  var COAST_NORMAL_DEG = 125;   // 陸→沖の外向き法線方位（南東）
+  var OFFSHORE_FROM_DEG = 305;  // 完全オフショア（北西から吹く追い風）
+  var COAST_AXIS_NE = 35;       // 海岸線の北東端
+  var COAST_AXIS_SW = 215;      // 海岸線の南西端
+
+  var COMPASS_16 = [
+    "北", "北北東", "北東", "東北東",
+    "東", "東南東", "南東", "南南東",
+    "南", "南南西", "南西", "西南西",
+    "西", "西北西", "北西", "北北西"
+  ];
+
+  function degToCompass(deg) {
+    if (typeof deg !== "number" || !Number.isFinite(deg)) return "--";
+    var norm = ((deg % 360) + 360) % 360;
+    return COMPASS_16[Math.round(norm / 22.5) % 16];
+  }
+
+  // 風向（吹いてくる方位 from）を三島海岸に対する相対風向へ分類
+  function classifyRelativeWind(windFromDeg) {
+    if (typeof windFromDeg !== "number" || !Number.isFinite(windFromDeg)) {
+      return {
+        category: "unknown",
+        label: "不明",
+        shortLabel: "--",
+        diffDeg: 0,
+        badgeTone: "neutral",
+        castImpact: 0
+      };
+    }
+    var diff = ((windFromDeg - OFFSHORE_FROM_DEG + 540) % 360) - 180;
+    var abs = Math.abs(diff);
+    // diff > 0: 北〜東寄り（海岸を正面に見て左→右へ抜ける側）
+    // diff < 0: 南西〜西寄り（右→左へ抜ける側）
+    if (abs <= 35) {
+      return {
+        category: "offshore",
+        label: "追い風",
+        shortLabel: "追い風",
+        english: "オフショア",
+        diffDeg: Math.round(diff),
+        badgeTone: "good",
+        castImpact: 1.0 // 最高
+      };
+    }
+    if (abs <= 65) {
+      return {
+        category: "side_off",
+        label: "斜め追い風",
+        shortLabel: "斜追",
+        english: "サイドオフ",
+        diffDeg: Math.round(diff),
+        badgeTone: "good",
+        castImpact: 0.78
+      };
+    }
+    if (abs <= 115) {
+      var sideDir = diff > 0 ? "左→右" : "右→左";
+      return {
+        category: "side",
+        label: "横風(" + sideDir + ")",
+        shortLabel: "横風",
+        english: "サイド",
+        sideDir: sideDir,
+        diffDeg: Math.round(diff),
+        badgeTone: "warn",
+        castImpact: 0.45
+      };
+    }
+    if (abs <= 145) {
+      return {
+        category: "side_on",
+        label: "斜め向かい風",
+        shortLabel: "斜向",
+        english: "サイドオン",
+        diffDeg: Math.round(diff),
+        badgeTone: "warn",
+        castImpact: 0.22
+      };
+    }
+    return {
+      category: "onshore",
+      label: "向かい風",
+      shortLabel: "向かい風",
+      english: "オンショア",
+      diffDeg: Math.round(diff),
+      badgeTone: "bad",
+      castImpact: 0.0
+    };
+  }
+
+  // 波向き（来る方位 from）と海岸法線 125° の関係
+  function classifyRelativeWave(waveFromDeg) {
+    if (typeof waveFromDeg !== "number" || !Number.isFinite(waveFromDeg)) {
+      return { label: "不明", shortLabel: "--", diffDeg: 0 };
+    }
+    var diff = ((waveFromDeg - COAST_NORMAL_DEG + 540) % 360) - 180;
+    var abs = Math.abs(diff);
+    if (abs <= 35) {
+      return { label: "正面うねり", shortLabel: "正面", diffDeg: Math.round(diff) };
+    }
+    if (abs <= 95) {
+      var side = diff > 0 ? "南寄り斜め" : "東寄り斜め";
+      return { label: side, shortLabel: "斜め", diffDeg: Math.round(diff) };
+    }
+    return { label: "陸寄り(沖出し)", shortLabel: "沖出し", diffDeg: Math.round(diff) };
+  }
+
+  function classifyWavePeriod(periodSec) {
+    if (typeof periodSec !== "number" || !Number.isFinite(periodSec)) {
+      return { label: "--", quality: "unknown", shortLabel: "--" };
+    }
+    if (periodSec >= 10.5) {
+      return { label: "長周期うねり", quality: "long", shortLabel: "長周期" };
+    }
+    if (periodSec >= 7.0) {
+      return { label: "標準うねり", quality: "mid", shortLabel: "標準" };
+    }
+    return { label: "風波・短周期", quality: "short", shortLabel: "風波" };
+  }
+
+  function classifyTurbidity(prev24hRainMm) {
+    var rain = (typeof prev24hRainMm === "number" && Number.isFinite(prev24hRainMm)) ? prev24hRainMm : 0;
+    if (rain >= 20) {
+      return {
+        level: "heavy",
+        label: "濁り・流木注意",
+        shortLabel: "濁り強",
+        rainMm: Math.round(rain * 10) / 10,
+        tone: "bad"
+      };
+    }
+    if (rain >= 5) {
+      return {
+        level: "moderate",
+        label: "やや濁り目安",
+        shortLabel: "やや濁",
+        rainMm: Math.round(rain * 10) / 10,
+        tone: "warn"
+      };
+    }
+    return {
+      level: "clear",
+      label: "クリア目安",
+      shortLabel: "クリア",
+      rainMm: Math.round(rain * 10) / 10,
+      tone: "good"
+    };
+  }
+
+  function wmoToInfo(code) {
+    var c = (typeof code === "number" && Number.isFinite(code)) ? Math.round(code) : 0;
+    if (c === 0) return { label: "快晴", icon: "sun" };
+    if (c === 1) return { label: "晴れ", icon: "sun" };
+    if (c === 2) return { label: "薄曇り", icon: "partly" };
+    if (c === 3) return { label: "曇り", icon: "cloud" };
+    if (c === 45 || c === 48) return { label: "霧", icon: "fog" };
+    if (c >= 51 && c <= 57) return { label: "霧雨", icon: "rain" };
+    if (c >= 61 && c <= 65) return { label: "雨", icon: "rain" };
+    if (c >= 66 && c <= 67) return { label: "みぞれ", icon: "rain" };
+    if (c >= 71 && c <= 77) return { label: "雪", icon: "snow" };
+    if (c >= 80 && c <= 82) return { label: "にわか雨", icon: "rain" };
+    if (c >= 85 && c <= 86) return { label: "雪", icon: "snow" };
+    if (c >= 95) return { label: "雷雨", icon: "thunder" };
+    return { label: "晴れ", icon: "partly" };
+  }
+
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  }
+
+  function avgValid(arr) {
+    var sum = 0;
+    var cnt = 0;
+    for (var i = 0; i < arr.length; i++) {
+      if (typeof arr[i] === "number" && Number.isFinite(arr[i])) {
+        sum += arr[i];
+        cnt++;
+      }
+    }
+    return cnt > 0 ? sum / cnt : null;
+  }
+
+  function maxValid(arr) {
+    var mx = -Infinity;
+    var found = false;
+    for (var i = 0; i < arr.length; i++) {
+      if (typeof arr[i] === "number" && Number.isFinite(arr[i])) {
+        if (arr[i] > mx) mx = arr[i];
+        found = true;
+      }
+    }
+    return found ? mx : null;
+  }
+
+  function minValid(arr) {
+    var mn = Infinity;
+    var found = false;
+    for (var i = 0; i < arr.length; i++) {
+      if (typeof arr[i] === "number" && Number.isFinite(arr[i])) {
+        if (arr[i] < mn) mn = arr[i];
+        found = true;
+      }
+    }
+    return found ? mn : null;
+  }
+
+  // 円周平均（角度 deg）
+  function avgAngle(degs) {
+    var sx = 0;
+    var sy = 0;
+    var cnt = 0;
+    for (var i = 0; i < degs.length; i++) {
+      if (typeof degs[i] === "number" && Number.isFinite(degs[i])) {
+        var r = degs[i] * Math.PI / 180;
+        sx += Math.cos(r);
+        sy += Math.sin(r);
+        cnt++;
+      }
+    }
+    if (cnt === 0) return null;
+    var a = Math.atan2(sy, sx) * 180 / Math.PI;
+    return (a + 360) % 360;
+  }
+
+  // 1時間毎の魚活性推定（0〜100）
+  function calcFishActivitySeries(hours, sun, tide, pressureDeltaCore) {
+    var points = [];
+    var dawnMin = (sun.dawnMin !== null) ? sun.dawnMin : 360;
+    var srMin = (sun.sunriseMin !== null) ? sun.sunriseMin : 390;
+    var ssMin = (sun.sunsetMin !== null) ? sun.sunsetMin : 1020;
+    var duskMin = (sun.duskMin !== null) ? sun.duskMin : 1050;
+
+    // 30分刻みで滑らかに生成
+    for (var m = 0; m <= 1440; m += 30) {
+      var hrFloat = m / 60;
+      var hIdx = Math.min(23, Math.floor(hrFloat));
+      var hData = hours[hIdx] || {};
+      var tideInfo = window.MSF_Astro.getTideInfoAt(tide, m);
+
+      var score = 26;
+
+      // 朝マヅメ（市民薄明の30分前 〜 日の出後90分）
+      var amCenter = (dawnMin + srMin) / 2 + 20;
+      var amDist = Math.abs(m - amCenter);
+      if (amDist < 120) {
+        score += 34 * Math.exp(-(amDist * amDist) / (2 * 52 * 52));
+      }
+
+      // 夕マヅメ（日の入前60分 〜 薄明終了）
+      var pmCenter = (ssMin + duskMin) / 2 - 15;
+      var pmDist = Math.abs(m - pmCenter);
+      if (pmDist < 110) {
+        score += 24 * Math.exp(-(pmDist * pmDist) / (2 * 48 * 48));
+      }
+
+      // 潮動き（変化速度 5〜22 cm/h が好条件）
+      var absRate = Math.abs(tideInfo.rate);
+      if (absRate >= 4) {
+        score += Math.min(22, absRate * 1.15);
+      } else {
+        score -= 5; // 潮止まり
+      }
+
+      // 潮回りボーナス（大潮・中潮はやや上振れ）
+      // pressureDeltaCore が緩やかな下降なら活性UP
+      if (typeof pressureDeltaCore === "number" && Number.isFinite(pressureDeltaCore)) {
+        if (pressureDeltaCore <= -1.5 && pressureDeltaCore >= -6.0) {
+          score += 7;
+        } else if (pressureDeltaCore < -6.0) {
+          score -= 4; // 急低下は荒れ前
+        }
+      }
+
+      // 波高による適性（0.6〜1.2m の適度なサラシがプラス、2.0m超は大幅マイナス）
+      var wh = hData.waveHeight;
+      if (typeof wh === "number" && Number.isFinite(wh)) {
+        if (wh >= 0.5 && wh <= 1.25) {
+          score += 8;
+        } else if (wh > 1.75 && wh < 2.2) {
+          score -= 10;
+        } else if (wh >= 2.2) {
+          score -= 22;
+        } else if (wh < 0.35) {
+          score -= 3;
+        }
+      }
+
+      // 強風・強雨ペナルティ
+      var ws = hData.windSpeed;
+      if (typeof ws === "number" && ws >= 8) score -= 10;
+      if (typeof ws === "number" && ws >= 12) score -= 15;
+      var pr = hData.precipitation;
+      if (typeof pr === "number" && pr >= 3) score -= 8;
+
+      points.push({
+        min: m,
+        score: Math.round(clamp(score, 5, 98))
+      });
+    }
+
+    var peak = points[0];
+    for (var i = 1; i < points.length; i++) {
+      if (points[i].score > peak.score) {
+        peak = points[i];
+      }
+    }
+    return {
+      series: points,
+      peakMin: peak.min,
+      peakTimeStr: window.MSF_Astro.formatClockMin(peak.min),
+      peakScore: peak.score
+    };
+  }
+
+  function getActivityLabel(score) {
+    if (score >= 70) return "高い";
+    if (score >= 55) return "やや高い";
+    if (score >= 38) return "普通";
+    return "低め";
+  }
+
+  function getRankFromScore(score) {
+    if (score >= 75) return { code: "best", mark: "◎", label: "ベスト", badgeText: "◎ ベスト", tone: "best" };
+    if (score >= 58) return { code: "good", mark: "○", label: "良好", badgeText: "○ 良好", tone: "good" };
+    if (score >= 35) return { code: "warn", mark: "△", label: "注意", badgeText: "△ 注意", tone: "warn" };
+    return { code: "bad", mark: "×", label: "荒れ", badgeText: "× 荒れ", tone: "bad" };
+  }
+
+  // 単日分のサーフ評価
+  function evaluateDay(dayRaw, prevDayRaw, settings) {
+    var startHour = clamp(parseInt(settings.coreStartHour, 10) || 4, 0, 12);
+    var endHour = clamp(parseInt(settings.coreEndHour, 10) || 11, startHour + 1, 18);
+    var waveWarnM = (typeof settings.waveWarnM === "number") ? settings.waveWarnM : 1.5;
+    var onshoreWarnMs = (typeof settings.onshoreWarnMs === "number") ? settings.onshoreWarnMs : 5.0;
+
+    var astro = window.MSF_Astro;
+    var sun = astro.calcSunTimes(dayRaw.dateKey, astro.DEFAULT_LAT, astro.DEFAULT_LON);
+    var moon = astro.calcMoonPhase(dayRaw.dateKey, Math.round((startHour + endHour) / 2));
+    var tide = astro.calcDayTide(dayRaw.dateKey);
+    var wd = astro.getWeekdayJa(dayRaw.dateKey);
+
+    var hours = dayRaw.hours || [];
+    // 各時間に相対風向・相対波向・潮位情報を付与
+    var enrichedHours = hours.map(function (h, idx) {
+      var relW = classifyRelativeWind(h.windDir);
+      var relWave = classifyRelativeWave(h.waveDir);
+      var tideInfo = astro.getTideInfoAt(tide, idx * 60);
+      var wmo = wmoToInfo(h.weatherCode);
+      return {
+        hour: idx,
+        timeStr: astro.pad2(idx) + ":00",
+        temp: h.temp,
+        precipProb: h.precipProb,
+        precipitation: h.precipitation,
+        weatherCode: h.weatherCode,
+        weatherLabel: wmo.label,
+        weatherIcon: wmo.icon,
+        windSpeed: h.windSpeed,
+        windDir: h.windDir,
+        windCompass: degToCompass(h.windDir),
+        windGusts: h.windGusts,
+        relWind: relW,
+        pressure: h.pressure,
+        cloudCover: h.cloudCover,
+        waveHeight: h.waveHeight,
+        waveDir: h.waveDir,
+        waveCompass: degToCompass(h.waveDir),
+        wavePeriod: h.wavePeriod,
+        wavePeakPeriod: h.wavePeakPeriod,
+        windWaveHeight: h.windWaveHeight,
+        swellWaveHeight: h.swellWaveHeight,
+        swellWaveDir: h.swellWaveDir,
+        swellWavePeriod: h.swellWavePeriod,
+        sst: h.sst,
+        relWave: relWave,
+        tideCm: tideInfo.cm,
+        tideRate: tideInfo.rate,
+        tideState: tideInfo.state
+      };
+    });
+
+    // コア時間帯（例: 4:00〜11:00 含む）
+    var coreHours = enrichedHours.slice(startHour, endHour + 1);
+
+    var coreWaveAvg = avgValid(coreHours.map(function (h) { return h.waveHeight; }));
+    var coreWaveMax = maxValid(coreHours.map(function (h) { return h.waveHeight; }));
+    var coreWaveMin = minValid(coreHours.map(function (h) { return h.waveHeight; }));
+    var corePeriodAvg = avgValid(coreHours.map(function (h) { return h.wavePeriod; }));
+    var coreSwellMax = maxValid(coreHours.map(function (h) { return h.swellWaveHeight; }));
+    var coreWaveDirAvg = avgAngle(coreHours.map(function (h) { return h.waveDir; }));
+    var coreWindAvg = avgValid(coreHours.map(function (h) { return h.windSpeed; }));
+    var coreWindMax = maxValid(coreHours.map(function (h) { return h.windSpeed; }));
+    var coreGustMax = maxValid(coreHours.map(function (h) { return h.windGusts; }));
+    var coreWindDirAvg = avgAngle(coreHours.map(function (h) { return h.windDir; }));
+    var coreTempAvg = avgValid(coreHours.map(function (h) { return h.temp; }));
+    var coreTempMin = minValid(coreHours.map(function (h) { return h.temp; }));
+    var corePrecipProbMax = maxValid(coreHours.map(function (h) { return h.precipProb; }));
+    var corePrecipMax = maxValid(coreHours.map(function (h) { return h.precipitation; }));
+    var coreSstAvg = avgValid(coreHours.map(function (h) { return h.sst; }));
+    var coreRelWind = classifyRelativeWind(coreWindDirAvg);
+    var coreRelWave = classifyRelativeWave(coreWaveDirAvg);
+    var corePeriodInfo = classifyWavePeriod(corePeriodAvg);
+
+    // 1日全体の日最高・最低気温・最大波高/風速とピーク時刻
+    var dayTempMax = maxValid(enrichedHours.map(function (h) { return h.temp; }));
+    var dayTempMin = minValid(enrichedHours.map(function (h) { return h.temp; }));
+    var dayPrecipProbMax = maxValid(enrichedHours.map(function (h) { return h.precipProb; }));
+
+    var dayWavePeak = { value: -Infinity, hour: 0 };
+    var dayWindPeak = { value: -Infinity, hour: 0 };
+    var dayGustPeak = { value: -Infinity, hour: 0 };
+    enrichedHours.forEach(function (h) {
+      if (typeof h.waveHeight === "number" && h.waveHeight > dayWavePeak.value) {
+        dayWavePeak = { value: h.waveHeight, hour: h.hour };
+      }
+      if (typeof h.windSpeed === "number" && h.windSpeed > dayWindPeak.value) {
+        dayWindPeak = { value: h.windSpeed, hour: h.hour };
+      }
+      if (typeof h.windGusts === "number" && h.windGusts > dayGustPeak.value) {
+        dayGustPeak = { value: h.windGusts, hour: h.hour };
+      }
+    });
+
+    // コア時間帯の波トレンド（前半 vs 後半）
+    var half = Math.max(1, Math.floor(coreHours.length / 2));
+    var waveEarly = avgValid(coreHours.slice(0, half).map(function (h) { return h.waveHeight; }));
+    var waveLate = avgValid(coreHours.slice(coreHours.length - half).map(function (h) { return h.waveHeight; }));
+    var waveTrend = { code: "flat", arrow: "→", label: "横ばい", diff: 0 };
+    if (waveEarly !== null && waveLate !== null) {
+      var wdVal = waveLate - waveEarly;
+      waveTrend.diff = Math.round(wdVal * 100) / 100;
+      if (wdVal >= 0.25) {
+        waveTrend = { code: "rising", arrow: "↗", label: "後半上がる", diff: waveTrend.diff };
+      } else if (wdVal <= -0.25) {
+        waveTrend = { code: "falling", arrow: "↘", label: "落ち着く", diff: waveTrend.diff };
+      }
+    }
+
+    // 気圧トレンド（コア時間帯の開始 vs 終了、または0時 vs 9時）
+    var pStart = enrichedHours[startHour] ? enrichedHours[startHour].pressure : null;
+    var pEnd = enrichedHours[endHour] ? enrichedHours[endHour].pressure : null;
+    var pDelta = (pStart !== null && pEnd !== null) ? Math.round((pEnd - pStart) * 10) / 10 : null;
+    var pressureTrend = { label: "横ばい", arrow: "→", delta: pDelta, tone: "neutral" };
+    if (pDelta !== null) {
+      if (pDelta >= 2.0) pressureTrend = { label: "上昇傾向", arrow: "↗", delta: pDelta, tone: "good" };
+      else if (pDelta <= -2.5) pressureTrend = { label: "下降注意", arrow: "↘", delta: pDelta, tone: "bad" };
+      else if (pDelta <= -1.0) pressureTrend = { label: "緩やか下降", arrow: "↘", delta: pDelta, tone: "warn" };
+    }
+
+    // 前日24h降水量による濁り目安
+    var prev24hRain = 0;
+    if (prevDayRaw && Array.isArray(prevDayRaw.hours)) {
+      prevDayRaw.hours.forEach(function (ph) {
+        if (typeof ph.precipitation === "number" && Number.isFinite(ph.precipitation)) {
+          prev24hRain += ph.precipitation;
+        }
+      });
+    }
+    var turbidity = classifyTurbidity(prev24hRain);
+
+    // 水温前日比
+    var prevSst = null;
+    if (prevDayRaw && Array.isArray(prevDayRaw.hours)) {
+      prevSst = avgValid(prevDayRaw.hours.slice(startHour, endHour + 1).map(function (ph) { return ph.sst; }));
+    }
+    var sstDiff = (coreSstAvg !== null && prevSst !== null) ? Math.round((coreSstAvg - prevSst) * 10) / 10 : null;
+
+    // 朝マヅメ（日の出付近）の代表データ
+    var srHour = sun.sunriseMin !== null ? clamp(Math.round(sun.sunriseMin / 60), 0, 23) : 6;
+    var morningHour = enrichedHours[srHour] || enrichedHours[6] || enrichedHours[0];
+
+    // 魚活性曲線
+    var activity = calcFishActivitySeries(enrichedHours, sun, tide, pDelta);
+    var coreActScores = [];
+    for (var m = startHour * 60; m <= endHour * 60; m += 30) {
+      var ai = Math.min(activity.series.length - 1, Math.round(m / 30));
+      coreActScores.push(activity.series[ai].score);
+    }
+    var coreActPeak = maxValid(coreActScores) || 50;
+    var morningActIdx = Math.min(activity.series.length - 1, Math.round(((sun.sunriseMin || 390) / 30)));
+    var morningActScore = activity.series[morningActIdx].score;
+
+    // ---- 100点 サーフフィッシング総合スコア計算 ----
+    // 1. 波の釣りやすさ (35点)
+    var waveScore = 22;
+    var refWave = coreWaveMax !== null ? (coreWaveAvg * 0.65 + coreWaveMax * 0.35) : null;
+    if (refWave !== null) {
+      if (refWave >= 0.45 && refWave <= 1.05) waveScore = 35;
+      else if (refWave > 1.05 && refWave <= 1.35) waveScore = 28;
+      else if (refWave >= 0.25 && refWave < 0.45) waveScore = 30;
+      else if (refWave > 1.35 && refWave <= 1.6) waveScore = 17;
+      else if (refWave > 1.6 && refWave <= 1.95) waveScore = 9;
+      else if (refWave > 1.95) waveScore = 2;
+      else waveScore = 26;
+    }
+    // 長周期うねりボーナス/注意（波が高めの時の長周期うねりはセット波が危険）
+    if (corePeriodAvg !== null) {
+      if (corePeriodAvg >= 11.0 && coreWaveMax >= 1.3) waveScore -= 5;
+      else if (corePeriodAvg >= 7.5 && corePeriodAvg <= 10.5 && coreWaveMax <= 1.2) waveScore += 2;
+      else if (corePeriodAvg < 6.0 && coreWaveMax >= 1.0) waveScore -= 3;
+    }
+    waveScore = clamp(waveScore, 0, 35);
+
+    // 2. 風・キャスト適性 (30点)
+    var windScore = 18;
+    var wAvg = coreWindAvg !== null ? coreWindAvg : 3.0;
+    var wMax = coreWindMax !== null ? coreWindMax : wAvg;
+    var gMax = coreGustMax !== null ? coreGustMax : wMax;
+    var ci = coreRelWind.castImpact; // 0(オンショア) 〜 1(オフショア)
+
+    if (wAvg <= 2.5) windScore = 29;
+    else if (wAvg <= 4.0) windScore = 20 + ci * 9;
+    else if (wAvg <= 6.0) windScore = 10 + ci * 14;
+    else if (wAvg <= 8.0) windScore = 4 + ci * 10;
+    else windScore = 2;
+
+    if (gMax >= 14.0) windScore -= 10;
+    else if (gMax >= 11.0) windScore -= 6;
+    else if (gMax >= 9.0) windScore -= 3;
+    if (coreRelWind.category === "onshore" && wMax >= onshoreWarnMs) {
+      windScore -= 6;
+    }
+    windScore = clamp(Math.round(windScore), 0, 30);
+
+    // 3. 朝マヅメ潮動き (20点)
+    var tideMoveAvg = avgValid(coreHours.map(function (h) { return Math.abs(h.tideRate); })) || 8;
+    var tideScore = 10;
+    if (moon.tideName === "大潮") tideScore = 13;
+    else if (moon.tideName === "中潮") tideScore = 12;
+    else if (moon.tideName === "若潮") tideScore = 10;
+    else if (moon.tideName === "小潮") tideScore = 8;
+    else tideScore = 7;
+
+    if (tideMoveAvg >= 12) tideScore += 7;
+    else if (tideMoveAvg >= 8) tideScore += 5;
+    else if (tideMoveAvg >= 5) tideScore += 3;
+    // 朝マヅメに満干潮の前後があればプラス
+    var hasMorningEvent = tide.events.some(function (ev) {
+      return ev.min >= (startHour * 60) && ev.min <= (endHour * 60);
+    });
+    if (hasMorningEvent) tideScore += 2;
+    tideScore = clamp(tideScore, 0, 20);
+
+    // 4. 天気・気圧・濁り (15点)
+    var envScore = 11;
+    var prMax = corePrecipMax || 0;
+    if (prMax === 0 && (corePrecipProbMax || 0) <= 20) envScore = 14;
+    else if (prMax < 1.0) envScore = 11;
+    else if (prMax < 3.0) envScore = 7;
+    else envScore = 3;
+
+    if (turbidity.level === "heavy") envScore -= 4;
+    else if (turbidity.level === "moderate") envScore -= 1;
+    if (pDelta !== null && pDelta <= -5.0) envScore -= 3;
+    envScore = clamp(envScore, 0, 15);
+
+    var rawTotal = Math.round(waveScore + windScore + tideScore + envScore);
+    var totalScore = rawTotal;
+    var capReason = null;
+
+    // ---- ハード安全上限 ----
+    var isOnshoreStrong = (coreRelWind.category === "onshore" || coreRelWind.category === "side_on") && (coreWindMax || 0) >= 8.0;
+    var hasDangerWave = (coreWaveMax || 0) >= 2.0;
+    var hasDangerWind = (coreWindMax || 0) >= 10.0;
+
+    var hasWarnWave = (coreWaveMax || 0) >= waveWarnM;
+    var hasWarnGust = (coreGustMax || 0) >= 12.0;
+    var hasWarnRain = (corePrecipMax || 0) >= 3.0;
+    var hasWarnOnshore = (coreRelWind.category === "onshore" && (coreWindMax || 0) >= onshoreWarnMs);
+
+    if (hasDangerWave || hasDangerWind || isOnshoreStrong) {
+      if (totalScore > 29) totalScore = 29;
+      if (hasDangerWave) capReason = "波が最大" + coreWaveMax.toFixed(2) + "m（危険水準）";
+      else if (hasDangerWind) capReason = "強風" + coreWindMax.toFixed(1) + "m/s（危険水準）";
+      else capReason = "強い向かい風（荒れ模様）";
+    } else if (hasWarnWave || hasWarnGust || hasWarnRain || hasWarnOnshore) {
+      if (totalScore > 57) totalScore = 57;
+      if (hasWarnWave) capReason = "波が最大" + coreWaveMax.toFixed(2) + "mと高め";
+      else if (hasWarnGust) capReason = "突風最大" + coreGustMax.toFixed(1) + "m/sに注意";
+      else if (hasWarnOnshore) capReason = "向かい風" + coreWindMax.toFixed(1) + "m/sで釣りにくい";
+      else capReason = "強い雨予報";
+    }
+
+    var rank = getRankFromScore(totalScore);
+
+    // 1日全体が昼以降荒れるかの事前通知
+    var afternoonWaveWarning = null;
+    if (dayWavePeak.hour > endHour && dayWavePeak.value >= waveWarnM && (coreWaveMax || 0) < waveWarnM) {
+      afternoonWaveWarning = dayWavePeak.hour + "時頃から波" + dayWavePeak.value.toFixed(2) + "mへ上昇。午前中の早上がりが安心";
+    }
+
+    // 警告バナー & 実戦コメント生成
+    var alertInfo = buildAlertAndAdvice({
+      rank: rank,
+      capReason: capReason,
+      coreWaveAvg: coreWaveAvg,
+      coreWaveMax: coreWaveMax,
+      corePeriodAvg: corePeriodAvg,
+      corePeriodInfo: corePeriodInfo,
+      coreWindAvg: coreWindAvg,
+      coreWindMax: coreWindMax,
+      coreGustMax: coreGustMax,
+      coreRelWind: coreRelWind,
+      waveTrend: waveTrend,
+      dayWavePeak: dayWavePeak,
+      dayWindPeak: dayWindPeak,
+      afternoonWaveWarning: afternoonWaveWarning,
+      turbidity: turbidity,
+      pressureTrend: pressureTrend,
+      moon: moon,
+      tide: tide,
+      startHour: startHour,
+      endHour: endHour,
+      sun: sun
+    });
+
+    // 朝マヅメの潮状態要約
+    var morningTideInfo = astro.getTideInfoAt(tide, sun.sunriseMin !== null ? sun.sunriseMin : 390);
+    var tideDirSummary = morningTideInfo.state;
+    if (morningTideInfo.nextEvent) {
+      var neType = morningTideInfo.nextEvent.type === "high" ? "満潮" : "干潮";
+      tideDirSummary += "・次" + neType + morningTideInfo.nextEvent.timeStr + "(" + morningTideInfo.nextEvent.cm + "cm)";
+    }
+
+    return {
+      dateKey: dayRaw.dateKey,
+      month: astro.parseDateKey(dayRaw.dateKey).month,
+      day: astro.parseDateKey(dayRaw.dateKey).day,
+      weekday: wd.label,
+      weekdayIndex: wd.index,
+      sun: sun,
+      moon: moon,
+      tide: tide,
+      hours: enrichedHours,
+      coreStartHour: startHour,
+      coreEndHour: endHour,
+      core: {
+        waveAvg: coreWaveAvg !== null ? Math.round(coreWaveAvg * 100) / 100 : null,
+        waveMax: coreWaveMax !== null ? Math.round(coreWaveMax * 100) / 100 : null,
+        waveMin: coreWaveMin !== null ? Math.round(coreWaveMin * 100) / 100 : null,
+        periodAvg: corePeriodAvg !== null ? Math.round(corePeriodAvg * 10) / 10 : null,
+        periodInfo: corePeriodInfo,
+        swellMax: coreSwellMax !== null ? Math.round(coreSwellMax * 100) / 100 : null,
+        waveDirDeg: coreWaveDirAvg,
+        waveCompass: degToCompass(coreWaveDirAvg),
+        relWave: coreRelWave,
+        waveTrend: waveTrend,
+        windAvg: coreWindAvg !== null ? Math.round(coreWindAvg * 10) / 10 : null,
+        windMax: coreWindMax !== null ? Math.round(coreWindMax * 10) / 10 : null,
+        gustMax: coreGustMax !== null ? Math.round(coreGustMax * 10) / 10 : null,
+        windDirDeg: coreWindDirAvg,
+        windCompass: degToCompass(coreWindDirAvg),
+        relWind: coreRelWind,
+        tempAvg: coreTempAvg !== null ? Math.round(coreTempAvg) : null,
+        tempMin: coreTempMin !== null ? Math.round(coreTempMin) : null,
+        precipProbMax: corePrecipProbMax !== null ? Math.round(corePrecipProbMax) : 0,
+        precipMax: corePrecipMax !== null ? Math.round(corePrecipMax * 10) / 10 : 0,
+        sstAvg: coreSstAvg !== null ? Math.round(coreSstAvg * 10) / 10 : null,
+        sstDiff: sstDiff,
+        pressure: pStart !== null ? Math.round(pStart) : null,
+        pressureTrend: pressureTrend,
+        turbidity: turbidity,
+        tideDirSummary: tideDirSummary,
+        morningTideInfo: morningTideInfo
+      },
+      morningHour: morningHour,
+      dayMax: {
+        tempMax: dayTempMax !== null ? Math.round(dayTempMax) : null,
+        tempMin: dayTempMin !== null ? Math.round(dayTempMin) : null,
+        precipProbMax: dayPrecipProbMax !== null ? Math.round(dayPrecipProbMax) : 0,
+        waveVal: dayWavePeak.value > -Infinity ? Math.round(dayWavePeak.value * 100) / 100 : null,
+        waveHour: dayWavePeak.hour,
+        windVal: dayWindPeak.value > -Infinity ? Math.round(dayWindPeak.value * 10) / 10 : null,
+        windHour: dayWindPeak.hour,
+        gustVal: dayGustPeak.value > -Infinity ? Math.round(dayGustPeak.value * 10) / 10 : null,
+        gustHour: dayGustPeak.hour
+      },
+      activity: {
+        series: activity.series,
+        peakMin: activity.peakMin,
+        peakTimeStr: activity.peakTimeStr,
+        peakScore: activity.peakScore,
+        morningScore: morningActScore,
+        morningLabel: getActivityLabel(morningActScore),
+        corePeakScore: coreActPeak
+      },
+      score: totalScore,
+      rawScore: rawTotal,
+      scoreBreakdown: {
+        wave: waveScore,
+        wind: windScore,
+        tide: tideScore,
+        env: envScore
+      },
+      rank: rank,
+      capReason: capReason,
+      alertBanner: alertInfo.banner,
+      advice: alertInfo.advice,
+      afternoonWaveWarning: afternoonWaveWarning
+    };
+  }
+
+  function buildAlertAndAdvice(ctx) {
+    var banner = null;
+    var parts = [];
+
+    if (ctx.rank.code === "bad") {
+      banner = {
+        tone: "bad",
+        title: (ctx.capReason || "荒れ模様の予報") + "。この日はサーフ釣行を避けるのが無難です",
+        sub: "1日最大波 " + (ctx.dayWavePeak.value > -Infinity ? ctx.dayWavePeak.value.toFixed(2) + "m(" + ctx.dayWavePeak.hour + "時頃)" : "--") +
+          " ／ 最大風 " + (ctx.dayWindPeak.value > -Infinity ? ctx.dayWindPeak.value.toFixed(1) + "m/s(" + ctx.dayWindPeak.hour + "時頃)" : "--")
+      };
+    } else if (ctx.rank.code === "warn") {
+      banner = {
+        tone: "warn",
+        title: (ctx.capReason || "海況に注意") + "。波足・離岸流・突風を現地で慎重に確認してください",
+        sub: ctx.afternoonWaveWarning || ("波の推移: " + ctx.waveTrend.arrow + " " + ctx.waveTrend.label + " ／ 突風最大 " + (ctx.coreGustMax !== null ? ctx.coreGustMax.toFixed(1) : "--") + "m/s")
+      };
+    } else if (ctx.afternoonWaveWarning) {
+      banner = {
+        tone: "info",
+        title: ctx.afternoonWaveWarning,
+        sub: "朝マヅメ〜午前中のうちに勝負するのがおすすめです"
+      };
+    } else if (ctx.rank.code === "best") {
+      banner = {
+        tone: "best",
+        title: "絶好のサーフ日和！夜明け前〜午前中の釣行に最適なコンディションです",
+        sub: ctx.coreRelWind.label + "・波" + (ctx.coreWaveAvg !== null ? ctx.coreWaveAvg.toFixed(2) : "--") + "m（" + ctx.corePeriodInfo.label + "）"
+      };
+    }
+
+    // 実戦コメント
+    if (ctx.coreRelWind.category === "offshore" || ctx.coreRelWind.category === "side_off") {
+      parts.push(ctx.coreRelWind.label + "で飛距離が出やすく波の面も整いやすい条件です。");
+    } else if (ctx.coreRelWind.category === "onshore" || ctx.coreRelWind.category === "side_on") {
+      parts.push(ctx.coreRelWind.label + "のため、シンキングペンシルやメタルジグなど風を切るルアーが有利です。");
+    } else if (ctx.coreRelWind.category === "side") {
+      parts.push("横風(" + (ctx.coreRelWind.sideDir || "") + ")のため、糸ふけ対策と風向きに斜めに流すキャストが有効です。");
+    }
+
+    if (ctx.waveTrend.code === "falling") {
+      parts.push("朝のうちは波が高めでも後半に向けて落ち着く傾向です。");
+    } else if (ctx.waveTrend.code === "rising") {
+      parts.push("時間帯が進むと波が上がる傾向なので、早朝勝負＆早上がりが安心です。");
+    }
+
+    if (ctx.turbidity.level === "heavy") {
+      parts.push("前日の雨量が多く丸山川河口周辺は濁り・流木に注意。");
+    } else if (ctx.turbidity.level === "moderate") {
+      parts.push("前日の雨で河口付近はやや濁りが入る可能性あり（アピール系カラー推奨）。");
+    }
+
+    if (ctx.corePeriodInfo.quality === "long" && (ctx.coreWaveMax || 0) >= 1.2) {
+      parts.push("長周期うねりで不意のセット波が奥まで這い上がるため波打ち際に注意。");
+    }
+
+    if (parts.length === 0) {
+      parts.push("朝マヅメ(" + ctx.sun.dawnStr + "薄明〜" + ctx.sun.sunriseStr + "日の出)の潮変わりを軸に組み立てましょう。");
+    }
+
+    return {
+      banner: banner,
+      advice: parts.slice(0, 2).join("")
+    };
+  }
+
+  function evaluateWeek(rawDays, settings) {
+    var evaluated = [];
+    for (var i = 0; i < rawDays.length; i++) {
+      // rawDays[0] は前日（past_days=1）、表示対象は 1〜7 の7日間
+      if (rawDays.length >= 8 && i === 0) continue;
+      var prev = i > 0 ? rawDays[i - 1] : null;
+      evaluated.push(evaluateDay(rawDays[i], prev, settings));
+    }
+    // 7日までに制限
+    var week = evaluated.slice(0, 7);
+
+    // ベスト日選出（△注意以上の中で最高スコア。全部×ならnull）
+    var bestIdx = -1;
+    var bestScore = -1;
+    for (var j = 0; j < week.length; j++) {
+      if (week[j].rank.code !== "bad" && week[j].score > bestScore) {
+        bestScore = week[j].score;
+        bestIdx = j;
+      }
+    }
+    week.forEach(function (d, idx) {
+      d.isBestDay = (idx === bestIdx);
+    });
+
+    return {
+      days: week,
+      bestDayIndex: bestIdx
+    };
+  }
+
+  window.MSF_Scoring = {
+    COAST_NORMAL_DEG: COAST_NORMAL_DEG,
+    OFFSHORE_FROM_DEG: OFFSHORE_FROM_DEG,
+    degToCompass: degToCompass,
+    classifyRelativeWind: classifyRelativeWind,
+    classifyRelativeWave: classifyRelativeWave,
+    classifyWavePeriod: classifyWavePeriod,
+    classifyTurbidity: classifyTurbidity,
+    wmoToInfo: wmoToInfo,
+    evaluateDay: evaluateDay,
+    evaluateWeek: evaluateWeek
+  };
+})();
+
+</script>
+<script>/* === api.js === */
+(function () {
+  "use strict";
+
+  var CACHE_KEY = "msf_cache_v1";
+  var FORECAST_URL = "https://api.open-meteo.com/v1/forecast" +
+    "?latitude=35.0040&longitude=139.9761" +
+    "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,cloud_cover" +
+    "&wind_speed_unit=ms&timezone=Asia%2FTokyo&forecast_days=7&past_days=1";
+
+  // 沖合海上セルを明示指定し、cell_selection=sea で陸上nullを回避
+  var MARINE_URL = "https://marine-api.open-meteo.com/v1/marine" +
+    "?latitude=34.9950&longitude=139.9900" +
+    "&hourly=wave_height,wave_direction,wave_period,wave_peak_period,wind_wave_height,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature" +
+    "&cell_selection=sea&timezone=Asia%2FTokyo&forecast_days=7&past_days=1";
+
+  function fetchWithTimeout(url, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = null;
+      var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      if (timeoutMs > 0) {
+        timer = setTimeout(function () {
+          if (done) return;
+          done = true;
+          if (controller) {
+            try { controller.abort(); } catch (e) {}
+          }
+          reject(new Error("timeout"));
+        }, timeoutMs);
+      }
+      var opts = controller ? { signal: controller.signal } : {};
+      fetch(url, opts).then(function (resp) {
+        if (!resp.ok) {
+          throw new Error("HTTP " + resp.status);
+        }
+        return resp.json();
+      }).then(function (json) {
+        if (done) return;
+        done = true;
+        if (timer) clearTimeout(timer);
+        resolve(json);
+      }).catch(function (err) {
+        if (done) return;
+        done = true;
+        if (timer) clearTimeout(timer);
+        reject(err);
+      });
+    });
+  }
+
+  function safeVal(arr, idx) {
+    if (!Array.isArray(arr) || idx < 0 || idx >= arr.length) return null;
+    var v = arr[idx];
+    return (typeof v === "number" && Number.isFinite(v)) ? v : null;
+  }
+
+  function mergeResponses(weatherJson, marineJson) {
+    var wh = (weatherJson && weatherJson.hourly) ? weatherJson.hourly : null;
+    var mh = (marineJson && marineJson.hourly) ? marineJson.hourly : null;
+    if (!wh || !Array.isArray(wh.time)) {
+      throw new Error("天気データ形式エラー");
+    }
+
+    // 海象データは時刻文字列でマップ化して確実に整合
+    var marineMap = {};
+    if (mh && Array.isArray(mh.time)) {
+      for (var mi = 0; mi < mh.time.length; mi++) {
+        marineMap[mh.time[mi]] = {
+          waveHeight: safeVal(mh.wave_height, mi),
+          waveDir: safeVal(mh.wave_direction, mi),
+          wavePeriod: safeVal(mh.wave_period, mi),
+          wavePeakPeriod: safeVal(mh.wave_peak_period, mi),
+          windWaveHeight: safeVal(mh.wind_wave_height, mi),
+          swellWaveHeight: safeVal(mh.swell_wave_height, mi),
+          swellWaveDir: safeVal(mh.swell_wave_direction, mi),
+          swellWavePeriod: safeVal(mh.swell_wave_period, mi),
+          sst: safeVal(mh.sea_surface_temperature, mi)
+        };
+      }
+    }
+
+    var byDate = {};
+    var dateOrder = [];
+    for (var i = 0; i < wh.time.length; i++) {
+      var ts = wh.time[i]; // "2026-12-26T00:00"
+      var dateKey = ts.slice(0, 10);
+      var hour = parseInt(ts.slice(11, 13), 10);
+      if (!byDate[dateKey]) {
+        byDate[dateKey] = {
+          dateKey: dateKey,
+          hours: new Array(24)
+        };
+        dateOrder.push(dateKey);
+      }
+      var mObj = marineMap[ts] || {};
+      byDate[dateKey].hours[hour] = {
+        temp: safeVal(wh.temperature_2m, i),
+        precipProb: safeVal(wh.precipitation_probability, i),
+        precipitation: safeVal(wh.precipitation, i),
+        weatherCode: safeVal(wh.weather_code, i),
+        windSpeed: safeVal(wh.wind_speed_10m, i),
+        windDir: safeVal(wh.wind_direction_10m, i),
+        windGusts: safeVal(wh.wind_gusts_10m, i),
+        pressure: safeVal(wh.surface_pressure, i),
+        cloudCover: safeVal(wh.cloud_cover, i),
+        waveHeight: (mObj.waveHeight !== undefined) ? mObj.waveHeight : null,
+        waveDir: (mObj.waveDir !== undefined) ? mObj.waveDir : null,
+        wavePeriod: (mObj.wavePeriod !== undefined) ? mObj.wavePeriod : null,
+        wavePeakPeriod: (mObj.wavePeakPeriod !== undefined) ? mObj.wavePeakPeriod : null,
+        windWaveHeight: (mObj.windWaveHeight !== undefined) ? mObj.windWaveHeight : null,
+        swellWaveHeight: (mObj.swellWaveHeight !== undefined) ? mObj.swellWaveHeight : null,
+        swellWaveDir: (mObj.swellWaveDir !== undefined) ? mObj.swellWaveDir : null,
+        swellWavePeriod: (mObj.swellWavePeriod !== undefined) ? mObj.swellWavePeriod : null,
+        sst: (mObj.sst !== undefined) ? mObj.sst : null
+      };
+    }
+
+    // 欠損時間を近傍で埋めないがオブジェクトだけは保証
+    return dateOrder.map(function (dk) {
+      var hrs = byDate[dk].hours;
+      for (var h = 0; h < 24; h++) {
+        if (!hrs[h]) {
+          hrs[h] = {
+            temp: null, precipProb: null, precipitation: null, weatherCode: 0,
+            windSpeed: null, windDir: null, windGusts: null, pressure: null, cloudCover: null,
+            waveHeight: null, waveDir: null, wavePeriod: null, wavePeakPeriod: null,
+            windWaveHeight: null, swellWaveHeight: null, swellWaveDir: null, swellWavePeriod: null, sst: null
+          };
+        }
+      }
+      return { dateKey: dk, hours: hrs };
+    });
+  }
+
+  function saveCache(rawDays, fetchedAtIso) {
+    try {
+      var payload = {
+        fetchedAt: fetchedAtIso,
+        rawDays: rawDays
+      };
+      localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+    } catch (e) {
+      // 容量制限等は無視
+    }
+  }
+
+  function loadCache() {
+    try {
+      var txt = localStorage.getItem(CACHE_KEY);
+      if (!txt) return null;
+      var obj = JSON.parse(txt);
+      if (!obj || !Array.isArray(obj.rawDays) || obj.rawDays.length < 7) return null;
+      return obj;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function formatFetchedAt(isoStr) {
+    if (!isoStr) return "--:--";
+    var d = new Date(isoStr);
+    if (!Number.isFinite(d.getTime())) return "--:--";
+    var jst = new Date(d.getTime() + 9 * 3600000);
+    var mo = jst.getUTCMonth() + 1;
+    var da = jst.getUTCDate();
+    var hh = window.MSF_Astro.pad2(jst.getUTCHours());
+    var mm = window.MSF_Astro.pad2(jst.getUTCMinutes());
+    return mo + "/" + da + " " + hh + ":" + mm;
+  }
+
+  // 初回オフラインかつキャッシュ無し時のみの明示的な模擬データ（当日〜7日後＋前日）
+  function buildOfflineDemoDays() {
+    var astro = window.MSF_Astro;
+    var todayKey = astro.getJSTNow().dateKey;
+    // パターン: 前日, 今日(荒れ), 翌日(注意・朝は良め), +2(ベスト), +3(良好), +4(注意), +5(ベスト), +6(良好)
+    var profiles = [
+      { wh: 1.4, wp: 8.5, wd: 155, ws: 4.5, wdir: 260, gust: 8.0, tMin: 5, tMax: 12, rain: 0.4, wmo: 2, p: 1015, sst: 18.9 }, // 前日
+      { wh: 2.35, wp: 11.2, wd: 195, ws: 7.2, wdir: 15, gust: 14.5, tMin: 4, tMax: 11, rain: 0.0, wmo: 1, p: 1009, sst: 18.8 }, // 今日(荒れ)
+      { wh: 1.35, wp: 9.8, wd: 190, ws: 2.6, wdir: 345, gust: 6.2, tMin: 2, tMax: 9, rain: 0.0, wmo: 0, p: 1016, sst: 18.7 },  // +1(注意)
+      { wh: 0.85, wp: 8.4, wd: 135, ws: 2.1, wdir: 310, gust: 4.1, tMin: 3, tMax: 11, rain: 0.0, wmo: 0, p: 1022, sst: 18.6 }, // +2(ベスト)
+      { wh: 1.05, wp: 8.0, wd: 125, ws: 3.4, wdir: 280, gust: 5.8, tMin: 4, tMax: 12, rain: 0.0, wmo: 1, p: 1020, sst: 18.5 }, // +3(良好)
+      { wh: 1.25, wp: 6.8, wd: 140, ws: 5.8, wdir: 135, gust: 10.2, tMin: 6, tMax: 13, rain: 1.2, wmo: 61, p: 1012, sst: 18.4 }, // +4(注意)
+      { wh: 0.78, wp: 9.2, wd: 120, ws: 2.4, wdir: 300, gust: 4.5, tMin: 3, tMax: 10, rain: 0.0, wmo: 0, p: 1023, sst: 18.3 }, // +5(ベスト)
+      { wh: 1.10, wp: 8.6, wd: 130, ws: 3.2, wdir: 20, gust: 5.9, tMin: 4, tMax: 11, rain: 0.0, wmo: 2, p: 1019, sst: 18.2 }   // +6(良好)
+    ];
+
+    var out = [];
+    for (var d = -1; d <= 6; d++) {
+      var dk = astro.addDaysToKey(todayKey, d);
+      var pf = profiles[d + 1];
+      var hrs = [];
+      for (var h = 0; h < 24; h++) {
+        var diurnal = Math.sin(((h - 5) / 24) * Math.PI * 2);
+        var temp = pf.tMin + (pf.tMax - pf.tMin) * ((diurnal + 1) / 2);
+        // 翌日は昼から波が上がる、当日は朝〜昼がピーク
+        var waveShape = (d === 1) ? (h * 0.035) : (d === 0 ? Math.cos((h - 10) * 0.22) * 0.55 : Math.sin(h * 0.25) * 0.12);
+        var wh = Math.max(0.35, pf.wh + waveShape);
+        var windShape = Math.sin(((h - 9) / 24) * Math.PI * 2) * 1.1;
+        var ws = Math.max(0.8, pf.ws + windShape);
+        var gust = Math.max(ws + 1.2, pf.gust + windShape * 1.4);
+        var rain = (h >= 5 && h <= 10) ? pf.rain : pf.rain * 0.3;
+        var prProb = pf.rain > 0 ? Math.min(90, Math.round(pf.rain * 55 + 20)) : (pf.wmo === 2 ? 20 : 5);
+        hrs.push({
+          temp: Math.round(temp * 10) / 10,
+          precipProb: prProb,
+          precipitation: Math.round(rain * 10) / 10,
+          weatherCode: pf.wmo,
+          windSpeed: Math.round(ws * 10) / 10,
+          windDir: (pf.wdir + Math.round(Math.sin(h * 0.4) * 12) + 360) % 360,
+          windGusts: Math.round(gust * 10) / 10,
+          pressure: Math.round((pf.p + Math.cos(h * 0.2) * 1.2) * 10) / 10,
+          cloudCover: pf.wmo === 0 ? 5 : (pf.wmo === 1 ? 25 : (pf.wmo === 2 ? 60 : 95)),
+          waveHeight: Math.round(wh * 100) / 100,
+          waveDir: (pf.wd + Math.round(Math.sin(h * 0.3) * 8) + 360) % 360,
+          wavePeriod: Math.round((pf.wp + Math.sin(h * 0.2) * 0.6) * 10) / 10,
+          wavePeakPeriod: Math.round((pf.wp + 1.5) * 10) / 10,
+          windWaveHeight: Math.round(wh * 0.42 * 100) / 100,
+          swellWaveHeight: Math.round(wh * 0.72 * 100) / 100,
+          swellWaveDir: pf.wd,
+          swellWavePeriod: Math.round((pf.wp + 0.8) * 10) / 10,
+          sst: pf.sst
+        });
+      }
+      out.push({ dateKey: dk, hours: hrs });
+    }
+    return out;
+  }
+
+  function fetchForecastData(forceRefresh) {
+    // キャッシュがあり、forceRefreshでなく30分以内なら先に返しつつ必要時取得
+    var cached = loadCache();
+    var pWeather = fetchWithTimeout(FORECAST_URL, 12000);
+    var pMarine = fetchWithTimeout(MARINE_URL, 12000);
+
+    return Promise.all([pWeather, pMarine]).then(function (results) {
+      var rawDays = mergeResponses(results[0], results[1]);
+      var fetchedAt = new Date().toISOString();
+      saveCache(rawDays, fetchedAt);
+      return {
+        source: "live",
+        fetchedAt: fetchedAt,
+        fetchedAtLabel: formatFetchedAt(fetchedAt),
+        rawDays: rawDays,
+        error: null
+      };
+    }).catch(function (err) {
+      if (cached && !forceRefresh) {
+        return {
+          source: "cache",
+          fetchedAt: cached.fetchedAt,
+          fetchedAtLabel: formatFetchedAt(cached.fetchedAt),
+          rawDays: cached.rawDays,
+          error: String(err && err.message ? err.message : err)
+        };
+      }
+      if (cached) {
+        return {
+          source: "cache",
+          fetchedAt: cached.fetchedAt,
+          fetchedAtLabel: formatFetchedAt(cached.fetchedAt),
+          rawDays: cached.rawDays,
+          error: String(err && err.message ? err.message : err)
+        };
+      }
+      return {
+        source: "demo",
+        fetchedAt: new Date().toISOString(),
+        fetchedAtLabel: formatFetchedAt(new Date().toISOString()),
+        rawDays: buildOfflineDemoDays(),
+        error: String(err && err.message ? err.message : err)
+      };
+    });
+  }
+
+  window.MSF_API = {
+    FORECAST_URL: FORECAST_URL,
+    MARINE_URL: MARINE_URL,
+    loadCache: loadCache,
+    formatFetchedAt: formatFetchedAt,
+    fetchForecastData: fetchForecastData,
+    buildOfflineDemoDays: buildOfflineDemoDays
+  };
+})();
+
+</script>
+<script>/* === charts.js === */
+(function () {
+  "use strict";
+
+  function el(tag, attrs, inner) {
+    var s = "<" + tag;
+    if (attrs) {
+      for (var k in attrs) {
+        if (Object.prototype.hasOwnProperty.call(attrs, k) && attrs[k] !== null && attrs[k] !== undefined) {
+          s += " " + k + '="' + String(attrs[k]).replace(/"/g, "&quot;") + '"';
+        }
+      }
+    }
+    if (inner === undefined || inner === null) {
+      return s + "/>";
+    }
+    return s + ">" + inner + "</" + tag + ">";
+  }
+
+  // 天気アイコンSVG
+  function weatherIconSVG(iconKey, size) {
+    var sz = size || 22;
+    if (iconKey === "sun") {
+      return '<svg class="wx-svg wx-sun" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">' +
+        '<circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.18"/>' +
+        '<line x1="12" y1="2.4" x2="12" y2="5.1"/><line x1="12" y1="18.9" x2="12" y2="21.6"/>' +
+        '<line x1="2.4" y1="12" x2="5.1" y2="12"/><line x1="18.9" y1="12" x2="21.6" y2="12"/>' +
+        '<line x1="5.2" y1="5.2" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="18.8" y2="18.8"/>' +
+        '<line x1="18.8" y1="5.2" x2="16.9" y2="7.1"/><line x1="7.1" y1="16.9" x2="5.2" y2="18.8"/>' +
+        "</svg>";
+    }
+    if (iconKey === "partly") {
+      return '<svg class="wx-svg wx-partly" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="9.2" cy="8.8" r="3.1" stroke="#e08b1b" fill="#f7b942" fill-opacity="0.32"/>' +
+        '<line x1="9.2" y1="3.4" x2="9.2" y2="4.4" stroke="#e08b1b"/>' +
+        '<line x1="4.1" y1="8.8" x2="5.1" y2="8.8" stroke="#e08b1b"/>' +
+        '<line x1="5.4" y1="5.1" x2="6.1" y2="5.8" stroke="#e08b1b"/>' +
+        '<line x1="13" y1="5.1" x2="12.3" y2="5.8" stroke="#e08b1b"/>' +
+        '<path d="M8.5 18.5h8.2a3.3 3.3 0 0 0 .4-6.58A4.6 4.6 0 0 0 8.3 13a2.8 2.8 0 0 0 .2 5.5Z" fill="#dce5e8" fill-opacity="0.5" stroke="#64748b"/>' +
+        "</svg>";
+    }
+    if (iconKey === "rain") {
+      return '<svg class="wx-svg wx-rain" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M6.8 14.5h10a3.4 3.4 0 0 0 .4-6.77A4.9 4.9 0 0 0 7.7 8.4a3.1 3.1 0 0 0-.9 6.1Z" fill="#cbd5e1" fill-opacity="0.45" stroke="#475569"/>' +
+        '<line x1="9" y1="17.5" x2="7.8" y2="20.4" stroke="#2563eb"/>' +
+        '<line x1="13" y1="17.5" x2="11.8" y2="20.4" stroke="#2563eb"/>' +
+        '<line x1="17" y1="17.5" x2="15.8" y2="20.4" stroke="#2563eb"/>' +
+        "</svg>";
+    }
+    if (iconKey === "thunder") {
+      return '<svg class="wx-svg wx-thunder" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M6.8 14h10a3.4 3.4 0 0 0 .4-6.77A4.9 4.9 0 0 0 7.7 7.9a3.1 3.1 0 0 0-.9 6.1Z" fill="#94a3b8" fill-opacity="0.45" stroke="#334155"/>' +
+        '<polyline points="12.5 14 9.8 18 12.6 18 10.8 21.8" stroke="#d97706" fill="none"/>' +
+        "</svg>";
+    }
+    if (iconKey === "fog") {
+      return '<svg class="wx-svg wx-fog" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round">' +
+        '<line x1="4" y1="9" x2="20" y2="9"/><line x1="6" y1="13" x2="18" y2="13"/><line x1="4" y1="17" x2="19" y2="17"/>' +
+        "</svg>";
+    }
+    // cloud / default
+    return '<svg class="wx-svg wx-cloud" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M6.8 17.5h10.2a3.6 3.6 0 0 0 .4-7.18A5 5 0 0 0 7.8 11.2a3.2 3.2 0 0 0-1 6.3Z" fill="#cbd5e1" fill-opacity="0.45"/>' +
+      "</svg>";
+  }
+
+  // 風向矢印（風が吹いていく向き = from + 180° を指す）
+  function windArrowSVG(fromDeg, size, colorClass) {
+    var sz = size || 16;
+    var toDeg = (typeof fromDeg === "number" && Number.isFinite(fromDeg)) ? ((fromDeg + 180) % 360) : 0;
+    return '<svg class="wind-arrow ' + (colorClass || "") + '" width="' + sz + '" height="' + sz + '" viewBox="0 0 20 20" aria-hidden="true">' +
+      '<g transform="rotate(' + toDeg + ' 10 10)">' +
+      '<path d="M10 2.2 L14.6 15.6 L10 12.6 L5.4 15.6 Z" fill="currentColor"/>' +
+      "</g></svg>";
+  }
+
+  // 三島海岸 相対風向・波向ミニコンパスSVG（海岸線 35°NE - 215°SW）
+  function coastCompassSVG(windFromDeg, waveFromDeg, size) {
+    var sz = size || 62;
+    var cx = 36;
+    var cy = 36;
+    var r = 30;
+
+    // 海岸線（北=0°上、時計回り）: 35°〜215°
+    // (35°) = (cx + r*sin35, cy - r*cos35)
+    var rad = Math.PI / 180;
+    var x1 = cx + r * Math.sin(35 * rad);
+    var y1 = cy - r * Math.cos(35 * rad);
+    var x2 = cx + r * Math.sin(215 * rad);
+    var y2 = cy - r * Math.cos(215 * rad);
+
+    // 陸側半円（北西側）と海側半円（南東側）
+    var seaPath = "M " + x1.toFixed(1) + " " + y1.toFixed(1) +
+      " A " + r + " " + r + " 0 0 1 " + x2.toFixed(1) + " " + y2.toFixed(1) + " Z";
+    var landPath = "M " + x2.toFixed(1) + " " + y2.toFixed(1) +
+      " A " + r + " " + r + " 0 0 1 " + x1.toFixed(1) + " " + y1.toFixed(1) + " Z";
+
+    // 風矢印（吹いてくる方向から中心を通って吹いていく方向へ）
+    var windSvg = "";
+    if (typeof windFromDeg === "number" && Number.isFinite(windFromDeg)) {
+      var wTo = (windFromDeg + 180) % 360;
+      windSvg = '<g transform="rotate(' + wTo + ' ' + cx + ' ' + cy + ')">' +
+        '<line x1="' + cx + '" y1="' + (cy + 16) + '" x2="' + cx + '" y2="' + (cy - 17) + '" stroke="var(--teal-strong)" stroke-width="2.6" stroke-linecap="round"/>' +
+        '<polygon points="' + cx + ',' + (cy - 22) + ' ' + (cx - 5.2) + ',' + (cy - 12) + ' ' + (cx + 5.2) + ',' + (cy - 12) + '" fill="var(--teal-strong)"/>' +
+        "</g>";
+    }
+
+    // 波向マーカー（海側から来る方向の外周三角）
+    var waveSvg = "";
+    if (typeof waveFromDeg === "number" && Number.isFinite(waveFromDeg)) {
+      waveSvg = '<g transform="rotate(' + waveFromDeg + ' ' + cx + ' ' + cy + ')">' +
+        '<circle cx="' + cx + '" cy="' + (cy - r + 2) + '" r="3.4" fill="#2563eb" stroke="#ffffff" stroke-width="1.2"/>' +
+        "</g>";
+    }
+
+    return '<svg class="coast-compass" width="' + sz + '" height="' + sz + '" viewBox="0 0 72 72" role="img" aria-label="三島海岸に対する風と波の向き">' +
+      el("path", { d: landPath, fill: "#e6dcc3" }) +
+      el("path", { d: seaPath, fill: "#bfe3ea" }) +
+      el("line", { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: "#8f7a56", "stroke-width": 1.6 }) +
+      el("circle", { cx: cx, cy: cy, r: r, fill: "none", stroke: "var(--border-strong)", "stroke-width": 1.2 }) +
+      el("text", { x: cx, y: 12, "text-anchor": "middle", "font-size": 7.5, "font-weight": 700, fill: "#5a665f" }, "N") +
+      el("text", { x: 20, y: 27, "text-anchor": "middle", "font-size": 6.5, "font-weight": 700, fill: "#7a633b" }, "陸") +
+      el("text", { x: 52, y: 49, "text-anchor": "middle", "font-size": 6.5, "font-weight": 700, fill: "#135c69" }, "海") +
+      waveSvg +
+      windSvg +
+      "</svg>";
+  }
+
+  // 月相SVG
+  function moonPhaseSVG(elongDeg, size) {
+    var sz = size || 30;
+    var r = 12;
+    var cx = 15;
+    var cy = 15;
+    var e = ((elongDeg % 360) + 360) % 360;
+    var rad = e * Math.PI / 180;
+    var isWaxing = e <= 180;
+    var cosE = Math.cos(rad);
+    var rx = Math.abs(cosE) * r;
+    // 明るい部分のパス
+    var litPath = "";
+    if (e < 5 || e > 355) {
+      litPath = "";
+    } else if (e > 175 && e < 185) {
+      litPath = "M " + cx + " " + (cy - r) + " A " + r + " " + r + " 0 1 1 " + cx + " " + (cy + r) +
+        " A " + r + " " + r + " 0 1 1 " + cx + " " + (cy - r) + " Z";
+    } else {
+      var sweepOuter = isWaxing ? 1 : 0;
+      var sweepInner = isWaxing ? (cosE >= 0 ? 0 : 1) : (cosE >= 0 ? 1 : 0);
+      litPath = "M " + cx + " " + (cy - r) +
+        " A " + r + " " + r + " 0 0 " + sweepOuter + " " + cx + " " + (cy + r) +
+        " A " + rx.toFixed(2) + " " + r + " 0 0 " + sweepInner + " " + cx + " " + (cy - r) + " Z";
+    }
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 30 30" aria-hidden="true">' +
+      el("circle", { cx: cx, cy: cy, r: r, fill: "#334155", stroke: "var(--border-strong)", "stroke-width": 1 }) +
+      (litPath ? el("path", { d: litPath, fill: "#e6b83f" }) : "") +
+      "</svg>";
+  }
+
+  // 日の出・日の入アークSVG
+  function sunArcSVG(sun, isToday, nowMin) {
+    var sr = sun.sunriseMin !== null ? sun.sunriseMin : 405;
+    var ss = sun.sunsetMin !== null ? sun.sunsetMin : 995;
+    var w = 112;
+    var h = 44;
+    var xStart = 12;
+    var xEnd = 100;
+    var yBase = 36;
+    var rx = (xEnd - xStart) / 2;
+    var ry = 28;
+    var cx = (xStart + xEnd) / 2;
+
+    var progress = 0.08;
+    if (isToday && typeof nowMin === "number") {
+      progress = Math.max(0, Math.min(1, (nowMin - sr) / Math.max(1, ss - sr)));
+    }
+    var theta = Math.PI * (1 - progress);
+    var dotX = cx + rx * Math.cos(theta);
+    var dotY = yBase - ry * Math.sin(theta);
+
+    var arcPath = "M " + xStart + " " + yBase + " A " + rx + " " + ry + " 0 0 1 " + xEnd + " " + yBase;
+
+    return '<svg class="sun-arc" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true">' +
+      el("line", { x1: 6, y1: yBase, x2: w - 6, y2: yBase, stroke: "var(--border-strong)", "stroke-width": 1.2 }) +
+      el("path", { d: arcPath, fill: "none", stroke: "#d99228", "stroke-width": 1.8, "stroke-dasharray": "3 3" }) +
+      el("circle", { cx: xStart, cy: yBase, r: 2.8, fill: "#e09f3e" }) +
+      el("circle", { cx: xEnd, cy: yBase, r: 2.8, fill: "#c86d42" }) +
+      (isToday ? el("circle", { cx: dotX.toFixed(1), cy: dotY.toFixed(1), r: 4.0, fill: "#f59e0b", stroke: "#ffffff", "stroke-width": 1.4 }) : "") +
+      "</svg>";
+  }
+
+  // 潮位＆魚活性＋夜明け前〜午前コア帯ハイライト SVGグラフ
+  function tideActivityChartSVG(dayEval, isToday, nowMin) {
+    var W = 330;
+    var H = 136;
+    var padL = 8;
+    var padR = 8;
+    var padT = 18;
+    var padB = 22;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+
+    var tide = dayEval.tide;
+    var minCm = Math.min(tide.minCm - 12, -10);
+    var maxCm = Math.max(tide.maxCm + 18, 140);
+    var range = Math.max(40, maxCm - minCm);
+
+    function xOf(min) {
+      return padL + (min / 1440) * plotW;
+    }
+    function yTide(cm) {
+      return padT + plotH - ((cm - minCm) / range) * plotH;
+    }
+    function yAct(score) {
+      return padT + plotH - (score / 100) * (plotH * 0.88) - 2;
+    }
+
+    // コア時間帯ハイライト帯
+    var csX = xOf(dayEval.coreStartHour * 60);
+    var ceX = xOf(dayEval.coreEndHour * 60);
+
+    // 潮位パス
+    var tPts = tide.series.map(function (pt, idx) {
+      return (idx === 0 ? "M " : "L ") + xOf(pt.min).toFixed(1) + " " + yTide(pt.cm).toFixed(1);
+    }).join(" ");
+    var tArea = tPts + " L " + xOf(1440).toFixed(1) + " " + (padT + plotH) +
+      " L " + xOf(0).toFixed(1) + " " + (padT + plotH) + " Z";
+
+    // 魚活性パス
+    var aPts = dayEval.activity.series.map(function (pt, idx) {
+      return (idx === 0 ? "M " : "L ") + xOf(pt.min).toFixed(1) + " " + yAct(pt.score).toFixed(1);
+    }).join(" ");
+
+    // 満干潮ドット
+    var evDots = tide.events.map(function (ev) {
+      var cx = xOf(ev.min).toFixed(1);
+      var cy = yTide(ev.cm).toFixed(1);
+      var fill = ev.type === "high" ? "#ffffff" : "var(--teal-strong)";
+      return el("circle", { cx: cx, cy: cy, r: 3.1, fill: fill, stroke: "var(--teal-strong)", "stroke-width": 1.6 });
+    }).join("");
+
+    // 市民薄明・日の出マーカー
+    var dawnLine = "";
+    if (dayEval.sun.dawnMin !== null) {
+      var dx = xOf(dayEval.sun.dawnMin).toFixed(1);
+      dawnLine = el("line", { x1: dx, y1: padT, x2: dx, y2: padT + plotH, stroke: "#6366f1", "stroke-width": 1.1, "stroke-dasharray": "2 2", opacity: 0.75 });
+    }
+    var srLine = "";
+    if (dayEval.sun.sunriseMin !== null) {
+      var srx = xOf(dayEval.sun.sunriseMin).toFixed(1);
+      srLine = el("line", { x1: srx, y1: padT, x2: srx, y2: padT + plotH, stroke: "#d97706", "stroke-width": 1.4, "stroke-dasharray": "3 2", opacity: 0.85 }) +
+        el("text", { x: srx, y: padT - 5, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: "#b45309" }, "出" + dayEval.sun.sunriseStr);
+    }
+
+    // 活性ピークドット
+    var pkX = xOf(dayEval.activity.peakMin).toFixed(1);
+    var pkY = yAct(dayEval.activity.peakScore).toFixed(1);
+
+    // 当日の現在時刻線
+    var nowLine = "";
+    if (isToday && typeof nowMin === "number") {
+      var nx = xOf(nowMin).toFixed(1);
+      var nowInfo = window.MSF_Astro.getTideInfoAt(tide, nowMin);
+      nowLine = el("line", { x1: nx, y1: padT, x2: nx, y2: padT + plotH, stroke: "#c2410c", "stroke-width": 1.5 }) +
+        el("circle", { cx: nx, cy: yTide(nowInfo.cm).toFixed(1), r: 3.4, fill: "#c2410c", stroke: "#ffffff", "stroke-width": 1.1 });
+    }
+
+    // 横軸目盛
+    var ticks = [0, 6, 12, 18, 24].map(function (h) {
+      var tx = xOf(h * 60).toFixed(1);
+      var anchor = h === 0 ? "start" : (h === 24 ? "end" : "middle");
+      return el("line", { x1: tx, y1: padT + plotH, x2: tx, y2: padT + plotH + 3, stroke: "var(--border-strong)", "stroke-width": 1 }) +
+        el("text", { x: tx, y: H - 5, "text-anchor": anchor, "font-size": 9.5, fill: "var(--text-muted)" }, h + "時");
+    }).join("");
+
+    // 基準線（6時・12時・18時グリッド）
+    var vGrid = [6, 12, 18].map(function (h) {
+      var gx = xOf(h * 60).toFixed(1);
+      return el("line", { x1: gx, y1: padT, x2: gx, y2: padT + plotH, stroke: "var(--border-subtle)", "stroke-width": 1 });
+    }).join("");
+
+    return '<svg class="tide-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="潮位と魚活性カーブ">' +
+      el("rect", { x: csX.toFixed(1), y: padT, width: (ceX - csX).toFixed(1), height: plotH, fill: "var(--core-band)", rx: 3 }) +
+      vGrid +
+      el("line", { x1: padL, y1: padT + plotH, x2: W - padR, y2: padT + plotH, stroke: "var(--border-strong)", "stroke-width": 1 }) +
+      el("path", { d: tArea, fill: "var(--teal-fill)" }) +
+      el("path", { d: tPts, fill: "none", stroke: "var(--teal-strong)", "stroke-width": 2.2, "stroke-linejoin": "round" }) +
+      el("path", { d: aPts, fill: "none", stroke: "#d97706", "stroke-width": 1.9, "stroke-dasharray": "4 3", "stroke-linejoin": "round" }) +
+      dawnLine +
+      srLine +
+      evDots +
+      el("circle", { cx: pkX, cy: pkY, r: 3.1, fill: "#f59e0b", stroke: "#ffffff", "stroke-width": 1.1 }) +
+      nowLine +
+      ticks +
+      el("text", { x: (csX + (ceX - csX) / 2).toFixed(1), y: padT + 10, "text-anchor": "middle", "font-size": 8, "font-weight": 700, fill: "var(--teal-strong)", opacity: 0.85 }, "狙い時間") +
+      "</svg>";
+  }
+
+  window.MSF_Charts = {
+    weatherIconSVG: weatherIconSVG,
+    windArrowSVG: windArrowSVG,
+    coastCompassSVG: coastCompassSVG,
+    moonPhaseSVG: moonPhaseSVG,
+    sunArcSVG: sunArcSVG,
+    tideActivityChartSVG: tideActivityChartSVG
+  };
+})();
+
+</script>
+<script>/* === app.js === */
+(function () {
+  "use strict";
+
+  var SETTINGS_KEY = "msf_settings_v1";
+  var DEFAULT_SETTINGS = {
+    coreStartHour: 4,
+    coreEndHour: 11,
+    waveWarnM: 1.5,
+    onshoreWarnMs: 5.0,
+    theme: "light"
+  };
+
+  var state = {
+    settings: loadSettings(),
+    rawDays: [],
+    week: [],
+    bestDayIndex: -1,
+    selectedIndex: 0,
+    activeTab: "detail",     // detail | compare | guide
+    hourlyMode: "morning",   // morning (3-12h, 1h step) | all (0-21h, 3h step)
+    source: "loading",       // loading | live | cache | demo
+    fetchedAtLabel: "--:--",
+    error: null
+  };
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function loadSettings() {
+    try {
+      var raw = localStorage.getItem(SETTINGS_KEY);
+      if (!raw) return cloneObj(DEFAULT_SETTINGS);
+      var parsed = JSON.parse(raw);
+      return {
+        coreStartHour: clampInt(parsed.coreStartHour, 3, 6, 4),
+        coreEndHour: clampInt(parsed.coreEndHour, 9, 14, 11),
+        waveWarnM: clampFloat(parsed.waveWarnM, 0.8, 2.5, 1.5),
+        onshoreWarnMs: clampFloat(parsed.onshoreWarnMs, 3.0, 9.0, 5.0),
+        theme: parsed.theme === "dark" ? "dark" : "light"
+      };
+    } catch (e) {
+      return cloneObj(DEFAULT_SETTINGS);
+    }
+  }
+
+  function saveSettings() {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+    } catch (e) {}
+  }
+
+  function cloneObj(o) {
+    var out = {};
+    for (var k in o) {
+      if (Object.prototype.hasOwnProperty.call(o, k)) out[k] = o[k];
+    }
+    return out;
+  }
+
+  function clampInt(v, mn, mx, fb) {
+    var n = parseInt(v, 10);
+    if (!Number.isFinite(n)) return fb;
+    return Math.max(mn, Math.min(mx, n));
+  }
+
+  function clampFloat(v, mn, mx, fb) {
+    var n = parseFloat(v);
+    if (!Number.isFinite(n)) return fb;
+    return Math.max(mn, Math.min(mx, n));
+  }
+
+  function esc(str) {
+    return String(str === null || str === undefined ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtNum(val, digits, fallback) {
+    if (typeof val !== "number" || !Number.isFinite(val)) return fallback || "--";
+    return val.toFixed(digits);
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.settings.theme);
+    var btn = $("btn-theme");
+    if (btn) {
+      btn.textContent = state.settings.theme === "dark" ? "日光" : "夜明";
+      btn.setAttribute("aria-label", state.settings.theme === "dark" ? "日光モードに切替" : "夜明け前ダークモードに切替");
+    }
+  }
+
+  function recomputeWeek() {
+    if (!state.rawDays || state.rawDays.length === 0) return;
+    var res = window.MSF_Scoring.evaluateWeek(state.rawDays, state.settings);
+    state.week = res.days;
+    state.bestDayIndex = res.bestDayIndex;
+    if (state.selectedIndex >= state.week.length) {
+      state.selectedIndex = 0;
+    }
+  }
+
+  function renderStatusBanner() {
+    var bar = $("data-status-bar");
+    if (!bar) return;
+    if (state.source === "loading") {
+      bar.className = "status-bar status-loading";
+      bar.innerHTML = "<span>最新の海況データを取得中...</span>";
+      return;
+    }
+    if (state.source === "live") {
+      bar.className = "status-bar status-live";
+      bar.innerHTML = "<span>Open-Meteo 最新予報</span><span>" + esc(state.fetchedAtLabel) + " 更新</span>";
+      return;
+    }
+    if (state.source === "cache") {
+      bar.className = "status-bar status-cache";
+      bar.innerHTML = "<span>キャッシュ表示中（オフライン等）</span><span>" + esc(state.fetchedAtLabel) + " 時点</span>";
+      return;
+    }
+    bar.className = "status-bar status-demo";
+    bar.innerHTML = "<span>模擬データ表示中（オフライン・未取得）</span><span>接続後に更新</span>";
+  }
+
+  function renderWeekBar() {
+    var wrap = $("week-strip");
+    if (!wrap) return;
+    var todayKey = window.MSF_Astro.getJSTNow().dateKey;
+    var html = state.week.map(function (d, idx) {
+      var isSel = idx === state.selectedIndex;
+      var cls = "day-chip rank-" + d.rank.code + (isSel ? " is-selected" : "") + (d.isBestDay ? " is-best-day" : "");
+      var wdCls = d.weekdayIndex === 0 ? "wd-sun" : (d.weekdayIndex === 6 ? "wd-sat" : "");
+      var tag = d.isBestDay ? '<span class="chip-best">★ベスト</span>' :
+        (d.dateKey === todayKey ? '<span class="chip-today">今日</span>' : '<span class="chip-spacer">&nbsp;</span>');
+      var waveStr = fmtNum(d.core.waveAvg, 1, "--") + "m";
+      var relShort = d.core.relWind.shortLabel;
+      return '<button type="button" class="' + cls + '" data-day-idx="' + idx + '" aria-pressed="' + (isSel ? "true" : "false") + '">' +
+        tag +
+        '<span class="chip-date">' + d.month + "/" + d.day + '</span>' +
+        '<span class="chip-wd ' + wdCls + '">(' + d.weekday + ')</span>' +
+        '<span class="chip-mark">' + d.rank.mark + '</span>' +
+        '<span class="chip-score">' + d.score + '点</span>' +
+        '<span class="chip-meta">' + waveStr + '</span>' +
+        '<span class="chip-wind wind-tone-' + d.core.relWind.badgeTone + '">' + esc(relShort) + '</span>' +
+        "</button>";
+    }).join("");
+    wrap.innerHTML = html;
+
+    var btns = wrap.querySelectorAll("[data-day-idx]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var idx = parseInt(this.getAttribute("data-day-idx"), 10);
+        if (Number.isFinite(idx)) {
+          state.selectedIndex = idx;
+          if (state.activeTab === "guide") state.activeTab = "detail";
+          renderAll();
+        }
+      });
+    }
+  }
+
+  function renderTabs() {
+    var tabs = ["detail", "compare", "guide"];
+    tabs.forEach(function (t) {
+      var btn = $("tab-btn-" + t);
+      var panel = $("panel-" + t);
+      var active = state.activeTab === t;
+      if (btn) {
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      }
+      if (panel) {
+        panel.hidden = !active;
+      }
+    });
+  }
+
+  function buildDayHeaderLabel(d, idx) {
+    var todayKey = window.MSF_Astro.getJSTNow().dateKey;
+    var tomorrowKey = window.MSF_Astro.addDaysToKey(todayKey, 1);
+    var dayAfterKey = window.MSF_Astro.addDaysToKey(todayKey, 2);
+    if (d.dateKey === todayKey) return "今日";
+    if (d.dateKey === tomorrowKey) return "翌日";
+    if (d.dateKey === dayAfterKey) return "明後日";
+    return idx + "日後";
+  }
+
+  function renderDetailPanel() {
+    var container = $("detail-card-host");
+    if (!container) return;
+    var d = state.week[state.selectedIndex];
+    if (!d) {
+      container.innerHTML = '<div class="card empty-card">データを読み込み中です...</div>';
+      return;
+    }
+
+    var jstNow = window.MSF_Astro.getJSTNow();
+    var isToday = (d.dateKey === jstNow.dateKey);
+    var relDayLabel = buildDayHeaderLabel(d, state.selectedIndex);
+    var wdCls = d.weekdayIndex === 0 ? "wd-sun" : (d.weekdayIndex === 6 ? "wd-sat" : "");
+    var charts = window.MSF_Charts;
+
+    // 警告/ベストバナー
+    var bannerHtml = "";
+    if (d.alertBanner) {
+      bannerHtml = '<div class="alert-banner alert-' + d.alertBanner.tone + '">' +
+        '<span class="alert-icon" aria-hidden="true">' + (d.alertBanner.tone === "best" ? "★" : "!") + '</span>' +
+        '<div class="alert-body">' +
+        '<div class="alert-title">' + esc(d.alertBanner.title) + '</div>' +
+        (d.alertBanner.sub ? '<div class="alert-sub">' + esc(d.alertBanner.sub) + '</div>' : "") +
+        "</div></div>";
+    }
+
+    // 波高メーター割合 (0〜2.5m基準)
+    var wavePct = d.core.waveAvg !== null ? Math.min(100, Math.round((d.core.waveAvg / 2.5) * 100)) : 0;
+    var waveCardTone = (d.core.waveMax || 0) >= 2.0 ? "kpi-bad" : ((d.core.waveMax || 0) >= state.settings.waveWarnM ? "kpi-warn" : "kpi-normal");
+    var waveStatusText = (d.core.waveMax || 0) >= 2.0 ? "危険" : ((d.core.waveMax || 0) >= state.settings.waveWarnM ? "注意" : "良好");
+
+    // 風カードトーン
+    var windCardTone = (d.core.windMax || 0) >= 10 || (d.core.relWind.category === "onshore" && (d.core.windMax || 0) >= state.settings.onshoreWarnMs)
+      ? "kpi-bad" : ((d.core.gustMax || 0) >= 12 || (d.core.windMax || 0) >= 6.5 ? "kpi-warn" : "kpi-normal");
+
+    // 水温前日比
+    var sstDiffStr = "";
+    if (d.core.sstDiff !== null) {
+      var sign = d.core.sstDiff > 0 ? "+" : "";
+      sstDiffStr = "前日比 " + sign + d.core.sstDiff.toFixed(1) + "℃";
+    } else {
+      sstDiffStr = "海面水温";
+    }
+    var sstPct = d.core.sstAvg !== null ? Math.max(5, Math.min(95, Math.round(((d.core.sstAvg - 12) / 14) * 100))) : 50;
+
+    // 気圧表示
+    var pressStr = d.core.pressure !== null ? d.core.pressure + "hPa" : "--";
+    var pressSub = d.core.pressureTrend.arrow + " " + d.core.pressureTrend.label +
+      (d.core.pressureTrend.delta !== null ? " (" + (d.core.pressureTrend.delta > 0 ? "+" : "") + d.core.pressureTrend.delta.toFixed(1) + ")" : "");
+
+    // 満干潮文字列
+    var highStr = d.tide.highs.length > 0 ? d.tide.highs.map(function (e) { return e.timeStr + " (" + e.cm + "cm)"; }).join(" / ") : "なし";
+    var lowStr = d.tide.lows.length > 0 ? d.tide.lows.map(function (e) { return e.timeStr + " (" + e.cm + "cm)"; }).join(" / ") : "なし";
+
+    // スコア内訳バー
+    var bd = d.scoreBreakdown;
+    var scoreNote = d.capReason ? "※安全上限適用: " + d.capReason : "朝" + d.coreStartHour + "〜" + d.coreEndHour + "時の総合評価";
+
+    // 時間帯テーブル
+    var hourlyTableHtml = buildHourlyTable(d, isToday, jstNow.hour);
+
+    var html = '<article class="card detail-card">' +
+      '<div class="detail-head">' +
+        '<div class="detail-head-left">' +
+          '<h2 class="detail-title">' +
+            '<span class="rel-day">' + esc(relDayLabel) + '</span> ' +
+            '<span class="abs-date">' + d.month + "/" + d.day + '</span> ' +
+            '<span class="wd ' + wdCls + '">(' + d.weekday + ')</span> ' +
+            '<span class="tide-name-badge">' + esc(d.moon.tideName) + '</span>' +
+          '</h2>' +
+          '<div class="detail-sub">' +
+            '<span>狙い窓 ' + d.coreStartHour + ':00〜' + d.coreEndHour + ':00</span>' +
+            '<span>薄明 ' + d.sun.dawnStr + ' / 日の出 ' + d.sun.sunriseStr + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="detail-head-right">' +
+          '<span class="rank-pill pill-' + d.rank.code + '">' + esc(d.rank.badgeText) + '</span>' +
+          '<span class="score-pill"><strong>' + d.score + '</strong><small>/100</small></span>' +
+        '</div>' +
+      '</div>' +
+
+      bannerHtml +
+
+      '<div class="kpi-grid">' +
+        // 1. 波高・周期・波向
+        '<div class="kpi-box ' + waveCardTone + '">' +
+          '<div class="kpi-label"><span>波高・' + waveStatusText + '</span><span class="kpi-trend">' + d.core.waveTrend.arrow + esc(d.core.waveTrend.label) + '</span></div>' +
+          '<div class="kpi-val">' + fmtNum(d.core.waveAvg, 2) + '<small>m</small></div>' +
+          '<div class="meter-track"><div class="meter-fill meter-wave" style="width:' + wavePct + '%"></div></div>' +
+          '<div class="kpi-foot">' +
+            '<span>最大 ' + fmtNum(d.core.waveMax, 2) + 'm</span>' +
+            '<span>周期 ' + fmtNum(d.core.periodAvg, 1) + 's</span>' +
+            '<span>' + esc(d.core.waveCompass) + '・' + esc(d.core.relWave.shortLabel) + '</span>' +
+          '</div>' +
+        '</div>' +
+
+        // 2. 風・三島海岸ミニコンパス
+        '<div class="kpi-box ' + windCardTone + '">' +
+          '<div class="kpi-label"><span>風（' + d.coreStartHour + '〜' + d.coreEndHour + '時）</span><span class="rel-wind-badge wind-tone-' + d.core.relWind.badgeTone + '">' + esc(d.core.relWind.shortLabel) + '</span></div>' +
+          '<div class="kpi-wind-row">' +
+            charts.coastCompassSVG(d.core.windDirDeg, d.core.waveDirDeg, 56) +
+            '<div class="kpi-wind-nums">' +
+              '<div class="kpi-val">' + fmtNum(d.core.windAvg, 1) + '<small>m/s</small></div>' +
+              '<div class="kpi-subline">' + esc(d.core.windCompass) + ' / <strong>' + esc(d.core.relWind.label) + '</strong></div>' +
+              '<div class="kpi-subline gust-line">突風最大 ' + fmtNum(d.core.gustMax, 1) + 'm/s</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        // 3. 天気・朝気温・濁り
+        '<div class="kpi-box">' +
+          '<div class="kpi-label"><span>天気（朝）</span><span class="turb-badge turb-' + d.core.turbidity.tone + '">' + esc(d.core.turbidity.shortLabel) + '</span></div>' +
+          '<div class="kpi-wx-row">' +
+            charts.weatherIconSVG(d.morningHour.weatherIcon, 26) +
+            '<div class="kpi-val">' + (d.core.tempMin !== null ? d.core.tempMin : "--") + '<small>℃</small></div>' +
+          '</div>' +
+          '<div class="kpi-foot">' +
+            '<span>' + esc(d.morningHour.weatherLabel) + '・降水' + d.core.precipProbMax + '%</span>' +
+            '<span>日差 ' + (d.dayMax.tempMax !== null ? d.dayMax.tempMax : "--") + '℃/' + (d.dayMax.tempMin !== null ? d.dayMax.tempMin : "--") + '℃</span>' +
+            '<span>前日雨 ' + d.core.turbidity.rainMm + 'mm</span>' +
+          '</div>' +
+        '</div>' +
+
+        // 4. 水温・気圧
+        '<div class="kpi-box">' +
+          '<div class="kpi-label"><span>水温・気圧</span><span class="kpi-trend">' + esc(pressStr) + '</span></div>' +
+          '<div class="kpi-val kpi-sst">' + fmtNum(d.core.sstAvg, 1) + '<small>℃</small></div>' +
+          '<div class="meter-track"><div class="meter-fill meter-sst" style="width:' + sstPct + '%"></div></div>' +
+          '<div class="kpi-foot">' +
+            '<span>' + esc(sstDiffStr) + '</span>' +
+            '<span>気圧 ' + esc(pressSub) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      // 実戦コメント
+      '<div class="advice-box">' +
+        '<span class="advice-label">サーフメモ</span>' +
+        '<p class="advice-text">' + esc(d.advice) + '</p>' +
+      '</div>' +
+
+      // 潮位・活性・太陽・月セクション
+      '<div class="marine-grid">' +
+        '<div class="tide-col">' +
+          '<div class="section-mini-head">' +
+            '<span>潮位 &amp; 活性カーブ <small>(布良基準)</small></span>' +
+            '<span class="tide-now-val">' + d.core.morningTideInfo.cm + 'cm <small>' + esc(d.core.morningTideInfo.state) + '</small></span>' +
+          '</div>' +
+          '<div class="tide-chart-wrap">' + charts.tideActivityChartSVG(d, isToday, jstNow.minutesOfDay) + '</div>' +
+          '<div class="legend-row">' +
+            '<span><i class="lg-line lg-tide"></i>潮位</span>' +
+            '<span><i class="lg-line lg-act"></i>魚活性(推定)</span>' +
+            '<span><i class="lg-box lg-core"></i>狙い帯</span>' +
+          '</div>' +
+          '<div class="act-summary">' +
+            '朝活性 <strong>' + d.activity.morningScore + '</strong>（' + esc(d.activity.morningLabel) + '） ／ ピーク <strong>' + d.activity.peakTimeStr + '</strong>頃（' + d.activity.peakScore + '）' +
+          '</div>' +
+          '<div class="tide-times">' +
+            '<div><strong>満潮</strong> ' + esc(highStr) + '</div>' +
+            '<div><strong>干潮</strong> ' + esc(lowStr) + '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="astro-col">' +
+          '<div class="astro-block">' +
+            '<div class="astro-label">薄明 / 日の出 / 日の入</div>' +
+            charts.sunArcSVG(d.sun, isToday, jstNow.minutesOfDay) +
+            '<div class="astro-main">出 <strong>' + d.sun.sunriseStr + '</strong> / 入 ' + d.sun.sunsetStr + '</div>' +
+            '<div class="astro-sub">開始目安（市民薄明） ' + d.sun.dawnStr + '</div>' +
+          '</div>' +
+
+          '<div class="astro-block">' +
+            '<div class="astro-label">月相・潮回り</div>' +
+            '<div class="moon-row">' +
+              charts.moonPhaseSVG(d.moon.elongDeg, 30) +
+              '<div><div class="astro-main">' + esc(d.moon.tideName) + ' ' + d.moon.illumination + '%</div><div class="astro-sub">月齢 ' + d.moon.age.toFixed(1) + '（' + esc(d.moon.phaseLabel) + '）</div></div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="astro-block">' +
+            '<div class="astro-label">1日の最大（ピーク時刻）</div>' +
+            '<div class="peak-line"><span>波</span><strong class="' + ((d.dayMax.waveVal || 0) >= 2.0 ? "txt-bad" : ((d.dayMax.waveVal || 0) >= state.settings.waveWarnM ? "txt-warn" : "")) + '">' + fmtNum(d.dayMax.waveVal, 2) + 'm</strong><small>' + d.dayMax.waveHour + '時頃</small></div>' +
+            '<div class="peak-line"><span>風</span><strong>' + fmtNum(d.dayMax.windVal, 1) + 'm/s</strong><small>' + d.dayMax.windHour + '時頃</small></div>' +
+            '<div class="peak-line"><span>突風</span><strong>' + fmtNum(d.dayMax.gustVal, 1) + 'm/s</strong><small>' + d.dayMax.gustHour + '時頃</small></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      // 時間帯別テーブル
+      '<div class="hourly-section">' +
+        '<div class="hourly-head">' +
+          '<h3 class="hourly-title">時間帯ごとの波・風・潮位</h3>' +
+          '<div class="seg-toggle" role="group" aria-label="時間帯表示切替">' +
+            '<button type="button" class="seg-btn ' + (state.hourlyMode === "morning" ? "is-active" : "") + '" data-hmode="morning">午前1h</button>' +
+            '<button type="button" class="seg-btn ' + (state.hourlyMode === "all" ? "is-active" : "") + '" data-hmode="all">終日3h</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hourly-scroll">' + hourlyTableHtml + '</div>' +
+        '<div class="hourly-note">※矢印は風の吹いていく向き（上が北）／ 下段の「突」は最大瞬間風速(m/s)</div>' +
+      '</div>' +
+
+      // スコア内訳
+      '<div class="breakdown-section">' +
+        '<div class="breakdown-head"><span>スコア内訳（' + esc(scoreNote) + '）</span><span>' + d.score + ' / 100</span></div>' +
+        '<div class="bd-grid">' +
+          bdItem("波の釣りやすさ", bd.wave, 35) +
+          bdItem("風・キャスト適性", bd.wind, 30) +
+          bdItem("朝マヅメ潮動き", bd.tide, 20) +
+          bdItem("天気・気圧・濁り", bd.env, 15) +
+        '</div>' +
+      '</div>' +
+    '</article>';
+
+    container.innerHTML = html;
+
+    var hBtns = container.querySelectorAll("[data-hmode]");
+    for (var i = 0; i < hBtns.length; i++) {
+      hBtns[i].addEventListener("click", function () {
+        state.hourlyMode = this.getAttribute("data-hmode");
+        renderDetailPanel();
+      });
+    }
+  }
+
+  function bdItem(label, val, max) {
+    var pct = Math.round((val / max) * 100);
+    return '<div class="bd-item">' +
+      '<div class="bd-lbl"><span>' + esc(label) + '</span><span>' + val + '/' + max + '</span></div>' +
+      '<div class="meter-track"><div class="meter-fill meter-bd" style="width:' + pct + '%"></div></div>' +
+      "</div>";
+  }
+
+  function buildHourlyTable(d, isToday, nowHour) {
+    var indices = state.hourlyMode === "morning"
+      ? [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      : [0, 3, 6, 9, 12, 15, 18, 21];
+    var charts = window.MSF_Charts;
+
+    var cols = indices.map(function (hr) {
+      var h = d.hours[hr];
+      if (!h) return "";
+      var isCore = hr >= d.coreStartHour && hr <= d.coreEndHour;
+      var isNow = isToday && hr === nowHour;
+      var cls = "hr-col" + (isCore ? " is-core" : "") + (isNow ? " is-now" : "");
+      var wTone = (h.waveHeight || 0) >= 2.0 ? "txt-bad" : ((h.waveHeight || 0) >= state.settings.waveWarnM ? "txt-warn" : "");
+      var gTone = (h.windGusts || 0) >= 12.0 ? "txt-bad" : ((h.windGusts || 0) >= 9.0 ? "txt-warn" : "");
+      var tideSym = h.tideRate >= 4 ? "↗" : (h.tideRate <= -4 ? "↘" : "→");
+
+      return '<div class="' + cls + '">' +
+        '<div class="hr-time">' + hr + '時</div>' +
+        '<div class="hr-wx">' + charts.weatherIconSVG(h.weatherIcon, 20) + '</div>' +
+        '<div class="hr-temp">' + (h.temp !== null ? Math.round(h.temp) + "°" : "--") + '</div>' +
+        '<div class="hr-prob">' + (h.precipProb !== null ? Math.round(h.precipProb) + "%" : "--") + '</div>' +
+        '<div class="hr-sep"></div>' +
+        '<div class="hr-wave ' + wTone + '">' + fmtNum(h.waveHeight, 1) + '<small>m</small></div>' +
+        '<div class="hr-per">' + fmtNum(h.wavePeriod, 0) + 's</div>' +
+        '<div class="hr-sep"></div>' +
+        '<div class="hr-arrow wind-tone-' + h.relWind.badgeTone + '">' + charts.windArrowSVG(h.windDir, 15, "") + '</div>' +
+        '<div class="hr-rel wind-tone-' + h.relWind.badgeTone + '">' + esc(h.relWind.shortLabel) + '</div>' +
+        '<div class="hr-ws">' + fmtNum(h.windSpeed, 1) + '</div>' +
+        '<div class="hr-gust ' + gTone + '">突' + fmtNum(h.windGusts, 0) + '</div>' +
+        '<div class="hr-sep"></div>' +
+        '<div class="hr-tide">' + h.tideCm + '<small>cm</small></div>' +
+        '<div class="hr-tdir">' + tideSym + '</div>' +
+      '</div>';
+    }).join("");
+
+    return '<div class="hr-grid hr-mode-' + state.hourlyMode + '">' + cols + '</div>';
+  }
+
+  function renderComparePanel() {
+    var host = $("compare-host");
+    if (!host) return;
+    if (state.week.length === 0) {
+      host.innerHTML = '<div class="card empty-card">読み込み中...</div>';
+      return;
+    }
+
+    var rows = state.week.map(function (d, idx) {
+      var wdCls = d.weekdayIndex === 0 ? "wd-sun" : (d.weekdayIndex === 6 ? "wd-sat" : "");
+      var bestTag = d.isBestDay ? '<span class="cmp-best-badge">★今週ベスト</span>' : "";
+      return '<button type="button" class="cmp-row rank-border-' + d.rank.code + '" data-cmp-idx="' + idx + '">' +
+        '<div class="cmp-date-col">' +
+          '<div class="cmp-date">' + d.month + "/" + d.day + '<span class="' + wdCls + '">(' + d.weekday + ')</span></div>' +
+          '<div class="cmp-tide-name">' + esc(d.moon.tideName) + ' ' + bestTag + '</div>' +
+        '</div>' +
+        '<div class="cmp-rank-col">' +
+          '<span class="rank-pill pill-' + d.rank.code + '">' + d.rank.mark + ' ' + d.score + '点</span>' +
+          '<span class="cmp-trend">' + d.core.waveTrend.arrow + esc(d.core.waveTrend.label) + '</span>' +
+        '</div>' +
+        '<div class="cmp-metrics">' +
+          '<div><small>波(最大)</small><strong>' + fmtNum(d.core.waveAvg, 1) + '<span class="cmp-sub">(' + fmtNum(d.core.waveMax, 1) + ')m</span></strong></div>' +
+          '<div><small>周期</small><strong>' + fmtNum(d.core.periodAvg, 1) + 's</strong></div>' +
+          '<div><small>風・向き</small><strong class="wind-tone-' + d.core.relWind.badgeTone + '">' + fmtNum(d.core.windAvg, 1) + ' ' + esc(d.core.relWind.shortLabel) + '</strong></div>' +
+          '<div><small>朝水温</small><strong>' + fmtNum(d.core.sstAvg, 1) + '℃</strong></div>' +
+        '</div>' +
+        '<div class="cmp-foot">' +
+          '<span>薄明 ' + d.sun.dawnStr + ' / 出 ' + d.sun.sunriseStr + '</span>' +
+          '<span>降水 ' + d.core.precipProbMax + '% / 突風 ' + fmtNum(d.core.gustMax, 1) + 'm/s</span>' +
+          '<span>' + esc(d.core.turbidity.shortLabel) + '</span>' +
+        '</div>' +
+      '</button>';
+    }).join("");
+
+    host.innerHTML = '<div class="cmp-header">' +
+      '<h2>今週の出撃カレンダー比較</h2>' +
+      '<p>対象時間: <strong>' + state.settings.coreStartHour + ':00〜' + state.settings.coreEndHour + ':00</strong>（行をタップすると詳細を表示）</p>' +
+      '</div>' +
+      '<div class="cmp-list">' + rows + '</div>';
+
+    var btns = host.querySelectorAll("[data-cmp-idx]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var idx = parseInt(this.getAttribute("data-cmp-idx"), 10);
+        if (Number.isFinite(idx)) {
+          state.selectedIndex = idx;
+          state.activeTab = "detail";
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+    }
+  }
+
+  function renderGuidePanel() {
+    var host = $("guide-host");
+    if (!host) return;
+    host.innerHTML =
+      '<div class="card guide-card">' +
+        '<h2>三島海岸（南房総市）サーフ特性</h2>' +
+        '<dl class="guide-dl">' +
+          '<dt>海岸の向き・方位</dt><dd>南東〜東向き（法線 125° / 海岸線 35°NE〜215°SW）。<strong>北西〜西風（305°付近）が完全オフショア（追い風）</strong>で飛距離・面ともに良好。南東〜南風は向かい風（オンショア）。</dd>' +
+          '<dt>主要エリア</dt><dd>丸山川河口周辺〜道の駅ローズマリー公園前。河口の両脇は地形変化が付きやすく、フラットフィッシュ（ヒラメ・マゴチ）やシーバスの実績ポイント。</dd>' +
+          '<dt>濁りと河口水量</dt><dd>前日24hの降水量が 5mm超でやや濁り、20mm超で濁り・流木に注意。雨後はアピール系（チャート・ゴールド）や波動強めのルアーが有効。</dd>' +
+          '<dt>安全・マナー</dt><dd>外房〜南房総の遠浅サーフは<strong>長周期うねり時の突然のセット波・離岸流</strong>に注意。人気サーフィンエリアでもあるため、サーファーとの距離を十分に確保し、現地の駐車ルールに従ってください。</dd>' +
+        '</dl>' +
+      '</div>' +
+      '<div class="card guide-card">' +
+        '<h2>季節別ターゲット目安</h2>' +
+        '<ul class="guide-list">' +
+          '<li><strong>晩秋〜冬（11〜2月）:</strong> ヒラメ・シーバス・座布団クラス。朝マヅメの北西オフショア＋下げ始めが好機。防寒・ウエーダー浸水対策必須。</li>' +
+          '<li><strong>春（3〜5月）:</strong> マゴチ・ヒラメ・シロギス始まり。南風（オンショア）が強まりやすいので午前早めが有利。</li>' +
+          '<li><strong>夏〜初秋（6〜10月）:</strong> マゴチ・シロギス・青物（ワカシ・ショゴ・イナダ）・イシモチ。台風うねりに注意。</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="card guide-card">' +
+        '<h2>一次情報・公式リンク（オンライン時）</h2>' +
+        '<div class="link-list">' +
+          '<a class="ext-link" href="https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?stn=MR" target="_blank" rel="noopener noreferrer">気象庁｜潮位表（布良）<span>→</span></a>' +
+          '<a class="ext-link" href="https://www.jma.go.jp/bosai/warning/#area_type=offices&area_code=120000" target="_blank" rel="noopener noreferrer">気象庁｜千葉県 警報・注意報<span>→</span></a>' +
+          '<a class="ext-link" href="https://www6.kaiho.mlit.go.jp/03kanku/chiba/" target="_blank" rel="noopener noreferrer">海上保安庁 MICS｜千葉沿岸ライブ風・波<span>→</span></a>' +
+          '<a class="ext-link" href="https://www.river.go.jp/" target="_blank" rel="noopener noreferrer">国交省｜川の防災情報（雨量・水位）<span>→</span></a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card guide-card disclaimer-card">' +
+        '<h2>データ出典と限界</h2>' +
+        '<p>天気・風・突風・気圧・波浪・水温は <strong>Open-Meteo Weather / Marine API</strong>（約8km解像度モデル）を使用しています。潮位・満干潮は気象庁「布良」公開調和定数を用いた<strong>9分潮天文潮位</strong>（気象潮・気圧・黒潮蛇行の偏差は非反映）です。</p>' +
+        '<p>局地的な地形波・離岸流・セット波はモデル値より大きくなることがあります。本アプリは釣行計画の参考用であり、最終判断は必ず公式気象情報と現場目視で行ってください。</p>' +
+      '</div>';
+  }
+
+  function renderAll() {
+    applyTheme();
+    renderStatusBanner();
+    renderWeekBar();
+    renderTabs();
+    renderDetailPanel();
+    renderComparePanel();
+    renderGuidePanel();
+  }
+
+  function openSettings() {
+    $("set-start-hour").value = String(state.settings.coreStartHour);
+    $("set-end-hour").value = String(state.settings.coreEndHour);
+    $("set-wave-warn").value = String(state.settings.waveWarnM);
+    $("set-onshore-warn").value = String(state.settings.onshoreWarnMs);
+    $("settings-modal").hidden = false;
+  }
+
+  function closeSettings() {
+    $("settings-modal").hidden = true;
+  }
+
+  function bindControls() {
+    ["detail", "compare", "guide"].forEach(function (t) {
+      var btn = $("tab-btn-" + t);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          state.activeTab = t;
+          renderTabs();
+        });
+      }
+    });
+
+    var btnRefresh = $("btn-refresh");
+    if (btnRefresh) {
+      btnRefresh.addEventListener("click", function () {
+        loadData(true);
+      });
+    }
+
+    var btnTheme = $("btn-theme");
+    if (btnTheme) {
+      btnTheme.addEventListener("click", function () {
+        state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
+        saveSettings();
+        applyTheme();
+      });
+    }
+
+    var btnSettings = $("btn-settings");
+    if (btnSettings) btnSettings.addEventListener("click", openSettings);
+    var btnCloseSet = $("btn-close-settings");
+    if (btnCloseSet) btnCloseSet.addEventListener("click", closeSettings);
+    var modalBg = $("settings-modal");
+    if (modalBg) {
+      modalBg.addEventListener("click", function (e) {
+        if (e.target === modalBg) closeSettings();
+      });
+    }
+
+    var btnSaveSet = $("btn-save-settings");
+    if (btnSaveSet) {
+      btnSaveSet.addEventListener("click", function () {
+        var st = clampInt($("set-start-hour").value, 3, 6, 4);
+        var en = clampInt($("set-end-hour").value, Math.max(st + 2, 9), 14, 11);
+        state.settings.coreStartHour = st;
+        state.settings.coreEndHour = en;
+        state.settings.waveWarnM = clampFloat($("set-wave-warn").value, 0.8, 2.5, 1.5);
+        state.settings.onshoreWarnMs = clampFloat($("set-onshore-warn").value, 3.0, 9.0, 5.0);
+        saveSettings();
+        recomputeWeek();
+        renderAll();
+        closeSettings();
+      });
+    }
+
+    // 日別カードのスワイプで日送り
+    var swipeHost = $("panel-detail");
+    if (swipeHost) {
+      var touchStartX = 0;
+      var touchStartY = 0;
+      swipeHost.addEventListener("touchstart", function (e) {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      swipeHost.addEventListener("touchend", function (e) {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0 && state.selectedIndex < state.week.length - 1) {
+            state.selectedIndex++;
+            renderAll();
+          } else if (dx > 0 && state.selectedIndex > 0) {
+            state.selectedIndex--;
+            renderAll();
+          }
+        }
+      }, { passive: true });
+    }
+  }
+
+  function loadData(forceRefresh) {
+    var btn = $("btn-refresh");
+    if (btn) btn.classList.add("is-spinning");
+
+    window.MSF_API.fetchForecastData(forceRefresh).then(function (res) {
+      state.source = res.source;
+      state.fetchedAtLabel = res.fetchedAtLabel;
+      state.rawDays = res.rawDays;
+      state.error = res.error;
+      recomputeWeek();
+      renderAll();
+    }).finally(function () {
+      if (btn) btn.classList.remove("is-spinning");
+    });
+  }
+
+  function registerSW() {
+    if (window.MSF_STANDALONE) return;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
+  }
+
+  function init() {
+    applyTheme();
+    bindControls();
+
+    // キャッシュがあれば即描画してから裏で更新
+    var cached = window.MSF_API.loadCache();
+    if (cached) {
+      state.source = "cache";
+      state.fetchedAtLabel = window.MSF_API.formatFetchedAt(cached.fetchedAt);
+      state.rawDays = cached.rawDays;
+      recomputeWeek();
+      renderAll();
+    } else {
+      renderStatusBanner();
+    }
+
+    loadData(false);
+    registerSW();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  window.MSF_App = {
+    state: state,
+    refresh: function () { loadData(true); }
+  };
+})();
+
+</script>
+
+</body>
+</html>
