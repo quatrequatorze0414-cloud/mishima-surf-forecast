@@ -566,8 +566,8 @@
   function openSettings() {
     $("set-start-hour").value = String(state.settings.coreStartHour);
     $("set-end-hour").value = String(state.settings.coreEndHour);
-    $("set-wave-warn").value = String(state.settings.waveWarnM);
-    $("set-onshore-warn").value = String(state.settings.onshoreWarnMs);
+    $("set-wave-warn").value = state.settings.waveWarnM.toFixed(1);
+    $("set-onshore-warn").value = state.settings.onshoreWarnMs.toFixed(1);
     $("set-font-size").value = state.settings.fontSize || "standard";
     $("settings-modal").hidden = false;
   }
