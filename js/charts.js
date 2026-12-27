@@ -188,21 +188,21 @@
       "</svg>";
   }
 
-  // 潮位＆魚活性＋夜明け前〜午前コア帯ハイライト SVGグラフ
+  // 潮位＆魚活性＋夜明け前〜午前コア帯ハイライト SVGグラフ（左右Y軸付き）
   function tideActivityChartSVG(dayEval, isToday, nowMin) {
     var W = 360;
-    var H = 134;
-    var padL = 10;
-    var padR = 10;
-    var padT = 22;
+    var H = 144;
+    var padL = 28;
+    var padR = 24;
+    var padT = 24;
     var padB = 24;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
 
     var tide = dayEval.tide;
-    var minCm = Math.min(tide.minCm - 12, -10);
-    var maxCm = Math.max(tide.maxCm + 18, 140);
-    var range = Math.max(40, maxCm - minCm);
+    var minCm = Math.floor(Math.min(tide.minCm - 8, 0) / 50) * 50;
+    var maxCm = Math.ceil(Math.max(tide.maxCm + 10, 150) / 50) * 50;
+    var range = Math.max(50, maxCm - minCm);
 
     function xOf(min) {
       return padL + (min / 1440) * plotW;
@@ -211,8 +211,46 @@
       return padT + plotH - ((cm - minCm) / range) * plotH;
     }
     function yAct(score) {
-      return padT + plotH - (score / 100) * (plotH * 0.88) - 2;
+      return padT + plotH - (score / 100) * plotH;
     }
+
+    // 左Y軸（潮位 cm：50cm刻み水平グリッド＋ラベル）
+    var yTideGrid = "";
+    for (var tv = minCm; tv <= maxCm; tv += 50) {
+      var gy = yTide(tv).toFixed(1);
+      var isZero = (tv === 0);
+      yTideGrid += el("line", {
+        x1: padL, y1: gy, x2: W - padR, y2: gy,
+        stroke: isZero ? "var(--border-strong)" : "var(--border-subtle)",
+        "stroke-width": isZero ? 1.0 : 0.75,
+        "stroke-dasharray": isZero ? null : "2 2",
+        opacity: isZero ? 0.7 : 0.85
+      }) + el("text", {
+        x: padL - 4, y: (parseFloat(gy) + 3).toFixed(1),
+        "text-anchor": "end", "font-size": 9, "font-weight": 600,
+        fill: "var(--teal-strong)"
+      }, String(tv));
+    }
+    var leftUnit = el("text", {
+      x: padL - 4, y: padT - 9,
+      "text-anchor": "end", "font-size": 8.5, "font-weight": 700,
+      fill: "var(--teal-strong)"
+    }, "cm");
+
+    // 右Y軸（魚活性 0〜100）
+    var yActLabels = [0, 50, 100].map(function (av) {
+      var ay = yAct(av).toFixed(1);
+      return el("text", {
+        x: W - padR + 4, y: (parseFloat(ay) + 3).toFixed(1),
+        "text-anchor": "start", "font-size": 9, "font-weight": 600,
+        fill: "#b45309"
+      }, String(av));
+    }).join("");
+    var rightUnit = el("text", {
+      x: W - padR + 4, y: padT - 9,
+      "text-anchor": "start", "font-size": 8.5, "font-weight": 700,
+      fill: "#b45309"
+    }, "活性");
 
     // コア時間帯ハイライト帯
     var csX = xOf(dayEval.coreStartHour * 60);
@@ -264,22 +302,31 @@
         el("circle", { cx: nx, cy: yTide(nowInfo.cm).toFixed(1), r: 3.4, fill: "#c2410c", stroke: "#ffffff", "stroke-width": 1.1 });
     }
 
-    // 横軸目盛
-    var ticks = [0, 6, 12, 18, 24].map(function (h) {
+    // 横軸目盛（3時間刻み）
+    var ticks = [0, 3, 6, 9, 12, 15, 18, 21, 24].map(function (h) {
       var tx = xOf(h * 60).toFixed(1);
       var anchor = h === 0 ? "start" : (h === 24 ? "end" : "middle");
-      return el("line", { x1: tx, y1: padT + plotH, x2: tx, y2: padT + plotH + 4, stroke: "var(--border-strong)", "stroke-width": 1 }) +
-        el("text", { x: tx, y: H - 5, "text-anchor": anchor, "font-size": 11, "font-weight": 600, fill: "var(--text-muted)" }, h + "時");
+      var isMajor = (h % 6 === 0);
+      return el("line", { x1: tx, y1: padT + plotH, x2: tx, y2: padT + plotH + (isMajor ? 4 : 3), stroke: "var(--border-strong)", "stroke-width": isMajor ? 1.1 : 0.9 }) +
+        el("text", { x: tx, y: H - 6, "text-anchor": anchor, "font-size": 9.5, "font-weight": isMajor ? 700 : 500, fill: isMajor ? "var(--text-sub)" : "var(--text-muted)" }, h + "時");
     }).join("");
 
-    // 基準線（6時・12時・18時グリッド）
-    var vGrid = [6, 12, 18].map(function (h) {
+    // 基準線（3時間ごとグリッド：6の倍数は実線、3/9/15/21は薄い破線）
+    var vGrid = [3, 6, 9, 12, 15, 18, 21].map(function (h) {
       var gx = xOf(h * 60).toFixed(1);
-      return el("line", { x1: gx, y1: padT, x2: gx, y2: padT + plotH, stroke: "var(--border-subtle)", "stroke-width": 1 });
+      var isMajor = (h % 6 === 0);
+      return el("line", {
+        x1: gx, y1: padT, x2: gx, y2: padT + plotH,
+        stroke: "var(--border-subtle)",
+        "stroke-width": isMajor ? 1 : 0.8,
+        "stroke-dasharray": isMajor ? null : "2 3",
+        opacity: isMajor ? 1 : 0.75
+      });
     }).join("");
 
-    return '<svg class="tide-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="潮位と魚活性カーブ">' +
+    return '<svg class="tide-svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="潮位と魚活性カーブ（左軸：潮位cm、右軸：活性0〜100）">' +
       el("rect", { x: csX.toFixed(1), y: padT, width: (ceX - csX).toFixed(1), height: plotH, fill: "var(--core-band)", rx: 3 }) +
+      yTideGrid +
       vGrid +
       el("line", { x1: padL, y1: padT + plotH, x2: W - padR, y2: padT + plotH, stroke: "var(--border-strong)", "stroke-width": 1 }) +
       el("path", { d: tArea, fill: "var(--teal-fill)" }) +
@@ -290,8 +337,11 @@
       evDots +
       el("circle", { cx: pkX, cy: pkY, r: 3.1, fill: "#f59e0b", stroke: "#ffffff", "stroke-width": 1.1 }) +
       nowLine +
+      leftUnit +
+      rightUnit +
+      yActLabels +
       ticks +
-      el("text", { x: (ceX - 6).toFixed(1), y: padT + 12, "text-anchor": "end", "font-size": 9.5, "font-weight": 700, fill: "var(--teal-strong)", opacity: 0.9 }, "狙い時間") +
+      el("text", { x: (ceX - 5).toFixed(1), y: padT + 11, "text-anchor": "end", "font-size": 9, "font-weight": 700, fill: "var(--teal-strong)", opacity: 0.9 }, "狙い時間") +
       "</svg>";
   }
 
