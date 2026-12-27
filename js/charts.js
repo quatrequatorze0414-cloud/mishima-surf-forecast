@@ -46,6 +46,14 @@
         '<line x1="17" y1="17.5" x2="15.8" y2="20.4" stroke="#2563eb"/>' +
         "</svg>";
     }
+    if (iconKey === "snow") {
+      return '<svg class="wx-svg wx-snow" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M6.8 14.5h10a3.4 3.4 0 0 0 .4-6.77A4.9 4.9 0 0 0 7.7 8.4a3.1 3.1 0 0 0-.9 6.1Z" fill="#dbeafe" fill-opacity="0.55" stroke="#475569"/>' +
+        '<circle cx="9" cy="18.2" r="1.2" fill="#38bdf8" stroke="none"/>' +
+        '<circle cx="12.5" cy="20.1" r="1.2" fill="#38bdf8" stroke="none"/>' +
+        '<circle cx="16" cy="18.2" r="1.2" fill="#38bdf8" stroke="none"/>' +
+        "</svg>";
+    }
     if (iconKey === "thunder") {
       return '<svg class="wx-svg wx-thunder" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M6.8 14h10a3.4 3.4 0 0 0 .4-6.77A4.9 4.9 0 0 0 7.7 7.9a3.1 3.1 0 0 0-.9 6.1Z" fill="#94a3b8" fill-opacity="0.45" stroke="#334155"/>' +
