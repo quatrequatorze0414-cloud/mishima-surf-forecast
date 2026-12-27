@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var CACHE_NAME = "mishima-surf-v3";
+  var CACHE_NAME = "mishima-surf-v4";
   var LOCAL_ASSETS = [
     "./",
     "./index.html",
@@ -58,21 +58,18 @@
       return;
     }
 
-    // ローカルアセットはキャッシュ優先（バックグラウンド更新あり）
+    // ローカルアセットはネットワーク優先（オンライン時は常に最新版、オフライン時のみキャッシュ）
     event.respondWith(
-      caches.match(req).then(function (cached) {
-        var fetchPromise = fetch(req).then(function (resp) {
-          if (resp && resp.status === 200) {
-            var copy = resp.clone();
-            caches.open(CACHE_NAME).then(function (cache) {
-              cache.put(req, copy);
-            });
-          }
-          return resp;
-        }).catch(function () {
-          return cached;
-        });
-        return cached || fetchPromise;
+      fetch(req).then(function (resp) {
+        if (resp && resp.status === 200) {
+          var copy = resp.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(req, copy);
+          });
+        }
+        return resp;
+      }).catch(function () {
+        return caches.match(req);
       })
     );
   });
