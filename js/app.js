@@ -21,7 +21,9 @@
     hourlyMode: "morning",   // morning (3-12h, 1h step) | all (0-21h, 3h step)
     source: "loading",       // loading | live | cache | demo
     fetchedAtLabel: "--:--",
-    error: null
+    error: null,
+    isLoading: false,
+    userPickedDay: false
   };
 
   function $(id) {
@@ -100,6 +102,15 @@
     var res = window.MSF_Scoring.evaluateWeek(state.rawDays, state.settings);
     state.week = res.days;
     state.bestDayIndex = res.bestDayIndex;
+    if (!state.userPickedDay) {
+      var todayKey = window.MSF_Astro.getJSTNow().dateKey;
+      for (var ti = 0; ti < state.week.length; ti++) {
+        if (state.week[ti].dateKey === todayKey) {
+          state.selectedIndex = ti;
+          break;
+        }
+      }
+    }
     if (state.selectedIndex >= state.week.length) {
       state.selectedIndex = 0;
     }
@@ -156,7 +167,8 @@
         var idx = parseInt(this.getAttribute("data-day-idx"), 10);
         if (Number.isFinite(idx)) {
           state.selectedIndex = idx;
-          if (state.activeTab === "guide") state.activeTab = "detail";
+          state.userPickedDay = true;
+          state.activeTab = "detail";
           renderAll();
         }
       });
@@ -179,14 +191,17 @@
     });
   }
 
-  function buildDayHeaderLabel(d, idx) {
-    var todayKey = window.MSF_Astro.getJSTNow().dateKey;
-    var tomorrowKey = window.MSF_Astro.addDaysToKey(todayKey, 1);
-    var dayAfterKey = window.MSF_Astro.addDaysToKey(todayKey, 2);
-    if (d.dateKey === todayKey) return "今日";
-    if (d.dateKey === tomorrowKey) return "翌日";
-    if (d.dateKey === dayAfterKey) return "明後日";
-    return idx + "日後";
+  function buildDayHeaderLabel(d) {
+    var astro = window.MSF_Astro;
+    var tp = astro.parseDateKey(astro.getJSTNow().dateKey);
+    var dp = astro.parseDateKey(d.dateKey);
+    var diffDays = Math.round((Date.UTC(dp.year, dp.month - 1, dp.day) - Date.UTC(tp.year, tp.month - 1, tp.day)) / 86400000);
+    if (diffDays === 0) return "今日";
+    if (diffDays === 1) return "翌日";
+    if (diffDays === 2) return "明後日";
+    if (diffDays > 2) return diffDays + "日後";
+    if (diffDays === -1) return "昨日";
+    return Math.abs(diffDays) + "日前";
   }
 
   function renderDetailPanel() {
@@ -200,7 +215,7 @@
 
     var jstNow = window.MSF_Astro.getJSTNow();
     var isToday = (d.dateKey === jstNow.dateKey);
-    var relDayLabel = buildDayHeaderLabel(d, state.selectedIndex);
+    var relDayLabel = buildDayHeaderLabel(d);
     var wdCls = d.weekdayIndex === 0 ? "wd-sun" : (d.weekdayIndex === 6 ? "wd-sat" : "");
     var charts = window.MSF_Charts;
 
@@ -220,9 +235,9 @@
     var waveCardTone = (d.core.waveMax || 0) >= 2.0 ? "kpi-bad" : ((d.core.waveMax || 0) >= state.settings.waveWarnM ? "kpi-warn" : "kpi-normal");
     var waveStatusText = (d.core.waveMax || 0) >= 2.0 ? "危険" : ((d.core.waveMax || 0) >= state.settings.waveWarnM ? "注意" : "良好");
 
-    // 風カードトーン
-    var windCardTone = (d.core.windMax || 0) >= 10 || (d.core.relWind.category === "onshore" && (d.core.windMax || 0) >= state.settings.onshoreWarnMs)
-      ? "kpi-bad" : ((d.core.gustMax || 0) >= 12 || (d.core.windMax || 0) >= 6.5 ? "kpi-warn" : "kpi-normal");
+    // 風カードトーン（バナー・1日最大と統一: 突風16m/s以上で赤、12m/s以上で黄）
+    var windCardTone = (d.core.windMax || 0) >= 10 || (d.core.gustMax || 0) >= 16.0 || (d.core.relWind.category === "onshore" && (d.core.windMax || 0) >= state.settings.onshoreWarnMs)
+      ? "kpi-bad" : ((d.core.gustMax || 0) >= 12.0 || (d.core.windMax || 0) >= 6.5 ? "kpi-warn" : "kpi-normal");
 
     // 水温前日比
     var sstDiffStr = "";
@@ -425,9 +440,16 @@
   }
 
   function buildHourlyTable(d, isToday, nowHour) {
-    var indices = state.hourlyMode === "morning"
-      ? [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-      : [0, 3, 6, 9, 12, 15, 18, 21];
+    var indices = [];
+    if (state.hourlyMode === "morning") {
+      var sH = Math.max(0, Math.min(3, d.coreStartHour - 1));
+      var eH = Math.min(23, Math.max(12, d.coreEndHour));
+      for (var hi = sH; hi <= eH; hi++) {
+        indices.push(hi);
+      }
+    } else {
+      indices = [0, 3, 6, 9, 12, 15, 18, 21];
+    }
     var charts = window.MSF_Charts;
 
     var cols = indices.map(function (hr) {
@@ -437,7 +459,7 @@
       var isNow = isToday && hr === nowHour;
       var cls = "hr-col" + (isCore ? " is-core" : "") + (isNow ? " is-now" : "");
       var wTone = (h.waveHeight || 0) >= 2.0 ? "txt-bad" : ((h.waveHeight || 0) >= state.settings.waveWarnM ? "txt-warn" : "");
-      var gTone = (h.windGusts || 0) >= 12.0 ? "txt-bad" : ((h.windGusts || 0) >= 9.0 ? "txt-warn" : "");
+      var gTone = (h.windGusts || 0) >= 16.0 ? "txt-bad" : ((h.windGusts || 0) >= 12.0 ? "txt-warn" : "");
       var tideSym = h.tideRate >= 4 ? "↗" : (h.tideRate <= -4 ? "↘" : "→");
 
       return '<div class="' + cls + '">' +
@@ -508,6 +530,7 @@
         var idx = parseInt(this.getAttribute("data-cmp-idx"), 10);
         if (Number.isFinite(idx)) {
           state.selectedIndex = idx;
+          state.userPickedDay = true;
           state.activeTab = "detail";
           renderAll();
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -613,6 +636,12 @@
         if (e.target === modalBg) closeSettings();
       });
     }
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        var sm = $("settings-modal");
+        if (sm && !sm.hidden) closeSettings();
+      }
+    });
 
     var btnSaveSet = $("btn-save-settings");
     if (btnSaveSet) {
@@ -631,26 +660,46 @@
       });
     }
 
-    // 日別カードのスワイプで日送り
+    // 日別カードのスワイプで日送り（横スクロール領域や操作要素内は無効化）
     var swipeHost = $("panel-detail");
     if (swipeHost) {
       var touchStartX = 0;
       var touchStartY = 0;
+      var swipeIgnored = false;
       swipeHost.addEventListener("touchstart", function (e) {
-        if (!e.touches || e.touches.length !== 1) return;
+        if (!e.touches || e.touches.length !== 1) {
+          swipeIgnored = true;
+          return;
+        }
+        var t = e.target;
+        if (t && t.closest && t.closest(".hourly-scroll, .hourly-section, button, select, input, a")) {
+          swipeIgnored = true;
+          return;
+        }
+        swipeIgnored = false;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });
       swipeHost.addEventListener("touchend", function (e) {
+        if (swipeIgnored) {
+          swipeIgnored = false;
+          return;
+        }
+        var t = e.target;
+        if (t && t.closest && t.closest(".hourly-scroll, .hourly-section")) {
+          return;
+        }
         if (!e.changedTouches || e.changedTouches.length !== 1) return;
         var dx = e.changedTouches[0].clientX - touchStartX;
         var dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
           if (dx < 0 && state.selectedIndex < state.week.length - 1) {
             state.selectedIndex++;
+            state.userPickedDay = true;
             renderAll();
           } else if (dx > 0 && state.selectedIndex > 0) {
             state.selectedIndex--;
+            state.userPickedDay = true;
             renderAll();
           }
         }
@@ -659,6 +708,8 @@
   }
 
   function loadData(forceRefresh) {
+    if (state.isLoading) return;
+    state.isLoading = true;
     var btn = $("btn-refresh");
     if (btn) btn.classList.add("is-spinning");
 
@@ -670,6 +721,7 @@
       recomputeWeek();
       renderAll();
     }).finally(function () {
+      state.isLoading = false;
       if (btn) btn.classList.remove("is-spinning");
     });
   }
