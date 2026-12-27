@@ -266,10 +266,10 @@ button {
 }
 
 .chip-best, .chip-today, .chip-spacer {
-  font-size: 8px;
+  font-size: 9.5px;
   font-weight: 800;
-  height: 12px;
-  line-height: 12px;
+  height: 13px;
+  line-height: 13px;
   white-space: nowrap;
   padding: 0 3px;
   border-radius: 4px;
@@ -287,24 +287,27 @@ button {
 }
 
 .chip-date {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
+  letter-spacing: -0.02em;
 }
 
 .chip-wd {
-  font-size: 9px;
+  font-style: normal;
+  font-size: 9.5px;
   color: var(--text-sub);
-  white-space: nowrap;
+  margin-left: 1px;
 }
 
 .wd-sun { color: #c0392b !important; }
 .wd-sat { color: #1d6fa5 !important; }
 
 .chip-mark {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 900;
-  margin: 1px 0;
+  margin: 1px 0 0;
+  line-height: 1.05;
 }
 
 .rank-best .chip-mark { color: var(--best-fg); }
@@ -313,20 +316,20 @@ button {
 .rank-bad .chip-mark { color: var(--bad-fg); }
 
 .chip-score {
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 800;
   color: var(--text-main);
   white-space: nowrap;
 }
 
 .chip-meta {
-  font-size: 9px;
+  font-size: 10.5px;
   color: var(--text-sub);
   white-space: nowrap;
 }
 
 .chip-wind {
-  font-size: 8.5px;
+  font-size: 10px;
   font-weight: 700;
   margin-top: 1px;
   white-space: nowrap;
@@ -488,14 +491,14 @@ button {
 }
 
 .alert-title {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 800;
-  line-height: 1.38;
+  line-height: 1.4;
 }
 
 .alert-sub {
-  font-size: 11px;
-  opacity: 0.9;
+  font-size: 12px;
+  opacity: 0.92;
   margin-top: 2px;
 }
 
@@ -530,7 +533,7 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 4px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--text-sub);
   margin-bottom: 4px;
@@ -538,13 +541,13 @@ button {
 }
 
 .kpi-trend {
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
   white-space: nowrap;
 }
 
 .kpi-val {
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -553,7 +556,7 @@ button {
 }
 
 .kpi-val small {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   margin-left: 1px;
 }
@@ -565,7 +568,7 @@ button {
 .kpi-wind-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
 }
 
 .coast-compass {
@@ -577,13 +580,11 @@ button {
 }
 
 .kpi-subline {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--text-sub);
-  line-height: 1.3;
+  line-height: 1.32;
   margin-top: 2px;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .gust-line {
@@ -619,10 +620,10 @@ button {
 .kpi-foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px 7px;
-  font-size: 10.5px;
+  gap: 3px 8px;
+  font-size: 11.5px;
   color: var(--text-sub);
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .kpi-foot span {
@@ -677,48 +678,54 @@ button {
 
 .advice-text {
   margin: 0;
-  font-size: 12px;
-  line-height: 1.48;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--text-main);
 }
 
-/* ---- 潮位 & 天文グリッド ---- */
-.marine-grid {
-  display: grid;
-  grid-template-columns: 1.32fr 0.92fr;
+/* ---- 潮位 & 活性（全幅）＋ 天文3列ストリップ ---- */
+.marine-stack {
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--border-subtle);
   margin-bottom: 12px;
 }
 
-@media (max-width: 380px) {
-  .marine-grid {
-    grid-template-columns: 1fr;
-  }
+.tide-full {
+  width: 100%;
 }
 
 .section-mini-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
-  font-weight: 700;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
   color: var(--text-sub);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.section-mini-head small {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .tide-now-val {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 900;
   color: var(--text-main);
   white-space: nowrap;
 }
 
 .tide-now-val small {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--teal-strong);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .tide-svg {
@@ -729,22 +736,22 @@ button {
 
 .legend-row {
   display: flex;
-  gap: 9px;
+  gap: 12px;
   flex-wrap: wrap;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-sub);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .legend-row span {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   white-space: nowrap;
 }
 
 .lg-line {
-  width: 11px;
+  width: 12px;
   height: 2.5px;
   display: inline-block;
   border-radius: 2px;
@@ -752,78 +759,94 @@ button {
 
 .lg-tide { background: var(--teal-strong); }
 .lg-act { border-top: 2.2px dashed #d97706; background: transparent; height: 0; }
-.lg-box { width: 10px; height: 9px; background: var(--core-band); border: 1px solid var(--teal-strong); border-radius: 2px; display: inline-block; }
+.lg-box { width: 10px; height: 10px; background: var(--core-band); border: 1px solid var(--teal-strong); border-radius: 2px; display: inline-block; }
 
 .act-summary {
-  margin-top: 5px;
-  font-size: 11px;
-  line-height: 1.4;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.45;
   color: var(--text-main);
 }
 
 .tide-times {
-  margin-top: 5px;
-  font-size: 10.5px;
+  margin-top: 4px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--text-sub);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
 }
 
-.astro-col {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.astro-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+@media (max-width: 340px) {
+  .astro-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .astro-block {
   background: var(--bg-subtle);
-  border-radius: 11px;
-  padding: 7px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .astro-label {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 800;
   color: var(--text-sub);
-  margin-bottom: 3px;
+  margin-bottom: 2px;
+  white-space: nowrap;
 }
 
 .sun-arc {
   width: 100%;
-  max-width: 116px;
+  max-width: 100px;
   height: auto;
   display: block;
 }
 
 .astro-main {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 800;
   color: var(--text-main);
   white-space: nowrap;
 }
 
 .astro-sub {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-sub);
   white-space: nowrap;
 }
 
-.moon-row {
+.moon-stack {
   display: flex;
-  align-items: center;
-  gap: 7px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
 }
 
 .peak-line {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 11px;
+  font-size: 11.5px;
   padding: 1px 0;
-  gap: 4px;
+  gap: 3px;
+  white-space: nowrap;
 }
 
 .peak-line span { color: var(--text-sub); font-weight: 700; }
-.peak-line small { color: var(--text-muted); font-size: 9.5px; white-space: nowrap; }
+.peak-line small { color: var(--text-muted); font-size: 10.5px; white-space: nowrap; }
 
 /* ---- 時間帯別テーブル ---- */
 .hourly-section {
@@ -883,11 +906,11 @@ button {
 }
 
 .hr-mode-all {
-  grid-template-columns: repeat(8, minmax(40px, 1fr));
+  grid-template-columns: repeat(8, minmax(48px, 1fr));
 }
 
 .hr-mode-morning {
-  grid-template-columns: repeat(10, minmax(44px, 1fr));
+  grid-template-columns: repeat(10, minmax(52px, 1fr));
 }
 
 .hr-col {
@@ -898,7 +921,7 @@ button {
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-card);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.25;
   text-align: center;
   gap: 2px;
@@ -914,23 +937,23 @@ button {
   box-shadow: inset 0 0 0 1px #c2410c;
 }
 
-.hr-time { font-weight: 800; color: var(--text-main); white-space: nowrap; }
-.hr-temp { font-weight: 700; }
-.hr-prob { font-size: 9px; color: var(--text-muted); }
+.hr-time { font-weight: 800; font-size: 11.5px; color: var(--text-main); white-space: nowrap; }
+.hr-temp { font-weight: 800; font-size: 11.5px; }
+.hr-prob { font-size: 10px; color: var(--text-muted); }
 .hr-sep { width: 70%; height: 1px; background: var(--border-subtle); margin: 2px 0; }
-.hr-wave { font-weight: 900; font-size: 10.5px; white-space: nowrap; }
-.hr-wave small { font-size: 8.5px; font-weight: 700; }
-.hr-per { font-size: 9px; color: var(--text-sub); }
-.hr-rel { font-size: 8.5px; font-weight: 800; white-space: nowrap; }
-.hr-ws { font-weight: 800; font-size: 10.5px; }
-.hr-gust { font-size: 8.5px; color: var(--text-muted); white-space: nowrap; }
-.hr-tide { font-size: 9px; font-weight: 700; white-space: nowrap; }
-.hr-tide small { font-size: 7.5px; }
-.hr-tdir { font-size: 10px; font-weight: 800; color: var(--teal-strong); }
+.hr-wave { font-weight: 900; font-size: 12px; white-space: nowrap; }
+.hr-wave small { font-size: 9.5px; font-weight: 700; }
+.hr-per { font-size: 10.5px; color: var(--text-sub); }
+.hr-rel { font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+.hr-ws { font-weight: 800; font-size: 12px; }
+.hr-gust { font-size: 10px; color: var(--text-muted); white-space: nowrap; }
+.hr-tide { font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.hr-tide small { font-size: 8.5px; }
+.hr-tdir { font-size: 11px; font-weight: 800; color: var(--teal-strong); }
 
 .hourly-note {
   margin-top: 4px;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-muted);
 }
 
@@ -1055,18 +1078,18 @@ button {
 
 .cmp-metrics small {
   display: block;
-  font-size: 9.5px;
+  font-size: 10.5px;
   color: var(--text-muted);
 }
 
 .cmp-metrics strong {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
 }
 
 .cmp-sub {
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--text-sub);
 }
@@ -1075,7 +1098,7 @@ button {
   grid-column: 1 / -1;
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-sub);
   flex-wrap: wrap;
   gap: 4px;
@@ -1084,29 +1107,29 @@ button {
 /* ---- ガイドタブ ---- */
 .guide-card h2 {
   margin: 0 0 8px;
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 800;
   color: var(--teal-strong);
 }
 
 .guide-dl dt {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   margin-top: 8px;
 }
 
 .guide-dl dd {
   margin: 2px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--text-sub);
 }
 
 .guide-list {
   margin: 0;
   padding-left: 18px;
-  font-size: 12px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.58;
   color: var(--text-sub);
 }
 
@@ -1210,7 +1233,27 @@ button {
 
 .app-footer {
   text-align: center;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--text-muted);
   padding: 8px 0 12px;
 }
+
+/* ---- 文字サイズ「大きめ」モード ---- */
+[data-font="large"] .kpi-label { font-size: 12.5px; }
+[data-font="large"] .kpi-subline,
+[data-font="large"] .kpi-foot { font-size: 12.5px; }
+[data-font="large"] .alert-title { font-size: 15px; }
+[data-font="large"] .alert-sub { font-size: 13px; }
+[data-font="large"] .advice-text { font-size: 14.5px; }
+[data-font="large"] .act-summary,
+[data-font="large"] .tide-times { font-size: 13.5px; }
+[data-font="large"] .astro-main { font-size: 13.5px; }
+[data-font="large"] .astro-sub,
+[data-font="large"] .peak-line { font-size: 12.5px; }
+[data-font="large"] .hr-col { font-size: 12.5px; }
+[data-font="large"] .hr-time,
+[data-font="large"] .hr-wave,
+[data-font="large"] .hr-ws { font-size: 13px; }
+[data-font="large"] .cmp-metrics strong { font-size: 14px; }
+[data-font="large"] .guide-dl dd,
+[data-font="large"] .guide-list { font-size: 14.5px; }
