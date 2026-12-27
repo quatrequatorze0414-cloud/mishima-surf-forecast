@@ -18,7 +18,7 @@
     <header class="app-header">
       <div class="brand-wrap">
         <h1 class="brand-title"><span class="brand-dot" aria-hidden="true"></span>三島海岸 サーフ海況</h1>
-        <div class="brand-sub">南房総・丸山川河口 / 夜明け前〜午前特化</div>
+        <div class="brand-sub">南房総・丸山川河口（朝特化）</div>
       </div>
       <div class="header-actions">
         <button type="button" id="btn-theme" class="icon-btn" aria-label="夜明け前ダークモードに切替">夜明</button>
@@ -100,6 +100,13 @@
           <option value="4.0">4.0m/s（快適重視）</option>
           <option value="5.0" selected>5.0m/s（標準）</option>
           <option value="6.5">6.5m/s（ヘビー対応）</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="set-font-size">文字サイズ</label>
+        <select id="set-font-size">
+          <option value="standard" selected>標準（見やすめ）</option>
+          <option value="large">大きめ</option>
         </select>
       </div>
       <button type="button" id="btn-save-settings" class="primary-btn">保存して再評価する</button>
