@@ -173,6 +173,18 @@
     return Math.max(min, Math.min(max, v));
   }
 
+  // 風速冷却を考慮した体感温度（℃）
+  function calcFeelsLikeC(tempC, windMs) {
+    if (typeof tempC !== "number" || !Number.isFinite(tempC)) return null;
+    var wMs = (typeof windMs === "number" && Number.isFinite(windMs)) ? Math.max(0, windMs) : 0;
+    if (tempC <= 14.0 && wMs >= 1.3) {
+      var vKmh = wMs * 3.6;
+      var vPow = Math.pow(vKmh, 0.16);
+      return 13.12 + 0.6215 * tempC - 11.37 * vPow + 0.3965 * tempC * vPow;
+    }
+    return tempC - (wMs >= 3.0 ? Math.min(3.5, (wMs - 2.0) * 0.4) : 0);
+  }
+
   function avgValid(arr) {
     var sum = 0;
     var cnt = 0;
@@ -399,6 +411,7 @@
     var coreWindDirAvg = avgAngle(coreHours.map(function (h) { return h.windDir; }));
     var coreTempAvg = avgValid(coreHours.map(function (h) { return h.temp; }));
     var coreTempMin = minValid(coreHours.map(function (h) { return h.temp; }));
+    var coreFeelsLikeMin = minValid(coreHours.map(function (h) { return calcFeelsLikeC(h.temp, h.windSpeed); }));
     var corePrecipProbMax = maxValid(coreHours.map(function (h) { return h.precipProb; }));
     var corePrecipMax = maxValid(coreHours.map(function (h) { return h.precipitation; }));
     var coreSstAvg = avgValid(coreHours.map(function (h) { return h.sst; }));
@@ -567,16 +580,18 @@
     var isOnshoreStrong = (coreRelWind.category === "onshore" || coreRelWind.category === "side_on") && (coreWindMax || 0) >= 8.0;
     var hasDangerWave = (coreWaveMax || 0) >= 2.0;
     var hasDangerWind = (coreWindMax || 0) >= 10.0;
+    var hasDangerGust = (coreGustMax || 0) >= 16.0;
 
     var hasWarnWave = (coreWaveMax || 0) >= waveWarnM;
     var hasWarnGust = (coreGustMax || 0) >= 12.0;
     var hasWarnRain = (corePrecipMax || 0) >= 3.0;
     var hasWarnOnshore = (coreRelWind.category === "onshore" && (coreWindMax || 0) >= onshoreWarnMs);
 
-    if (hasDangerWave || hasDangerWind || isOnshoreStrong) {
+    if (hasDangerWave || hasDangerWind || hasDangerGust || isOnshoreStrong) {
       if (totalScore > 29) totalScore = 29;
       if (hasDangerWave) capReason = "波が最大" + coreWaveMax.toFixed(2) + "m（危険水準）";
       else if (hasDangerWind) capReason = "強風" + coreWindMax.toFixed(1) + "m/s（危険水準）";
+      else if (hasDangerGust) capReason = "突風最大" + coreGustMax.toFixed(1) + "m/s（強風危険）";
       else capReason = "強い向かい風（荒れ模様）";
     } else if (hasWarnWave || hasWarnGust || hasWarnRain || hasWarnOnshore) {
       if (totalScore > 57) totalScore = 57;
@@ -658,6 +673,7 @@
         relWind: coreRelWind,
         tempAvg: coreTempAvg !== null ? Math.round(coreTempAvg) : null,
         tempMin: coreTempMin !== null ? Math.round(coreTempMin) : null,
+        feelsLikeMin: coreFeelsLikeMin !== null ? Math.round(coreFeelsLikeMin) : null,
         precipProbMax: corePrecipProbMax !== null ? Math.round(corePrecipProbMax) : 0,
         precipMax: corePrecipMax !== null ? Math.round(corePrecipMax * 10) / 10 : 0,
         sstAvg: coreSstAvg !== null ? Math.round(coreSstAvg * 10) / 10 : null,
@@ -738,7 +754,11 @@
 
     // 実戦コメント
     if (ctx.coreRelWind.category === "offshore" || ctx.coreRelWind.category === "side_off") {
-      parts.push(ctx.coreRelWind.label + "で飛距離が出やすく波の面も整いやすい条件です。");
+      if ((ctx.coreWindMax || 0) >= 7.0 || (ctx.coreGustMax || 0) >= 13.0) {
+        parts.push(ctx.coreRelWind.label + "ですが強風・突風で糸ふけや飛砂が大きく、釣りにくい条件です。");
+      } else {
+        parts.push(ctx.coreRelWind.label + "で飛距離が出やすく波の面も整いやすい条件です。");
+      }
     } else if (ctx.coreRelWind.category === "onshore" || ctx.coreRelWind.category === "side_on") {
       parts.push(ctx.coreRelWind.label + "のため、シンキングペンシルやメタルジグなど風を切るルアーが有利です。");
     } else if (ctx.coreRelWind.category === "side") {
@@ -810,6 +830,7 @@
     classifyWavePeriod: classifyWavePeriod,
     classifyTurbidity: classifyTurbidity,
     wmoToInfo: wmoToInfo,
+    calcFeelsLikeC: calcFeelsLikeC,
     evaluateDay: evaluateDay,
     evaluateWeek: evaluateWeek
   };
