@@ -117,9 +117,9 @@
       el("path", { d: seaPath, fill: "#bfe3ea" }) +
       el("line", { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: "#8f7a56", "stroke-width": 1.6 }) +
       el("circle", { cx: cx, cy: cy, r: r, fill: "none", stroke: "var(--border-strong)", "stroke-width": 1.2 }) +
-      el("text", { x: cx, y: 12, "text-anchor": "middle", "font-size": 7.5, "font-weight": 700, fill: "#5a665f" }, "N") +
-      el("text", { x: 20, y: 27, "text-anchor": "middle", "font-size": 6.5, "font-weight": 700, fill: "#7a633b" }, "陸") +
-      el("text", { x: 52, y: 49, "text-anchor": "middle", "font-size": 6.5, "font-weight": 700, fill: "#135c69" }, "海") +
+      el("text", { x: cx, y: 13, "text-anchor": "middle", "font-size": 9, "font-weight": 800, fill: "#4a5751" }, "N") +
+      el("text", { x: 20, y: 28, "text-anchor": "middle", "font-size": 8.5, "font-weight": 800, fill: "#6e5833" }, "陸") +
+      el("text", { x: 52, y: 50, "text-anchor": "middle", "font-size": 8.5, "font-weight": 800, fill: "#11505b" }, "海") +
       waveSvg +
       windSvg +
       "</svg>";
@@ -190,12 +190,12 @@
 
   // 潮位＆魚活性＋夜明け前〜午前コア帯ハイライト SVGグラフ
   function tideActivityChartSVG(dayEval, isToday, nowMin) {
-    var W = 330;
-    var H = 136;
-    var padL = 8;
-    var padR = 8;
-    var padT = 18;
-    var padB = 22;
+    var W = 360;
+    var H = 134;
+    var padL = 10;
+    var padR = 10;
+    var padT = 22;
+    var padB = 24;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
 
@@ -248,7 +248,7 @@
     if (dayEval.sun.sunriseMin !== null) {
       var srx = xOf(dayEval.sun.sunriseMin).toFixed(1);
       srLine = el("line", { x1: srx, y1: padT, x2: srx, y2: padT + plotH, stroke: "#d97706", "stroke-width": 1.4, "stroke-dasharray": "3 2", opacity: 0.85 }) +
-        el("text", { x: srx, y: padT - 5, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: "#b45309" }, "出" + dayEval.sun.sunriseStr);
+        el("text", { x: srx, y: padT - 6, "text-anchor": "middle", "font-size": 10, "font-weight": 700, fill: "#b45309" }, "出" + dayEval.sun.sunriseStr);
     }
 
     // 活性ピークドット
@@ -268,8 +268,8 @@
     var ticks = [0, 6, 12, 18, 24].map(function (h) {
       var tx = xOf(h * 60).toFixed(1);
       var anchor = h === 0 ? "start" : (h === 24 ? "end" : "middle");
-      return el("line", { x1: tx, y1: padT + plotH, x2: tx, y2: padT + plotH + 3, stroke: "var(--border-strong)", "stroke-width": 1 }) +
-        el("text", { x: tx, y: H - 5, "text-anchor": anchor, "font-size": 9.5, fill: "var(--text-muted)" }, h + "時");
+      return el("line", { x1: tx, y1: padT + plotH, x2: tx, y2: padT + plotH + 4, stroke: "var(--border-strong)", "stroke-width": 1 }) +
+        el("text", { x: tx, y: H - 5, "text-anchor": anchor, "font-size": 11, "font-weight": 600, fill: "var(--text-muted)" }, h + "時");
     }).join("");
 
     // 基準線（6時・12時・18時グリッド）
@@ -291,7 +291,7 @@
       el("circle", { cx: pkX, cy: pkY, r: 3.1, fill: "#f59e0b", stroke: "#ffffff", "stroke-width": 1.1 }) +
       nowLine +
       ticks +
-      el("text", { x: (csX + (ceX - csX) / 2).toFixed(1), y: padT + 10, "text-anchor": "middle", "font-size": 8, "font-weight": 700, fill: "var(--teal-strong)", opacity: 0.85 }, "狙い時間") +
+      el("text", { x: (ceX - 6).toFixed(1), y: padT + 12, "text-anchor": "end", "font-size": 9.5, "font-weight": 700, fill: "var(--teal-strong)", opacity: 0.9 }, "狙い時間") +
       "</svg>";
   }
 
