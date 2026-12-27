@@ -7,7 +7,8 @@
     coreEndHour: 11,
     waveWarnM: 1.5,
     onshoreWarnMs: 5.0,
-    theme: "light"
+    theme: "light",
+    fontSize: "standard"
   };
 
   var state = {
@@ -37,7 +38,8 @@
         coreEndHour: clampInt(parsed.coreEndHour, 9, 14, 11),
         waveWarnM: clampFloat(parsed.waveWarnM, 0.8, 2.5, 1.5),
         onshoreWarnMs: clampFloat(parsed.onshoreWarnMs, 3.0, 9.0, 5.0),
-        theme: parsed.theme === "dark" ? "dark" : "light"
+        theme: parsed.theme === "dark" ? "dark" : "light",
+        fontSize: parsed.fontSize === "large" ? "large" : "standard"
       };
     } catch (e) {
       return cloneObj(DEFAULT_SETTINGS);
@@ -85,6 +87,7 @@
 
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.settings.theme);
+    document.documentElement.setAttribute("data-font", state.settings.fontSize || "standard");
     var btn = $("btn-theme");
     if (btn) {
       btn.textContent = state.settings.theme === "dark" ? "日光" : "夜明";
@@ -138,8 +141,7 @@
       var relShort = d.core.relWind.shortLabel;
       return '<button type="button" class="' + cls + '" data-day-idx="' + idx + '" aria-pressed="' + (isSel ? "true" : "false") + '">' +
         tag +
-        '<span class="chip-date">' + d.month + "/" + d.day + '</span>' +
-        '<span class="chip-wd ' + wdCls + '">(' + d.weekday + ')</span>' +
+        '<span class="chip-date">' + d.month + "/" + d.day + '<em class="chip-wd ' + wdCls + '">' + d.weekday + '</em></span>' +
         '<span class="chip-mark">' + d.rank.mark + '</span>' +
         '<span class="chip-score">' + d.score + '点</span>' +
         '<span class="chip-meta">' + waveStr + '</span>' +
@@ -287,16 +289,16 @@
         '<div class="kpi-box ' + windCardTone + '">' +
           '<div class="kpi-label"><span>風（' + d.coreStartHour + '〜' + d.coreEndHour + '時）</span><span class="rel-wind-badge wind-tone-' + d.core.relWind.badgeTone + '">' + esc(d.core.relWind.shortLabel) + '</span></div>' +
           '<div class="kpi-wind-row">' +
-            charts.coastCompassSVG(d.core.windDirDeg, d.core.waveDirDeg, 56) +
+            charts.coastCompassSVG(d.core.windDirDeg, d.core.waveDirDeg, 48) +
             '<div class="kpi-wind-nums">' +
               '<div class="kpi-val">' + fmtNum(d.core.windAvg, 1) + '<small>m/s</small></div>' +
-              '<div class="kpi-subline">' + esc(d.core.windCompass) + ' / <strong>' + esc(d.core.relWind.label) + '</strong></div>' +
-              '<div class="kpi-subline gust-line">突風最大 ' + fmtNum(d.core.gustMax, 1) + 'm/s</div>' +
+              '<div class="kpi-subline">' + esc(d.core.windCompass) + '・<strong>' + esc(d.core.relWind.label) + '</strong></div>' +
+              '<div class="kpi-subline gust-line">突風 ' + fmtNum(d.core.gustMax, 1) + 'm/s</div>' +
             '</div>' +
           '</div>' +
         '</div>' +
 
-        // 3. 天気・朝気温・濁り
+        // 3. 天気・朝気温・体感・濁り
         '<div class="kpi-box">' +
           '<div class="kpi-label"><span>天気（朝）</span><span class="turb-badge turb-' + d.core.turbidity.tone + '">' + esc(d.core.turbidity.shortLabel) + '</span></div>' +
           '<div class="kpi-wx-row">' +
@@ -305,7 +307,8 @@
           '</div>' +
           '<div class="kpi-foot">' +
             '<span>' + esc(d.morningHour.weatherLabel) + '・降水' + d.core.precipProbMax + '%</span>' +
-            '<span>日差 ' + (d.dayMax.tempMax !== null ? d.dayMax.tempMax : "--") + '℃/' + (d.dayMax.tempMin !== null ? d.dayMax.tempMin : "--") + '℃</span>' +
+            '<span>体感 ' + (d.core.feelsLikeMin !== null ? d.core.feelsLikeMin : "--") + '℃</span>' +
+            '<span>日差 ' + (d.dayMax.tempMax !== null ? d.dayMax.tempMax : "--") + '/' + (d.dayMax.tempMin !== null ? d.dayMax.tempMin : "--") + '℃</span>' +
             '<span>前日雨 ' + d.core.turbidity.rainMm + 'mm</span>' +
           '</div>' +
         '</div>' +
@@ -328,12 +331,12 @@
         '<p class="advice-text">' + esc(d.advice) + '</p>' +
       '</div>' +
 
-      // 潮位・活性・太陽・月セクション
-      '<div class="marine-grid">' +
-        '<div class="tide-col">' +
+      // 潮位・活性（全幅）＋ 天文・ピーク（3列ストリップ）
+      '<div class="marine-stack">' +
+        '<div class="tide-full">' +
           '<div class="section-mini-head">' +
-            '<span>潮位 &amp; 活性カーブ <small>(布良基準)</small></span>' +
-            '<span class="tide-now-val">' + d.core.morningTideInfo.cm + 'cm <small>' + esc(d.core.morningTideInfo.state) + '</small></span>' +
+            '<span>潮位・活性 <small>布良</small></span>' +
+            '<span class="tide-now-val">朝潮位 ' + d.core.morningTideInfo.cm + 'cm <small>' + esc(d.core.morningTideInfo.state) + '</small></span>' +
           '</div>' +
           '<div class="tide-chart-wrap">' + charts.tideActivityChartSVG(d, isToday, jstNow.minutesOfDay) + '</div>' +
           '<div class="legend-row">' +
@@ -342,35 +345,37 @@
             '<span><i class="lg-box lg-core"></i>狙い帯</span>' +
           '</div>' +
           '<div class="act-summary">' +
-            '朝活性 <strong>' + d.activity.morningScore + '</strong>（' + esc(d.activity.morningLabel) + '） ／ ピーク <strong>' + d.activity.peakTimeStr + '</strong>頃（' + d.activity.peakScore + '）' +
+            '朝活性 <strong>' + d.activity.morningScore + '</strong>（' + esc(d.activity.morningLabel) + '）／ ピーク <strong>' + d.activity.peakTimeStr + '</strong>頃（' + d.activity.peakScore + '）' +
           '</div>' +
           '<div class="tide-times">' +
-            '<div><strong>満潮</strong> ' + esc(highStr) + '</div>' +
-            '<div><strong>干潮</strong> ' + esc(lowStr) + '</div>' +
+            '<span><strong>満潮</strong> ' + esc(highStr) + '</span>' +
+            '<span><strong>干潮</strong> ' + esc(lowStr) + '</span>' +
           '</div>' +
         '</div>' +
 
-        '<div class="astro-col">' +
+        '<div class="astro-strip">' +
           '<div class="astro-block">' +
-            '<div class="astro-label">薄明 / 日の出 / 日の入</div>' +
+            '<div class="astro-label">薄明・出/入</div>' +
             charts.sunArcSVG(d.sun, isToday, jstNow.minutesOfDay) +
-            '<div class="astro-main">出 <strong>' + d.sun.sunriseStr + '</strong> / 入 ' + d.sun.sunsetStr + '</div>' +
-            '<div class="astro-sub">開始目安（市民薄明） ' + d.sun.dawnStr + '</div>' +
+            '<div class="astro-main">出 ' + d.sun.sunriseStr + '</div>' +
+            '<div class="astro-sub">薄明 ' + d.sun.dawnStr + '</div>' +
+            '<div class="astro-sub">入 ' + d.sun.sunsetStr + '</div>' +
           '</div>' +
 
           '<div class="astro-block">' +
-            '<div class="astro-label">月相・潮回り</div>' +
-            '<div class="moon-row">' +
-              charts.moonPhaseSVG(d.moon.elongDeg, 30) +
-              '<div><div class="astro-main">' + esc(d.moon.tideName) + ' ' + d.moon.illumination + '%</div><div class="astro-sub">月齢 ' + d.moon.age.toFixed(1) + '（' + esc(d.moon.phaseLabel) + '）</div></div>' +
+            '<div class="astro-label">月・潮</div>' +
+            '<div class="moon-stack">' +
+              charts.moonPhaseSVG(d.moon.elongDeg, 28) +
+              '<div class="astro-main">' + esc(d.moon.tideName) + ' ' + d.moon.illumination + '%</div>' +
+              '<div class="astro-sub">月齢 ' + d.moon.age.toFixed(1) + '</div>' +
             '</div>' +
           '</div>' +
 
           '<div class="astro-block">' +
-            '<div class="astro-label">1日の最大（ピーク時刻）</div>' +
-            '<div class="peak-line"><span>波</span><strong class="' + ((d.dayMax.waveVal || 0) >= 2.0 ? "txt-bad" : ((d.dayMax.waveVal || 0) >= state.settings.waveWarnM ? "txt-warn" : "")) + '">' + fmtNum(d.dayMax.waveVal, 2) + 'm</strong><small>' + d.dayMax.waveHour + '時頃</small></div>' +
-            '<div class="peak-line"><span>風</span><strong>' + fmtNum(d.dayMax.windVal, 1) + 'm/s</strong><small>' + d.dayMax.windHour + '時頃</small></div>' +
-            '<div class="peak-line"><span>突風</span><strong>' + fmtNum(d.dayMax.gustVal, 1) + 'm/s</strong><small>' + d.dayMax.gustHour + '時頃</small></div>' +
+            '<div class="astro-label">1日最大</div>' +
+            '<div class="peak-line"><span>波</span><strong class="' + ((d.dayMax.waveVal || 0) >= 2.0 ? "txt-bad" : ((d.dayMax.waveVal || 0) >= state.settings.waveWarnM ? "txt-warn" : "")) + '">' + fmtNum(d.dayMax.waveVal, 2) + 'm</strong><small>' + d.dayMax.waveHour + '時</small></div>' +
+            '<div class="peak-line"><span>風</span><strong>' + fmtNum(d.dayMax.windVal, 1) + '</strong><small>' + d.dayMax.windHour + '時</small></div>' +
+            '<div class="peak-line"><span>突</span><strong class="' + ((d.dayMax.gustVal || 0) >= 16.0 ? "txt-bad" : ((d.dayMax.gustVal || 0) >= 12.0 ? "txt-warn" : "")) + '">' + fmtNum(d.dayMax.gustVal, 1) + '</strong><small>' + d.dayMax.gustHour + '時</small></div>' +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -563,6 +568,7 @@
     $("set-end-hour").value = String(state.settings.coreEndHour);
     $("set-wave-warn").value = String(state.settings.waveWarnM);
     $("set-onshore-warn").value = String(state.settings.onshoreWarnMs);
+    $("set-font-size").value = state.settings.fontSize || "standard";
     $("settings-modal").hidden = false;
   }
 
@@ -617,6 +623,7 @@
         state.settings.coreEndHour = en;
         state.settings.waveWarnM = clampFloat($("set-wave-warn").value, 0.8, 2.5, 1.5);
         state.settings.onshoreWarnMs = clampFloat($("set-onshore-warn").value, 3.0, 9.0, 5.0);
+        state.settings.fontSize = $("set-font-size").value === "large" ? "large" : "standard";
         saveSettings();
         recomputeWeek();
         renderAll();
