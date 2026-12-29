@@ -184,6 +184,60 @@ button {
   to { transform: rotate(360deg); }
 }
 
+/* ---- 2スポット切替バー ---- */
+.spot-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.spot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  border-radius: 11px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+  min-height: 36px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.spot-btn:active {
+  transform: scale(0.98);
+}
+
+.spot-btn.is-active {
+  background: var(--teal-strong);
+  border-color: var(--teal-strong);
+  color: #ffffff;
+}
+
+.spot-name {
+  white-space: nowrap;
+}
+
+.spot-score-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
+.spot-btn.is-active .spot-score-pill {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
 /* ---- データステータスバー ---- */
 .status-bar {
   display: flex;
