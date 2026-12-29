@@ -8,23 +8,55 @@
     waveWarnM: 1.5,
     onshoreWarnMs: 5.0,
     theme: "light",
-    fontSize: "standard"
+    fontSize: "standard",
+    spotId: "mishima"
   };
+
+  function makeEmptySpotState() {
+    return {
+      rawDays: [],
+      week: [],
+      bestDayIndex: -1,
+      source: "loading",       // loading | live | cache | demo
+      fetchedAtLabel: "--:--",
+      error: null
+    };
+  }
 
   var state = {
     settings: loadSettings(),
+    spotId: "mishima",
+    spotsData: {
+      mishima: makeEmptySpotState(),
+      heisaura: makeEmptySpotState()
+    },
     rawDays: [],
     week: [],
     bestDayIndex: -1,
     selectedIndex: 0,
     activeTab: "detail",     // detail | compare | guide
-    hourlyMode: "morning",   // morning (3-12h, 1h step) | all (0-21h, 3h step)
+    hourlyMode: "morning",   // morning (dynamic) | all (0-21h, 3h step)
     source: "loading",       // loading | live | cache | demo
     fetchedAtLabel: "--:--",
     error: null,
     isLoading: false,
     userPickedDay: false
   };
+  state.spotId = state.settings.spotId === "heisaura" ? "heisaura" : "mishima";
+
+  function getCurrentSpot() {
+    return window.MSF_Spots.get(state.spotId);
+  }
+
+  function syncActiveSpotPointers() {
+    var sd = state.spotsData[state.spotId] || makeEmptySpotState();
+    state.rawDays = sd.rawDays;
+    state.week = sd.week;
+    state.bestDayIndex = sd.bestDayIndex;
+    state.source = sd.source;
+    state.fetchedAtLabel = sd.fetchedAtLabel;
+    state.error = sd.error;
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -41,7 +73,8 @@
         waveWarnM: clampFloat(parsed.waveWarnM, 0.8, 2.5, 1.5),
         onshoreWarnMs: clampFloat(parsed.onshoreWarnMs, 3.0, 9.0, 5.0),
         theme: parsed.theme === "dark" ? "dark" : "light",
-        fontSize: parsed.fontSize === "large" ? "large" : "standard"
+        fontSize: parsed.fontSize === "large" ? "large" : "standard",
+        spotId: parsed.spotId === "heisaura" ? "heisaura" : "mishima"
       };
     } catch (e) {
       return cloneObj(DEFAULT_SETTINGS);
@@ -98,11 +131,17 @@
   }
 
   function recomputeWeek() {
-    if (!state.rawDays || state.rawDays.length === 0) return;
-    var res = window.MSF_Scoring.evaluateWeek(state.rawDays, state.settings);
-    state.week = res.days;
-    state.bestDayIndex = res.bestDayIndex;
-    if (!state.userPickedDay) {
+    var spots = window.MSF_Spots.LIST;
+    for (var si = 0; si < spots.length; si++) {
+      var sp = spots[si];
+      var sd = state.spotsData[sp.id];
+      if (!sd || !sd.rawDays || sd.rawDays.length === 0) continue;
+      var res = window.MSF_Scoring.evaluateWeek(sd.rawDays, state.settings, sp);
+      sd.week = res.days;
+      sd.bestDayIndex = res.bestDayIndex;
+    }
+    syncActiveSpotPointers();
+    if (!state.userPickedDay && state.week.length > 0) {
       var todayKey = window.MSF_Astro.getJSTNow().dateKey;
       for (var ti = 0; ti < state.week.length; ti++) {
         if (state.week[ti].dateKey === todayKey) {
@@ -111,8 +150,33 @@
         }
       }
     }
-    if (state.selectedIndex >= state.week.length) {
+    if (state.selectedIndex >= state.week.length && state.week.length > 0) {
       state.selectedIndex = 0;
+    }
+  }
+
+  function renderSpotSwitch() {
+    var curSpot = getCurrentSpot();
+    var titleEl = $("brand-title-text");
+    var subEl = $("brand-sub-text");
+    if (titleEl) titleEl.textContent = curSpot.titleName;
+    if (subEl) subEl.textContent = curSpot.areaLabel;
+
+    var spots = window.MSF_Spots.LIST;
+    for (var i = 0; i < spots.length; i++) {
+      var sp = spots[i];
+      var btn = $("spot-btn-" + sp.id);
+      if (!btn) continue;
+      var active = (sp.id === state.spotId);
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+
+      var pill = btn.querySelector(".spot-score-pill");
+      if (pill) {
+        var sd = state.spotsData[sp.id];
+        var dayItem = (sd && sd.week && sd.week[state.selectedIndex]) ? sd.week[state.selectedIndex] : null;
+        pill.textContent = dayItem ? (dayItem.rank.mark + " " + dayItem.score + "点") : "--";
+      }
     }
   }
 
@@ -300,11 +364,11 @@
           '</div>' +
         '</div>' +
 
-        // 2. 風・三島海岸ミニコンパス
+        // 2. 風・スポット海岸ミニコンパス
         '<div class="kpi-box ' + windCardTone + '">' +
           '<div class="kpi-label"><span>風（' + d.coreStartHour + '〜' + d.coreEndHour + '時）</span><span class="rel-wind-badge wind-tone-' + d.core.relWind.badgeTone + '">' + esc(d.core.relWind.shortLabel) + '</span></div>' +
           '<div class="kpi-wind-row">' +
-            charts.coastCompassSVG(d.core.windDirDeg, d.core.waveDirDeg, 48) +
+            charts.coastCompassSVG(d.core.windDirDeg, d.core.waveDirDeg, 48, getCurrentSpot()) +
             '<div class="kpi-wind-nums">' +
               '<div class="kpi-val">' + fmtNum(d.core.windAvg, 1) + '<small>m/s</small></div>' +
               '<div class="kpi-subline">' + esc(d.core.windCompass) + '・<strong>' + esc(d.core.relWind.label) + '</strong></div>' +
@@ -542,20 +606,46 @@
   function renderGuidePanel() {
     var host = $("guide-host");
     if (!host) return;
-    host.innerHTML =
+    var spot = getCurrentSpot();
+    var isHeisa = (spot.id === "heisaura");
+
+    var spotCardHtml = isHeisa
+      ? '<div class="card guide-card">' +
+          '<h2>平砂浦海岸（館山市）サーフ特性</h2>' +
+          '<dl class="guide-dl">' +
+            '<dt>海岸の向き・方位</dt><dd>南西向き（法線 215° / 海岸線 125°SE〜305°NW）。<strong>北東〜東風（35°付近）が完全オフショア（追い風）</strong>で、三島海岸でジャンクになる北東風の日でも面が整いやすい好条件になります。南西〜南風は向かい風（オンショア）。</dd>' +
+            '<dt>主要エリア</dt><dd>全長約5kmの遠浅ビーチ。旧ファミリーパーク／アロハガーデンたてやま下の<strong>巴川河口周辺</strong>はベイトが集まりやすく、ヒラメ・マゴチ・シーバスの一級ポイントです。</dd>' +
+            '<dt>濁りと河口水量</dt><dd>前日24hの降水量が 5mm超でやや濁り、20mm超で濁り・流木に注意。雨後は河口脇のアピール系カラーや波動強めのルアーが有効。</dd>' +
+            '<dt>安全・マナー</dt><dd>外洋に開けているため、台風時や南西うねりではサイズが一気に上がり離岸流も強まります。サーフィンの超メジャーポイントでもあるため、サーファーとの距離を十分に確保し、現地の有料駐車場・ルールに従ってください。</dd>' +
+          '</dl>' +
+        '</div>'
+      : '<div class="card guide-card">' +
+          '<h2>三島海岸（南房総市）サーフ特性</h2>' +
+          '<dl class="guide-dl">' +
+            '<dt>海岸の向き・方位</dt><dd>南東〜東向き（法線 125° / 海岸線 35°NE〜215°SW）。<strong>北西〜西風（305°付近）が完全オフショア（追い風）</strong>で飛距離・面ともに良好。南東〜南風は向かい風（オンショア）。</dd>' +
+            '<dt>主要エリア</dt><dd>丸山川河口周辺〜道の駅ローズマリー公園前。河口の両脇は地形変化が付きやすく、フラットフィッシュ（ヒラメ・マゴチ）やシーバスの実績ポイント。</dd>' +
+            '<dt>濁りと河口水量</dt><dd>前日24hの降水量が 5mm超でやや濁り、20mm超で濁り・流木に注意。雨後はアピール系（チャート・ゴールド）や波動強めのルアーが有効。</dd>' +
+            '<dt>安全・マナー</dt><dd>外房〜南房総の遠浅サーフは<strong>長周期うねり時の突然のセット波・離岸流</strong>に注意。人気サーフィンエリアでもあるため、サーファーとの距離を十分に確保し、現地の駐車ルールに従ってください。</dd>' +
+          '</dl>' +
+        '</div>';
+
+    var compareGuideHtml =
       '<div class="card guide-card">' +
-        '<h2>三島海岸（南房総市）サーフ特性</h2>' +
+        '<h2>三島海岸 ⇔ 平砂浦 風向き使い分け</h2>' +
         '<dl class="guide-dl">' +
-          '<dt>海岸の向き・方位</dt><dd>南東〜東向き（法線 125° / 海岸線 35°NE〜215°SW）。<strong>北西〜西風（305°付近）が完全オフショア（追い風）</strong>で飛距離・面ともに良好。南東〜南風は向かい風（オンショア）。</dd>' +
-          '<dt>主要エリア</dt><dd>丸山川河口周辺〜道の駅ローズマリー公園前。河口の両脇は地形変化が付きやすく、フラットフィッシュ（ヒラメ・マゴチ）やシーバスの実績ポイント。</dd>' +
-          '<dt>濁りと河口水量</dt><dd>前日24hの降水量が 5mm超でやや濁り、20mm超で濁り・流木に注意。雨後はアピール系（チャート・ゴールド）や波動強めのルアーが有効。</dd>' +
-          '<dt>安全・マナー</dt><dd>外房〜南房総の遠浅サーフは<strong>長周期うねり時の突然のセット波・離岸流</strong>に注意。人気サーフィンエリアでもあるため、サーファーとの距離を十分に確保し、現地の駐車ルールに従ってください。</dd>' +
+          '<dt>北西〜西の風（冬に多い）</dt><dd><strong>三島海岸 ◎（追い風）</strong> ／ 平砂浦 △（横風・右→左）。まず三島海岸をチェックするのが鉄則です。</dd>' +
+          '<dt>北東〜東の風</dt><dd><strong>平砂浦 ◎（追い風）</strong> ／ 三島海岸 △（横風・左→右）。三島が釣りにくい北東風の日は平砂浦が狙い目です。</dd>' +
+          '<dt>南〜南西・南東の風</dt><dd>両海岸とも向かい風（オンショア）になりやすく、波が立ちやすいため無理な釣行は控えましょう。</dd>' +
         '</dl>' +
-      '</div>' +
+      '</div>';
+
+    host.innerHTML =
+      spotCardHtml +
+      compareGuideHtml +
       '<div class="card guide-card">' +
-        '<h2>季節別ターゲット目安</h2>' +
+        '<h2>季節別ターゲット目安（共通）</h2>' +
         '<ul class="guide-list">' +
-          '<li><strong>晩秋〜冬（11〜2月）:</strong> ヒラメ・シーバス・座布団クラス。朝マヅメの北西オフショア＋下げ始めが好機。防寒・ウエーダー浸水対策必須。</li>' +
+          '<li><strong>晩秋〜冬（11〜2月）:</strong> ヒラメ・シーバス・座布団クラス。朝マヅメのオフショア＋下げ始めが好機。防寒・ウエーダー浸水対策必須。</li>' +
           '<li><strong>春（3〜5月）:</strong> マゴチ・ヒラメ・シロギス始まり。南風（オンショア）が強まりやすいので午前早めが有利。</li>' +
           '<li><strong>夏〜初秋（6〜10月）:</strong> マゴチ・シロギス・青物（ワカシ・ショゴ・イナダ）・イシモチ。台風うねりに注意。</li>' +
         '</ul>' +
@@ -578,6 +668,8 @@
 
   function renderAll() {
     applyTheme();
+    syncActiveSpotPointers();
+    renderSpotSwitch();
     renderStatusBanner();
     renderWeekBar();
     renderTabs();
@@ -600,6 +692,21 @@
   }
 
   function bindControls() {
+    // 2スポット切替ボタン
+    window.MSF_Spots.LIST.forEach(function (sp) {
+      var sBtn = $("spot-btn-" + sp.id);
+      if (sBtn) {
+        sBtn.addEventListener("click", function () {
+          if (state.spotId === sp.id) return;
+          state.spotId = sp.id;
+          state.settings.spotId = sp.id;
+          saveSettings();
+          syncActiveSpotPointers();
+          renderAll();
+        });
+      }
+    });
+
     ["detail", "compare", "guide"].forEach(function (t) {
       var btn = $("tab-btn-" + t);
       if (btn) {
@@ -713,11 +820,24 @@
     var btn = $("btn-refresh");
     if (btn) btn.classList.add("is-spinning");
 
-    window.MSF_API.fetchForecastData(forceRefresh).then(function (res) {
-      state.source = res.source;
-      state.fetchedAtLabel = res.fetchedAtLabel;
-      state.rawDays = res.rawDays;
-      state.error = res.error;
+    var spots = window.MSF_Spots.LIST;
+    var tasks = spots.map(function (sp) {
+      return window.MSF_API.fetchForecastData(sp, forceRefresh);
+    });
+
+    Promise.all(tasks).then(function (results) {
+      for (var i = 0; i < results.length; i++) {
+        var res = results[i];
+        var sid = res.spotId || spots[i].id;
+        state.spotsData[sid] = {
+          rawDays: res.rawDays,
+          week: [],
+          bestDayIndex: -1,
+          source: res.source,
+          fetchedAtLabel: res.fetchedAtLabel,
+          error: res.error
+        };
+      }
       recomputeWeek();
       renderAll();
     }).finally(function () {
@@ -737,15 +857,29 @@
     applyTheme();
     bindControls();
 
-    // キャッシュがあれば即描画してから裏で更新
-    var cached = window.MSF_API.loadCache();
-    if (cached) {
-      state.source = "cache";
-      state.fetchedAtLabel = window.MSF_API.formatFetchedAt(cached.fetchedAt);
-      state.rawDays = cached.rawDays;
+    // 各スポットのキャッシュがあれば即描画してから裏で最新を並列取得
+    var hasAnyCache = false;
+    var spots = window.MSF_Spots.LIST;
+    for (var i = 0; i < spots.length; i++) {
+      var sp = spots[i];
+      var cached = window.MSF_API.loadCache(sp.id);
+      if (cached) {
+        hasAnyCache = true;
+        state.spotsData[sp.id] = {
+          rawDays: cached.rawDays,
+          week: [],
+          bestDayIndex: -1,
+          source: "cache",
+          fetchedAtLabel: window.MSF_API.formatFetchedAt(cached.fetchedAt),
+          error: null
+        };
+      }
+    }
+    if (hasAnyCache) {
       recomputeWeek();
       renderAll();
     } else {
+      renderSpotSwitch();
       renderStatusBanner();
     }
 
