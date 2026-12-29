@@ -20,8 +20,9 @@
     return COMPASS_16[Math.round(norm / 22.5) % 16];
   }
 
-  // 風向（吹いてくる方位 from）を三島海岸に対する相対風向へ分類
-  function classifyRelativeWind(windFromDeg) {
+  // 風向（吹いてくる方位 from）をスポット海岸に対する相対風向へ分類
+  function classifyRelativeWind(windFromDeg, spot) {
+    var offshoreDeg = (spot && typeof spot.offshoreFromDeg === "number") ? spot.offshoreFromDeg : OFFSHORE_FROM_DEG;
     if (typeof windFromDeg !== "number" || !Number.isFinite(windFromDeg)) {
       return {
         category: "unknown",
@@ -32,7 +33,7 @@
         castImpact: 0
       };
     }
-    var diff = ((windFromDeg - OFFSHORE_FROM_DEG + 540) % 360) - 180;
+    var diff = ((windFromDeg - offshoreDeg + 540) % 360) - 180;
     var abs = Math.abs(diff);
     // diff > 0: 北〜東寄り（海岸を正面に見て左→右へ抜ける側）
     // diff < 0: 南西〜西寄り（右→左へ抜ける側）
@@ -93,18 +94,19 @@
     };
   }
 
-  // 波向き（来る方位 from）と海岸法線 125° の関係
-  function classifyRelativeWave(waveFromDeg) {
+  // 波向き（来る方位 from）と海岸法線の関係
+  function classifyRelativeWave(waveFromDeg, spot) {
+    var normalDeg = (spot && typeof spot.coastNormalDeg === "number") ? spot.coastNormalDeg : COAST_NORMAL_DEG;
     if (typeof waveFromDeg !== "number" || !Number.isFinite(waveFromDeg)) {
       return { label: "不明", shortLabel: "--", diffDeg: 0 };
     }
-    var diff = ((waveFromDeg - COAST_NORMAL_DEG + 540) % 360) - 180;
+    var diff = ((waveFromDeg - normalDeg + 540) % 360) - 180;
     var abs = Math.abs(diff);
     if (abs <= 35) {
       return { label: "正面うねり", shortLabel: "正面", diffDeg: Math.round(diff) };
     }
     if (abs <= 95) {
-      var side = diff > 0 ? "南寄り斜め" : "東寄り斜め";
+      var side = diff > 0 ? "右斜めうねり" : "左斜めうねり";
       return { label: side, shortLabel: "斜め", diffDeg: Math.round(diff) };
     }
     return { label: "陸寄り(沖出し)", shortLabel: "沖出し", diffDeg: Math.round(diff) };
@@ -344,14 +346,18 @@
   }
 
   // 単日分のサーフ評価
-  function evaluateDay(dayRaw, prevDayRaw, settings) {
+  function evaluateDay(dayRaw, prevDayRaw, settings, spot) {
+    var useSpot = spot || (window.MSF_Spots ? window.MSF_Spots.get("mishima") : null);
+    var riverName = (useSpot && useSpot.riverName) ? useSpot.riverName : "丸山川河口";
     var startHour = clamp(parseInt(settings.coreStartHour, 10) || 4, 0, 12);
     var endHour = clamp(parseInt(settings.coreEndHour, 10) || 11, startHour + 1, 18);
     var waveWarnM = (typeof settings.waveWarnM === "number") ? settings.waveWarnM : 1.5;
     var onshoreWarnMs = (typeof settings.onshoreWarnMs === "number") ? settings.onshoreWarnMs : 5.0;
 
     var astro = window.MSF_Astro;
-    var sun = astro.calcSunTimes(dayRaw.dateKey, astro.DEFAULT_LAT, astro.DEFAULT_LON);
+    var sunLat = (useSpot && typeof useSpot.weatherLat === "number") ? useSpot.weatherLat : astro.DEFAULT_LAT;
+    var sunLon = (useSpot && typeof useSpot.weatherLon === "number") ? useSpot.weatherLon : astro.DEFAULT_LON;
+    var sun = astro.calcSunTimes(dayRaw.dateKey, sunLat, sunLon);
     var moon = astro.calcMoonPhase(dayRaw.dateKey, Math.round((startHour + endHour) / 2));
     var tide = astro.calcDayTide(dayRaw.dateKey);
     var wd = astro.getWeekdayJa(dayRaw.dateKey);
@@ -359,8 +365,8 @@
     var hours = dayRaw.hours || [];
     // 各時間に相対風向・相対波向・潮位情報を付与
     var enrichedHours = hours.map(function (h, idx) {
-      var relW = classifyRelativeWind(h.windDir);
-      var relWave = classifyRelativeWave(h.waveDir);
+      var relW = classifyRelativeWind(h.windDir, useSpot);
+      var relWave = classifyRelativeWave(h.waveDir, useSpot);
       var tideInfo = astro.getTideInfoAt(tide, idx * 60);
       var wmo = wmoToInfo(h.weatherCode);
       return {
@@ -415,8 +421,8 @@
     var corePrecipProbMax = maxValid(coreHours.map(function (h) { return h.precipProb; }));
     var corePrecipMax = maxValid(coreHours.map(function (h) { return h.precipitation; }));
     var coreSstAvg = avgValid(coreHours.map(function (h) { return h.sst; }));
-    var coreRelWind = classifyRelativeWind(coreWindDirAvg);
-    var coreRelWave = classifyRelativeWave(coreWaveDirAvg);
+    var coreRelWind = classifyRelativeWind(coreWindDirAvg, useSpot);
+    var coreRelWave = classifyRelativeWave(coreWaveDirAvg, useSpot);
     var corePeriodInfo = classifyWavePeriod(corePeriodAvg);
 
     // 1日全体の日最高・最低気温・最大波高/風速とピーク時刻
@@ -631,7 +637,8 @@
       tide: tide,
       startHour: startHour,
       endHour: endHour,
-      sun: sun
+      sun: sun,
+      riverName: riverName
     });
 
     // 朝マヅメの潮状態要約
@@ -643,6 +650,7 @@
     }
 
     return {
+      spotId: useSpot ? useSpot.id : "mishima",
       dateKey: dayRaw.dateKey,
       month: astro.parseDateKey(dayRaw.dateKey).month,
       day: astro.parseDateKey(dayRaw.dateKey).day,
@@ -772,7 +780,7 @@
     }
 
     if (ctx.turbidity.level === "heavy") {
-      parts.push("前日の雨量が多く丸山川河口周辺は濁り・流木に注意。");
+      parts.push("前日の雨量が多く" + (ctx.riverName || "河口") + "周辺は濁り・流木に注意。");
     } else if (ctx.turbidity.level === "moderate") {
       parts.push("前日の雨で河口付近はやや濁りが入る可能性あり（アピール系カラー推奨）。");
     }
@@ -791,13 +799,13 @@
     };
   }
 
-  function evaluateWeek(rawDays, settings) {
+  function evaluateWeek(rawDays, settings, spot) {
     var evaluated = [];
     for (var i = 0; i < rawDays.length; i++) {
       // rawDays[0] は前日（past_days=1）、表示対象は 1〜7 の7日間
       if (rawDays.length >= 8 && i === 0) continue;
       var prev = i > 0 ? rawDays[i - 1] : null;
-      evaluated.push(evaluateDay(rawDays[i], prev, settings));
+      evaluated.push(evaluateDay(rawDays[i], prev, settings, spot));
     }
     // 7日までに制限
     var week = evaluated.slice(0, 7);
