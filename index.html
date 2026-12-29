@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#156064">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="三島サーフ">
-  <meta name="description" content="千葉県南房総市・三島海岸（丸山川河口）のサーフフィッシング特化 7日間海況予報Webアプリ">
-  <title>三島海岸 サーフ海況（7日間予報）</title>
+  <meta name="apple-mobile-web-app-title" content="房総サーフ">
+  <meta name="description" content="千葉県南房総・館山（三島海岸・平砂浦海岸）のサーフフィッシング特化 7日間海況予報Webアプリ">
+  <title>南房総 サーフ海況（三島海岸・平砂浦）</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
@@ -17,8 +17,8 @@
   <div class="app-shell">
     <header class="app-header">
       <div class="brand-wrap">
-        <h1 class="brand-title"><span class="brand-dot" aria-hidden="true"></span>三島海岸 サーフ海況</h1>
-        <div class="brand-sub">南房総・丸山川河口（朝特化）</div>
+        <h1 class="brand-title"><span class="brand-dot" aria-hidden="true"></span><span id="brand-title-text">三島海岸 サーフ海況</span></h1>
+        <div id="brand-sub-text" class="brand-sub">南房総・丸山川河口（朝特化）</div>
       </div>
       <div class="header-actions">
         <button type="button" id="btn-theme" class="icon-btn" aria-label="夜明け前ダークモードに切替">夜明</button>
@@ -26,6 +26,17 @@
         <button type="button" id="btn-refresh" class="icon-btn" aria-label="最新データを取得"><span class="refresh-glyph">↻</span> 更新</button>
       </div>
     </header>
+
+    <div id="spot-switch" class="spot-switch" role="group" aria-label="海岸の切替">
+      <button type="button" id="spot-btn-mishima" class="spot-btn is-active" data-spot="mishima" aria-pressed="true">
+        <span class="spot-name">三島海岸</span>
+        <span class="spot-score-pill">--</span>
+      </button>
+      <button type="button" id="spot-btn-heisaura" class="spot-btn" data-spot="heisaura" aria-pressed="false">
+        <span class="spot-name">平砂浦</span>
+        <span class="spot-score-pill">--</span>
+      </button>
+    </div>
 
     <div id="data-status-bar" class="status-bar status-loading" role="status" aria-live="polite">
       <span>海況データを読み込み中...</span>
@@ -36,7 +47,7 @@
       <nav class="main-tabs" role="tablist" aria-label="表示切替">
         <button type="button" id="tab-btn-detail" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-detail">日別詳細</button>
         <button type="button" id="tab-btn-compare" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-compare">7日比較</button>
-        <button type="button" id="tab-btn-guide" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-guide">三島ガイド</button>
+        <button type="button" id="tab-btn-guide" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-guide">海岸ガイド</button>
       </nav>
     </div>
 
