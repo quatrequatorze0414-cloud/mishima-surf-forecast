@@ -480,6 +480,50 @@
     };
   }
 
+  var MISHIMA_SPOT = {
+    id: "mishima",
+    name: "三島海岸",
+    shortName: "三島海岸",
+    titleName: "三島海岸 サーフ海況",
+    areaLabel: "南房総・丸山川河口（朝特化）",
+    riverName: "丸山川河口",
+    weatherLat: 35.0040,
+    weatherLon: 139.9761,
+    marineLat: 34.9950,
+    marineLon: 139.9900,
+    coastNormalDeg: 125,
+    offshoreFromDeg: 305,
+    tideStation: "布良(MR)基準"
+  };
+
+  var HEISAURA_SPOT = {
+    id: "heisaura",
+    name: "平砂浦海岸",
+    shortName: "平砂浦",
+    titleName: "平砂浦 サーフ海況",
+    areaLabel: "館山・巴川河口（朝特化）",
+    riverName: "巴川河口",
+    weatherLat: 34.9393,
+    weatherLon: 139.8197,
+    marineLat: 34.9250,
+    marineLon: 139.8080,
+    coastNormalDeg: 215,
+    offshoreFromDeg: 35,
+    tideStation: "布良(MR)基準"
+  };
+
+  window.MSF_Spots = {
+    LIST: [MISHIMA_SPOT, HEISAURA_SPOT],
+    BY_ID: {
+      mishima: MISHIMA_SPOT,
+      heisaura: HEISAURA_SPOT
+    },
+    DEFAULT_ID: "mishima",
+    get: function (id) {
+      return (id && this.BY_ID[id]) ? this.BY_ID[id] : MISHIMA_SPOT;
+    }
+  };
+
   window.MSF_Astro = {
     DEFAULT_LAT: DEFAULT_LAT,
     DEFAULT_LON: DEFAULT_LON,
