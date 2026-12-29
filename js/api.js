@@ -1,17 +1,45 @@
 (function () {
   "use strict";
 
-  var CACHE_KEY = "msf_cache_v1";
-  var FORECAST_URL = "https://api.open-meteo.com/v1/forecast" +
-    "?latitude=35.0040&longitude=139.9761" +
-    "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,cloud_cover" +
-    "&wind_speed_unit=ms&timezone=Asia%2FTokyo&forecast_days=7&past_days=1";
+  var CACHE_PREFIX = "msf_cache_v1_";
+  var LEGACY_CACHE_KEY = "msf_cache_v1";
 
-  // 沖合海上セルを明示指定し、cell_selection=sea で陸上nullを回避
-  var MARINE_URL = "https://marine-api.open-meteo.com/v1/marine" +
-    "?latitude=34.9950&longitude=139.9900" +
-    "&hourly=wave_height,wave_direction,wave_period,wave_peak_period,wind_wave_height,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature" +
-    "&cell_selection=sea&timezone=Asia%2FTokyo&forecast_days=7&past_days=1";
+  function resolveSpot(spotOrId) {
+    if (spotOrId && typeof spotOrId === "object" && spotOrId.id) {
+      return spotOrId;
+    }
+    if (window.MSF_Spots) {
+      return window.MSF_Spots.get(typeof spotOrId === "string" ? spotOrId : "mishima");
+    }
+    return {
+      id: "mishima",
+      weatherLat: 35.0040,
+      weatherLon: 139.9761,
+      marineLat: 34.9950,
+      marineLon: 139.9900
+    };
+  }
+
+  function buildUrlsForSpot(spotOrId) {
+    var s = resolveSpot(spotOrId);
+    var forecastUrl = "https://api.open-meteo.com/v1/forecast" +
+      "?latitude=" + s.weatherLat.toFixed(4) + "&longitude=" + s.weatherLon.toFixed(4) +
+      "&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure,cloud_cover" +
+      "&wind_speed_unit=ms&timezone=Asia%2FTokyo&forecast_days=7&past_days=1";
+    // 沖合海上セルを明示指定し、cell_selection=sea で陸上nullを回避
+    var marineUrl = "https://marine-api.open-meteo.com/v1/marine" +
+      "?latitude=" + s.marineLat.toFixed(4) + "&longitude=" + s.marineLon.toFixed(4) +
+      "&hourly=wave_height,wave_direction,wave_period,wave_peak_period,wind_wave_height,swell_wave_height,swell_wave_direction,swell_wave_period,sea_surface_temperature" +
+      "&cell_selection=sea&timezone=Asia%2FTokyo&forecast_days=7&past_days=1";
+    return {
+      forecastUrl: forecastUrl,
+      marineUrl: marineUrl
+    };
+  }
+
+  var _defaultUrls = buildUrlsForSpot("mishima");
+  var FORECAST_URL = _defaultUrls.forecastUrl;
+  var MARINE_URL = _defaultUrls.marineUrl;
 
   function fetchWithTimeout(url, timeoutMs) {
     return new Promise(function (resolve, reject) {
@@ -132,21 +160,27 @@
     });
   }
 
-  function saveCache(rawDays, fetchedAtIso) {
+  function saveCache(rawDays, fetchedAtIso, spotOrId) {
+    var s = resolveSpot(spotOrId);
     try {
       var payload = {
+        spotId: s.id,
         fetchedAt: fetchedAtIso,
         rawDays: rawDays
       };
-      localStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+      localStorage.setItem(CACHE_PREFIX + s.id, JSON.stringify(payload));
     } catch (e) {
       // 容量制限等は無視
     }
   }
 
-  function loadCache() {
+  function loadCache(spotOrId) {
+    var s = resolveSpot(spotOrId);
     try {
-      var txt = localStorage.getItem(CACHE_KEY);
+      var txt = localStorage.getItem(CACHE_PREFIX + s.id);
+      if (!txt && s.id === "mishima") {
+        txt = localStorage.getItem(LEGACY_CACHE_KEY);
+      }
       if (!txt) return null;
       var obj = JSON.parse(txt);
       if (!obj || !Array.isArray(obj.rawDays) || obj.rawDays.length < 7) return null;
@@ -169,19 +203,30 @@
   }
 
   // 初回オフラインかつキャッシュ無し時のみの明示的な模擬データ（当日〜7日後＋前日）
-  function buildOfflineDemoDays() {
+  function buildOfflineDemoDays(spotOrId) {
+    var s = resolveSpot(spotOrId);
+    var isHeisa = (s.id === "heisaura");
     var astro = window.MSF_Astro;
     var todayKey = astro.getJSTNow().dateKey;
-    // パターン: 前日, 今日(荒れ), 翌日(注意・朝は良め), +2(ベスト), +3(良好), +4(注意), +5(ベスト), +6(良好)
-    var profiles = [
-      { wh: 1.4, wp: 8.5, wd: 155, ws: 4.5, wdir: 260, gust: 8.0, tMin: 5, tMax: 12, rain: 0.4, wmo: 2, p: 1015, sst: 18.9 }, // 前日
-      { wh: 2.35, wp: 11.2, wd: 195, ws: 7.2, wdir: 15, gust: 14.5, tMin: 4, tMax: 11, rain: 0.0, wmo: 1, p: 1009, sst: 18.8 }, // 今日(荒れ)
-      { wh: 1.35, wp: 9.8, wd: 190, ws: 2.6, wdir: 345, gust: 6.2, tMin: 2, tMax: 9, rain: 0.0, wmo: 0, p: 1016, sst: 18.7 },  // +1(注意)
-      { wh: 0.85, wp: 8.4, wd: 135, ws: 2.1, wdir: 310, gust: 4.1, tMin: 3, tMax: 11, rain: 0.0, wmo: 0, p: 1022, sst: 18.6 }, // +2(ベスト)
-      { wh: 1.05, wp: 8.0, wd: 125, ws: 3.4, wdir: 280, gust: 5.8, tMin: 4, tMax: 12, rain: 0.0, wmo: 1, p: 1020, sst: 18.5 }, // +3(良好)
-      { wh: 1.25, wp: 6.8, wd: 140, ws: 5.8, wdir: 135, gust: 10.2, tMin: 6, tMax: 13, rain: 1.2, wmo: 61, p: 1012, sst: 18.4 }, // +4(注意)
-      { wh: 0.78, wp: 9.2, wd: 120, ws: 2.4, wdir: 300, gust: 4.5, tMin: 3, tMax: 10, rain: 0.0, wmo: 0, p: 1023, sst: 18.3 }, // +5(ベスト)
-      { wh: 1.10, wp: 8.6, wd: 130, ws: 3.2, wdir: 20, gust: 5.9, tMin: 4, tMax: 11, rain: 0.0, wmo: 2, p: 1019, sst: 18.2 }   // +6(良好)
+    // パターン: 前日, 今日, +1, +2, +3, +4, +5, +6
+    var profiles = isHeisa ? [
+      { wh: 1.2, wp: 8.8, wd: 210, ws: 4.1, wdir: 35, gust: 7.4, tMin: 5, tMax: 12, rain: 0.4, wmo: 2, p: 1015, sst: 18.6 },
+      { wh: 1.85, wp: 10.6, wd: 220, ws: 5.5, wdir: 45, gust: 10.8, tMin: 4, tMax: 11, rain: 0.0, wmo: 1, p: 1009, sst: 18.5 },
+      { wh: 1.05, wp: 9.2, wd: 205, ws: 2.3, wdir: 30, gust: 4.9, tMin: 2, tMax: 10, rain: 0.0, wmo: 0, p: 1016, sst: 18.4 },
+      { wh: 0.95, wp: 8.1, wd: 215, ws: 2.8, wdir: 250, gust: 5.2, tMin: 3, tMax: 11, rain: 0.0, wmo: 0, p: 1022, sst: 18.3 },
+      { wh: 0.88, wp: 7.9, wd: 200, ws: 2.9, wdir: 50, gust: 5.1, tMin: 4, tMax: 12, rain: 0.0, wmo: 1, p: 1020, sst: 18.2 },
+      { wh: 1.35, wp: 7.1, wd: 225, ws: 6.2, wdir: 215, gust: 11.4, tMin: 6, tMax: 13, rain: 1.2, wmo: 61, p: 1012, sst: 18.1 },
+      { wh: 0.82, wp: 8.9, wd: 195, ws: 2.2, wdir: 35, gust: 4.2, tMin: 3, tMax: 10, rain: 0.0, wmo: 0, p: 1023, sst: 18.0 },
+      { wh: 0.92, wp: 8.4, wd: 200, ws: 2.6, wdir: 20, gust: 4.8, tMin: 4, tMax: 11, rain: 0.0, wmo: 2, p: 1019, sst: 17.9 }
+    ] : [
+      { wh: 1.4, wp: 8.5, wd: 155, ws: 4.5, wdir: 260, gust: 8.0, tMin: 5, tMax: 12, rain: 0.4, wmo: 2, p: 1015, sst: 18.9 },
+      { wh: 2.35, wp: 11.2, wd: 195, ws: 7.2, wdir: 15, gust: 14.5, tMin: 4, tMax: 11, rain: 0.0, wmo: 1, p: 1009, sst: 18.8 },
+      { wh: 1.35, wp: 9.8, wd: 190, ws: 2.6, wdir: 345, gust: 6.2, tMin: 2, tMax: 9, rain: 0.0, wmo: 0, p: 1016, sst: 18.7 },
+      { wh: 0.85, wp: 8.4, wd: 135, ws: 2.1, wdir: 310, gust: 4.1, tMin: 3, tMax: 11, rain: 0.0, wmo: 0, p: 1022, sst: 18.6 },
+      { wh: 1.05, wp: 8.0, wd: 125, ws: 3.4, wdir: 280, gust: 5.8, tMin: 4, tMax: 12, rain: 0.0, wmo: 1, p: 1020, sst: 18.5 },
+      { wh: 1.25, wp: 6.8, wd: 140, ws: 5.8, wdir: 135, gust: 10.2, tMin: 6, tMax: 13, rain: 1.2, wmo: 61, p: 1012, sst: 18.4 },
+      { wh: 0.78, wp: 9.2, wd: 120, ws: 2.4, wdir: 300, gust: 4.5, tMin: 3, tMax: 10, rain: 0.0, wmo: 0, p: 1023, sst: 18.3 },
+      { wh: 1.10, wp: 8.6, wd: 130, ws: 3.2, wdir: 20, gust: 5.9, tMin: 4, tMax: 11, rain: 0.0, wmo: 2, p: 1019, sst: 18.2 }
     ];
 
     var out = [];
@@ -226,17 +271,20 @@
     return out;
   }
 
-  function fetchForecastData(forceRefresh) {
-    // キャッシュがあり、forceRefreshでなく30分以内なら先に返しつつ必要時取得
-    var cached = loadCache();
-    var pWeather = fetchWithTimeout(FORECAST_URL, 12000);
-    var pMarine = fetchWithTimeout(MARINE_URL, 12000);
+  function fetchForecastData(spotOrId, forceRefresh) {
+    // 後方互換: fetchForecastData(true) 呼び出しにも対応
+    var spot = resolveSpot((typeof spotOrId === "boolean") ? "mishima" : spotOrId);
+    var urls = buildUrlsForSpot(spot);
+    var cached = loadCache(spot.id);
+    var pWeather = fetchWithTimeout(urls.forecastUrl, 12000);
+    var pMarine = fetchWithTimeout(urls.marineUrl, 12000);
 
     return Promise.all([pWeather, pMarine]).then(function (results) {
       var rawDays = mergeResponses(results[0], results[1]);
       var fetchedAt = new Date().toISOString();
-      saveCache(rawDays, fetchedAt);
+      saveCache(rawDays, fetchedAt, spot.id);
       return {
+        spotId: spot.id,
         source: "live",
         fetchedAt: fetchedAt,
         fetchedAtLabel: formatFetchedAt(fetchedAt),
@@ -244,17 +292,9 @@
         error: null
       };
     }).catch(function (err) {
-      if (cached && !forceRefresh) {
-        return {
-          source: "cache",
-          fetchedAt: cached.fetchedAt,
-          fetchedAtLabel: formatFetchedAt(cached.fetchedAt),
-          rawDays: cached.rawDays,
-          error: String(err && err.message ? err.message : err)
-        };
-      }
       if (cached) {
         return {
+          spotId: spot.id,
           source: "cache",
           fetchedAt: cached.fetchedAt,
           fetchedAtLabel: formatFetchedAt(cached.fetchedAt),
@@ -263,10 +303,11 @@
         };
       }
       return {
+        spotId: spot.id,
         source: "demo",
         fetchedAt: new Date().toISOString(),
         fetchedAtLabel: formatFetchedAt(new Date().toISOString()),
-        rawDays: buildOfflineDemoDays(),
+        rawDays: buildOfflineDemoDays(spot.id),
         error: String(err && err.message ? err.message : err)
       };
     });
@@ -275,6 +316,7 @@
   window.MSF_API = {
     FORECAST_URL: FORECAST_URL,
     MARINE_URL: MARINE_URL,
+    buildUrlsForSpot: buildUrlsForSpot,
     loadCache: loadCache,
     formatFetchedAt: formatFetchedAt,
     fetchForecastData: fetchForecastData,
