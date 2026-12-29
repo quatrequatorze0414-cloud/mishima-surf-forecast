@@ -1,7 +1,7 @@
 {
-  "name": "三島海岸 サーフ海況",
-  "short_name": "三島サーフ",
-  "description": "千葉県南房総市・三島海岸（丸山川河口）のサーフフィッシング特化 7日間海況予報",
+  "name": "南房総 サーフ海況（三島・平砂浦）",
+  "short_name": "房総サーフ",
+  "description": "千葉県南房総・館山（三島海岸・平砂浦海岸）のサーフフィッシング特化 7日間海況予報",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ede7d9",
