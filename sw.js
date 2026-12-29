@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var CACHE_NAME = "mishima-surf-v4";
+  var CACHE_NAME = "mishima-surf-v5";
   var LOCAL_ASSETS = [
     "./",
     "./index.html",
