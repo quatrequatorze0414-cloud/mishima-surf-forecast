@@ -81,26 +81,36 @@
       "</g></svg>";
   }
 
-  // 三島海岸 相対風向・波向ミニコンパスSVG（海岸線 35°NE - 215°SW）
-  function coastCompassSVG(windFromDeg, waveFromDeg, size) {
+  // スポット海岸 相対風向・波向ミニコンパスSVG（法線・オフショア方位対応）
+  function coastCompassSVG(windFromDeg, waveFromDeg, size, spot) {
     var sz = size || 62;
     var cx = 36;
     var cy = 36;
     var r = 30;
+    var normalDeg = (spot && typeof spot.coastNormalDeg === "number") ? spot.coastNormalDeg : 125;
+    var offshoreDeg = (spot && typeof spot.offshoreFromDeg === "number") ? spot.offshoreFromDeg : 305;
+    var spotName = (spot && spot.name) ? spot.name : "三島海岸";
 
-    // 海岸線（北=0°上、時計回り）: 35°〜215°
-    // (35°) = (cx + r*sin35, cy - r*cos35)
+    // 海岸線端点（法線 ±90°）: aDeg -> bDeg の時計回り側が海
+    var aDeg = (normalDeg - 90 + 360) % 360;
+    var bDeg = (normalDeg + 90) % 360;
     var rad = Math.PI / 180;
-    var x1 = cx + r * Math.sin(35 * rad);
-    var y1 = cy - r * Math.cos(35 * rad);
-    var x2 = cx + r * Math.sin(215 * rad);
-    var y2 = cy - r * Math.cos(215 * rad);
+    var x1 = cx + r * Math.sin(aDeg * rad);
+    var y1 = cy - r * Math.cos(aDeg * rad);
+    var x2 = cx + r * Math.sin(bDeg * rad);
+    var y2 = cy - r * Math.cos(bDeg * rad);
 
-    // 陸側半円（北西側）と海側半円（南東側）
+    // 陸側半円と海側半円
     var seaPath = "M " + x1.toFixed(1) + " " + y1.toFixed(1) +
       " A " + r + " " + r + " 0 0 1 " + x2.toFixed(1) + " " + y2.toFixed(1) + " Z";
     var landPath = "M " + x2.toFixed(1) + " " + y2.toFixed(1) +
       " A " + r + " " + r + " 0 0 1 " + x1.toFixed(1) + " " + y1.toFixed(1) + " Z";
+
+    // 陸・海ラベル位置（Nラベルと干渉しないよう y を調整）
+    var landX = cx + 17 * Math.sin(offshoreDeg * rad);
+    var landY = Math.max(21, Math.min(54, cy - 17 * Math.cos(offshoreDeg * rad) + 3));
+    var seaX = cx + 17 * Math.sin(normalDeg * rad);
+    var seaY = Math.max(21, Math.min(54, cy - 17 * Math.cos(normalDeg * rad) + 3));
 
     // 風矢印（吹いてくる方向から中心を通って吹いていく方向へ）
     var windSvg = "";
@@ -112,7 +122,7 @@
         "</g>";
     }
 
-    // 波向マーカー（海側から来る方向の外周三角）
+    // 波向マーカー（海側から来る方向の外周ドット）
     var waveSvg = "";
     if (typeof waveFromDeg === "number" && Number.isFinite(waveFromDeg)) {
       waveSvg = '<g transform="rotate(' + waveFromDeg + ' ' + cx + ' ' + cy + ')">' +
@@ -120,14 +130,14 @@
         "</g>";
     }
 
-    return '<svg class="coast-compass" width="' + sz + '" height="' + sz + '" viewBox="0 0 72 72" role="img" aria-label="三島海岸に対する風と波の向き">' +
+    return '<svg class="coast-compass" width="' + sz + '" height="' + sz + '" viewBox="0 0 72 72" role="img" aria-label="' + spotName + 'に対する風と波の向き">' +
       el("path", { d: landPath, fill: "#e6dcc3" }) +
       el("path", { d: seaPath, fill: "#bfe3ea" }) +
       el("line", { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: "#8f7a56", "stroke-width": 1.6 }) +
       el("circle", { cx: cx, cy: cy, r: r, fill: "none", stroke: "var(--border-strong)", "stroke-width": 1.2 }) +
       el("text", { x: cx, y: 13, "text-anchor": "middle", "font-size": 9, "font-weight": 800, fill: "#4a5751" }, "N") +
-      el("text", { x: 20, y: 28, "text-anchor": "middle", "font-size": 8.5, "font-weight": 800, fill: "#6e5833" }, "陸") +
-      el("text", { x: 52, y: 50, "text-anchor": "middle", "font-size": 8.5, "font-weight": 800, fill: "#11505b" }, "海") +
+      el("text", { x: landX.toFixed(1), y: landY.toFixed(1), "text-anchor": "middle", "font-size": 8.5, "font-weight": 800, fill: "#6e5833" }, "陸") +
+      el("text", { x: seaX.toFixed(1), y: seaY.toFixed(1), "text-anchor": "middle", "font-size": 8.5, "font-weight": 800, fill: "#11505b" }, "海") +
       waveSvg +
       windSvg +
       "</svg>";
